@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PPL">
+<meta name="theme-color" content="#14181e">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2314181e'/%3E%3Crect x='30' y='70' width='120' height='40' rx='6' fill='%23e0a13a'/%3E%3Crect x='18' y='55' width='22' height='70' rx='5' fill='%23e8e4d9'/%3E%3Crect x='140' y='55' width='22' height='70' rx='5' fill='%23e8e4d9'/%3E%3C/svg%3E">
+<title>Jurnal PPL</title>
+<style>
+:root{
+  --bg:#14181e; --panel:#1c2229; --panel2:#232b34; --line:#2e3844;
+  --fg:#e8e4d9; --mute:#8a94a0; --acc:#e0a13a; --acc2:#7a5416;
+  --up:#6fbf73; --down:#d9674f; --deload:#5aa7d6;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+
+header{position:sticky;top:0;z-index:5;background:rgba(20,24,30,.96);backdrop-filter:blur(8px);padding:calc(10px + env(safe-area-inset-top)) 14px 8px;border-bottom:1px solid var(--line)}
+.wk{display:flex;align-items:center;justify-content:space-between}
+.wk b{font-size:26px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.wk small{display:block;color:var(--mute);font-size:13px;font-weight:500}
+.wk button{width:44px;height:44px;border-radius:12px;background:var(--panel);font-size:22px;font-weight:700}
+.wk button:active{background:var(--panel2)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:10px}
+.days button{padding:8px 0 6px;border-radius:9px;background:var(--panel);font-size:12px;font-weight:700;color:var(--mute);line-height:1.15}
+.days button span{display:block;font-size:10px;font-weight:500}
+.days button.on{background:var(--acc);color:#1a1200}
+.days button.done{box-shadow:inset 0 -3px 0 var(--up)}
+.days button.on.done{box-shadow:inset 0 -3px 0 #1a1200}
+.status{font-size:11px;color:var(--up);text-align:center;margin-top:-2px}
+.status.err{color:var(--down)}
+
+main{padding:12px 12px 0}
+.banner{background:#12303f;border:1px solid var(--deload);color:#cfe8f7;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;margin:2px 2px 10px}
+.dayhead h1{margin:0;font-size:22px;font-weight:800;letter-spacing:-.02em}
+.dayhead span{color:var(--mute);font-size:13px}
+
+.ex{background:var(--panel);border-radius:14px;padding:12px 12px 10px;margin-bottom:10px;border:1px solid transparent}
+.ex.done{border-color:var(--up);opacity:.85}
+.exh{display:flex;gap:10px;align-items:flex-start}
+.exh .t{flex:1;min-width:0}
+.exh h2{margin:0;font-size:16px;font-weight:700;line-height:1.25}
+.exh .m{color:var(--mute);font-size:13px;margin-top:2px}
+.exh .m b{color:var(--acc);font-weight:600}
+.chk{width:40px;height:40px;border-radius:11px;border:2px solid var(--line);flex:none;font-size:20px;color:transparent;transition:all .15s}
+.ex.done .chk{background:var(--up);border-color:var(--up);color:#0c1a0d}
+.note{font-size:12.5px;color:#b9a77f;margin-top:6px;line-height:1.35;display:none}
+.ex.open .note,.ex.open .alt{display:block}
+.exh .t h2{cursor:pointer}
+.alt{font-size:12.5px;color:var(--mute);margin-top:4px;display:none}
+.alt b{color:var(--fg);font-weight:600}
+.last{font-size:13px;color:var(--mute);margin-top:8px;font-variant-numeric:tabular-nums}
+.last .u{color:var(--up)} .last .d{color:var(--down)}
+.sets{margin-top:8px;display:grid;gap:6px}
+.set{display:grid;grid-template-columns:28px 1fr 1fr;gap:8px;align-items:center}
+.set .n{color:var(--mute);font-size:13px;text-align:center;font-variant-numeric:tabular-nums}
+.set input{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.set input::-webkit-outer-spin-button,.set input::-webkit-inner-spin-button{-webkit-appearance:none}
+.set input:focus{outline:none;border-color:var(--acc)}
+.set input::placeholder{color:#4a5563;font-weight:400}
+.rir{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--mute)}
+.rir button{width:36px;height:30px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--mute)}
+.rir button.on{background:var(--acc);border-color:var(--acc);color:#1a1200}
+.exf{display:flex;gap:8px;margin-top:10px}
+.exf button{flex:1;height:36px;border-radius:9px;background:var(--panel2);font-size:13px;font-weight:600;color:var(--mute)}
+.exf button:active{color:var(--fg)}
+
+.rest{position:fixed;left:12px;right:12px;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--acc);color:#1a1200;border-radius:14px;padding:10px 14px;display:none;align-items:center;gap:12px;z-index:7;font-weight:700}
+.rest.on{display:flex}
+.rest b{font-size:28px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.rest .bar{flex:1;height:6px;background:rgba(0,0,0,.25);border-radius:3px;overflow:hidden}
+.rest .bar i{display:block;height:100%;background:#1a1200;width:100%;transition:width 1s linear}
+.rest button{background:rgba(0,0,0,.18);border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(20,24,30,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);display:flex;padding:8px 12px calc(8px + env(safe-area-inset-bottom));gap:8px;z-index:6}
+nav button{flex:1;height:44px;border-radius:11px;background:var(--panel);font-size:13px;font-weight:600;color:var(--mute)}
+nav button.on{color:var(--fg);background:var(--panel2)}
+
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .in{background:var(--panel);width:100%;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+.sheet h3{margin:0 0 4px;font-size:18px}
+.sheet p{color:var(--mute);font-size:14px;margin:0 0 14px}
+.sheet .row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.sheet .row span:last-child{color:var(--fg)} .sheet .row span:first-child{color:var(--mute)}
+.btns{display:grid;gap:8px;margin-top:8px}
+.btns button,.btns label{height:48px;border-radius:12px;background:var(--panel2);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center}
+.btns .danger{color:var(--down)}
+.btns .pri{background:var(--acc);color:#1a1200}
+.btns input[type=file]{display:none}
+.tip{font-size:13px;color:var(--mute);line-height:1.45;margin-top:14px}
+.tip b{color:var(--fg)}
+.hist .wkrow{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;gap:10px}
+.hist .wkrow span:first-child{color:var(--mute);width:60px;flex:none}
+.hist .wkrow span:last-child{font-variant-numeric:tabular-nums}
+.empty{color:var(--mute);font-size:14px;padding:20px 0;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wk">
+    <button id="wprev" aria-label="Săptămâna anterioară">‹</button>
+    <div style="text-align:center"><b id="wlab">Săptămâna 1</b><small id="wsub"></small></div>
+    <button id="wnext" aria-label="Săptămâna următoare">›</button>
+  </div>
+  <div class="days" id="days"></div>
+<div class="status" id="status">Salvat ✓</div>
+</header>
+<main id="main"></main>
+
+<div class="rest" id="rest"><b id="rt">2:00</b><div class="bar"><i id="rbar"></i></div><button id="rstop">Stop</button></div>
+
+<nav>
+  <button id="nvToday">Jurnal</button>
+  <button id="nvProg">Progres</button>
+  <button id="nvBack">Backup</button>
+  <button id="nvInfo">Program</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script>
+/* ============ PROGRAM ============ */
+const WEEKS=24, DELOAD=[6,12,18,24];
+const KEY='ppl_bara_v6';
+const DAYS=[
+ {k:'pushA',s:'Push',v:'A',name:'Push A',sub:'accent piept',ex:[
+  {m:'piept',n:'Presă înclinată cu bară, 30°',t:'3 × 6-10',sets:3,rest:150,note:'Bara jos la nivelul pieptului, coate ~45°. Excentrică controlată, 2s.'},
+  {m:'piept',n:'Presă orizontală cu gantere',t:'3 × 8-12',sets:3,rest:150,note:'Întindere completă jos, nu bloca coatele sus.'},
+  {m:'piept',n:'Fluturări gantere, bancă înclinată',t:'2 × 10-15',sets:2,rest:75,note:'Coate ușor îndoite, fixe. Tensiune în întindere, nu strânge sus.'},
+  {m:'umeri',n:'Lateral raise cu gantere',t:'3 × 12-20',sets:3,rest:75,note:'Ușoară aplecare înainte, ridici cu cotul, nu cu mâna.'},
+  {m:'brate',n:'Skull crusher cu bară EZ',t:'3 × 10-15',sets:3,rest:90,note:'Bara peste cap (nu la frunte) ca să ții capul lung întins. Coate fixe.'},
+  {m:'brate',n:'Extensii overhead cu bară EZ, așezat',t:'2 × 10-15',sets:2,rest:75,note:'Coate lângă urechi, întindere maximă jos.'},
+ ]},
+ {k:'pullA',s:'Pull',v:'A',name:'Pull A',sub:'accent lățime',ex:[
+  {m:'spate',n:'Tracțiuni lestate (cârlige) / lat pulldown aparat cu discuri',t:'3 × 6-10',sets:3,rest:150,note:'Cârlige/chingi obligatoriu. La aparat cu discuri: kg per mână.',alt:'Dacă degetul doare la bară: lat pulldown aparat cu discuri, kg per mână.'},
+  {m:'spate',n:'Ramat cu bară, aplecat (chingi)',t:'3 × 8-12',sets:3,rest:150,note:'Trunchi ~45°, tragi spre abdomenul inferior, lombară neutră. Chingi, nu strânge bara cu degetele.'},
+  {m:'spate',n:'Pullover cu ganteră',t:'2 × 10-15',sets:2,rest:75,note:'Coate ușor îndoite, coborâre lentă până simți dorsalul întins. Ținută cu palmele sub disc, fără priză pe mâner.'},
+  {m:'umeri',n:'Rear delt fly gantere, piept pe bancă înclinată',t:'3 × 12-20',sets:3,rest:60,note:'Piept sprijinit pe bancă, greutate mică, pauză 1s sus.'},
+  {m:'brate',n:'Flexii biceps pe bancă înclinată, gantere',t:'3 × 8-12',sets:3,rest:75,note:'Capul lung în întindere. Priză neutră-supinată, testează cu greutate mică.',alt:'Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.'},
+  {m:'brate',n:'Cable curl cu manșetă la încheietură',t:'2 × 10-15',sets:2,rest:60,note:'Zero implicare a degetelor. Coate fixe lângă corp.'},
+ ]},
+ {k:'legsA',s:'Legs',v:'A',name:'Legs A',sub:'accent cvadriceps',ex:[
+  {m:'cvadriceps',n:'Genuflexiuni cu bară (high-bar)',t:'3 × 6-10',sets:3,rest:180,note:'Adâncime completă cât permite mobilitatea, genunchii merg înainte peste degete. Trunchi cât mai vertical.'},
+  {m:'cvadriceps',n:'Presă picioare',t:'3 × 8-12',sets:3,rest:120,note:'Tălpi la mijloc, coboară până femurul e sub paralel, nu ridica bazinul.'},
+  {m:'cvadriceps',n:'Leg extension',t:'2 × 12-15',sets:2,rest:60,note:'Pauză 1s sus, coborâre 2-3s.'},
+  {m:'posterior',n:'Leg curl așezat',t:'3 × 8-12',sets:3,rest:75,note:'Șold flectat = femural mai întins decât la lying. Excentrică lentă.'},
+  {m:'posterior',n:'Gambe stând cu bară (Smith sau presă)',t:'4 × 8-12',sets:4,rest:75,note:'Pauză 1s jos în întindere, sus pe vârfuri complet.'},
+  {m:'core',n:'Abdomen încărcat (crunch cu disc / ridicări genunchi la bară)',t:'3 × 10-15',sets:3,rest:60,note:'La bară folosești cârlige. Rulează coloana, nu doar flexie de șold.'},
+ ]},
+ {k:'pushB',s:'Push',v:'B',name:'Push B',sub:'accent umeri',ex:[
+  {m:'umeri',n:'Presă militară cu bară, stând',t:'3 × 6-10',sets:3,rest:180,note:'Fesieri și abdomen încordate, bara urcă în linie dreaptă, capul se dă înapoi și revine.'},
+  {m:'piept',n:'Presă înclinată cu gantere',t:'3 × 8-12',sets:3,rest:150,note:'30-45°, coborâre până gantera e la nivelul pieptului.'},
+  {m:'umeri',n:'Lateral raise cu gantere',t:'4 × 12-20',sets:4,rest:60,note:'Volum mare, greutate mică. Ultimul set poate fi drop set.'},
+  {m:'piept',n:'Fluturări gantere orizontal (sau pec deck)',t:'2 × 10-15',sets:2,rest:75,note:'Întindere completă jos, controlat.'},
+  {m:'brate',n:'Extensii overhead cu bară EZ, așezat',t:'3 × 10-15',sets:3,rest:75,note:'Coate lângă urechi, nu le lăsa să fugă în lateral.'},
+  {m:'brate',n:'Kickback triceps gantere (sau pushdown frânghie)',t:'2 × 12-15',sets:2,rest:60,note:'Braț paralel cu podeaua, blocaj 1s sus.'},
+ ]},
+ {k:'pullB',s:'Pull',v:'B',name:'Pull B',sub:'accent grosime + trapez',ex:[
+  {m:'spate',n:'T-bar row / ramat cu bară priză supinată (chingi)',t:'3 × 6-10',sets:3,rest:150,note:'Chingi obligatoriu. Coate aproape de corp, tragi spre buric.'},
+  {m:'spate',n:'Ramat cu ganteră, unilateral (chingi)',t:'3 × 8-12',sets:3,rest:90,note:'Mâna liberă pe bancă. Întindere completă jos, cot spre șold sus.'},
+  {m:'spate',n:'Shrugs cu bară (chingi)',t:'3 × 10-15',sets:3,rest:75,note:'Pauză 1s sus, coborâre lentă. Fără rotiri.'},
+  {m:'umeri',n:'Face pull (sau rear delt fly gantere)',t:'3 × 12-20',sets:3,rest:60,note:'Coate sus și înapoi, rotație externă la final. Chingi dacă frânghia deranjează degetul.'},
+  {m:'brate',n:'Preacher curl cu bară EZ',t:'3 × 8-12',sets:3,rest:75,note:'Doar dacă degetul permite. Nu ridica cotul de pe pernă, întindere completă jos.',alt:'Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.'},
+  {m:'brate',n:'Hammer curl gantere',t:'2 × 10-15',sets:2,rest:60,note:'Priză neutră, mai blândă pentru deget. Testează.',alt:'Dacă doare: cable curl cu manșetă, 2 × 12-15.'},
+ ]},
+ {k:'legsB',s:'Legs',v:'B',name:'Legs B',sub:'accent posterior',ex:[
+  {m:'posterior',n:'RDL cu bară (cârlige obligatoriu)',t:'4 × 6-10',sets:4,rest:180,note:'Excentrică 3s, bara lipită de tibie, te oprești înainte de rotunjirea lombarei. Cel mai mare consumator de priză din program.'},
+  {m:'posterior',n:'Leg curl culcat',t:'3 × 8-12',sets:3,rest:75,note:'Șoldul rămâne pe pernă, pauză 1s sus.'},
+  {m:'cvadriceps',n:'Bulgarian split squat cu gantere',t:'3 × 8-12 / picior',sets:3,rest:120,note:'Trunchi ușor aplecat pentru fesier. Loghezi per picior aceeași greutate.',alt:'Dacă genunchiul sau echilibrul nu permit: presă picioare, tălpi sus și late, 3 × 8-12.'},
+  {m:'cvadriceps',n:'Leg extension',t:'2 × 12-15',sets:2,rest:60,note:'Pauză 1s sus.'},
+  {m:'posterior',n:'Gambe așezat',t:'4 × 10-15',sets:4,rest:60,note:'Pauză 1s jos în întindere.'},
+  {m:'core',n:'Abdomen încărcat',t:'3 × 10-15',sets:3,rest:60,note:'Variază față de Legs A: dacă acolo ai făcut crunch, aici ridicări de genunchi.'},
+ ]},
+];
+
+/* ============ STORAGE ============ */
+let DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString()};
+function load(){
+  try{const raw=localStorage.getItem(KEY); if(raw){const o=JSON.parse(raw); if(o&&o.log){DATA=Object.assign(DATA,o);}}}catch(e){}
+}
+let saveT=null;
+function save(){ flush(); }
+function flush(){
+  try{ DATA.updated=new Date().toISOString(); localStorage.setItem(KEY,JSON.stringify(DATA)); status('Salvat ✓ '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})); }
+  catch(e){ status('Eroare la salvare'); }
+}
+window.addEventListener('pagehide',flush); document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
+function status(t){const s=document.getElementById('status');s.textContent=t;s.classList.toggle('err',/eroare|indisponibil/i.test(t));}
+
+const id=(w,d,e)=>`w${w}d${d}e${e}`;
+function get(w,d,e){ return DATA.log[id(w,d,e)]; }
+function ensure(w,d,e){ const k=id(w,d,e); if(!DATA.log[k]) DATA.log[k]={sets:[],done:false}; return DATA.log[k]; }
+function isDeload(w){ return DELOAD.includes(w)||(DATA.deloads||[]).includes(w); }
+function nextDeload(w){ for(let x=w;x<=WEEKS;x++) if(isDeload(x)) return x; return null; }
+function setCount(ex,w){ return isDeload(w)?Math.max(1,Math.ceil(ex.sets/2)):ex.sets; }
+function dayDone(w,d){ const day=DAYS[d]; return day.ex.every((ex,i)=>get(w,d,i)?.done); }
+function hasAnyData(w,d){ return DAYS[d].ex.some((ex,i)=>{const g=get(w,d,i);return g&&(g.done||g.sets.some(s=>s&&(s.w||s.r)));}); }
+
+/* ============ HELPERS ============ */
+function best(sets){ let b=null; (sets||[]).forEach(s=>{ if(!s||!s.w||!s.r) return; if(!b||s.w>b.w||(s.w===b.w&&s.r>b.r)) b={w:+s.w,r:+s.r}; }); return b; }
+function prevLog(w,d,e){ for(let x=w-1;x>=1;x--){ const g=get(x,d,e); if(g&&g.sets.some(s=>s&&s.w&&s.r)) return {w:x,g}; } return null; }
+function fmtSets(sets){ return (sets||[]).filter(s=>s&&(s.w||s.r)).map(s=>`${s.w||'–'}×${s.r||'–'}`).join('  '); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* ============ RENDER ============ */
+function render(){
+  const {w,d}=DATA.cur; document.getElementById('days').style.display=''; document.getElementById('nvProg').classList.remove('on');
+  document.getElementById('wlab').textContent=`Săptămâna ${w}`;
+  document.getElementById('wsub').textContent=isDeload(w)?'deload · jumătate din seturi':`din ${WEEKS} · bloc ${Math.ceil(w/6)}`;
+  document.getElementById('wprev').disabled=w<=1; document.getElementById('wnext').disabled=w>=WEEKS;
+  const days=document.getElementById('days'); days.innerHTML='';
+  DAYS.forEach((day,i)=>{
+    const b=document.createElement('button'); b.innerHTML=`${day.s}<span>${day.v}</span>`;
+    if(i===d) b.classList.add('on'); if(dayDone(w,i)) b.classList.add('done');
+    b.onclick=()=>{DATA.cur.d=i;save();render();window.scrollTo(0,0);}; days.appendChild(b);
+  });
+  const day=DAYS[d]; const m=document.getElementById('main'); m.innerHTML='';
+  if(isDeload(w)) m.insertAdjacentHTML('beforeend',`<div class="banner">Deload. Jumătate din seturi, aceeași greutate ca săptămâna trecută (o vezi ca sugestie în câmp), RIR 3-4, fără eșec. Scopul e recuperarea, nu progresia. Săptămâna viitoare revii la volum complet.</div>`);
+  else if(nextDeload(w)===w+1) m.insertAdjacentHTML('beforeend',`<div class="banner">Ultima săptămână grea din bloc: împinge la RIR 0-1 la ultimul set. Săptămâna viitoare e deload.</div>`);
+  m.insertAdjacentHTML('beforeend',`<div class="dayhead"><h1>${day.name}</h1><span>${day.sub}</span></div>`);
+  day.ex.forEach((ex,i)=>{
+    const g=ensure(w,d,i); const n=setCount(ex,w);
+    const prev=prevLog(w,d,i); let lastHtml='';
+    if(prev){ const pb=best(prev.g.sets), cb=best(g.sets); let arrow='';
+      if(pb&&cb){ const s=cb.w>pb.w||(cb.w===pb.w&&cb.r>pb.r)?'u':(cb.w<pb.w||(cb.w===pb.w&&cb.r<pb.r))?'d':''; if(s) arrow=`<span class="${s}">${s==='u'?'▲':'▼'}</span> `; }
+      lastHtml=`<div class="last">${arrow}Săpt. ${prev.w}: ${esc(fmtSets(prev.g.sets))}</div>`;
+    }
+    let sets='';
+    const pv=prev?prev.g.sets:[];
+    for(let s=0;s<n;s++){ const v=g.sets[s]||{}; const ph=pv[s]&&pv[s].w?pv[s].w:'kg';
+      sets+=`<div class="set"><span class="n">${s+1}</span>
+        <input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w">
+        <input type="number" inputmode="numeric" placeholder="reps" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r"></div>`;
+    }
+    m.insertAdjacentHTML('beforeend',`<section class="ex${g.done?' done':''}" data-e="${i}">
+      <div class="exh"><div class="t"><h2>${esc(ex.n)}</h2><div class="m"><b>${isDeload(w)?n+' × '+ex.t.split('×')[1].trim():ex.t}</b>${ex.note||ex.alt?' · atinge numele pentru indicații':''}</div></div>
+        <button class="chk" data-chk="${i}" aria-label="Exercițiu terminat">✓</button></div>
+      ${ex.note?`<div class="note">${esc(ex.note)}</div>`:''}
+      ${ex.alt?`<div class="alt"><b>Alternativă:</b> ${esc(ex.alt)}</div>`:''}
+      ${lastHtml}
+      <div class="sets">${sets}</div>
+      <div class="rir">RIR ultimul set ${[0,1,2,3].map(r=>`<button data-rir="${r}" data-e="${i}" class="${g.rir===r?'on':''}">${r===3?'3+':r}</button>`).join('')}</div>
+      <div class="exf"><button data-rest="${i}">Pauză ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button><button data-hist="${i}">Istoric</button></div>
+    </section>`);
+  });
+  const nav=document.getElementById('nvToday'); nav.classList.add('on');
+}
+
+/* ============ INPUT ============ */
+let advT=null;
+document.getElementById('main').addEventListener('input',e=>{
+  const inp=e.target; if(inp.tagName!=='INPUT') return;
+  const {w,d}=DATA.cur; const g=ensure(w,d,+inp.dataset.e); const s=+inp.dataset.s;
+  if(!g.sets[s]) g.sets[s]={}; g.sets[s][inp.dataset.f]=inp.value===''?'':+inp.value; save();
+  clearTimeout(advT); advT=setTimeout(()=>advance(inp),1100);
+});
+function advance(cur){
+  if(document.activeElement!==cur||cur.value==='') return;
+  const all=[...document.querySelectorAll('.set input')]; const i=all.indexOf(cur);
+  const next=all.slice(i+1).find(x=>x.value===''); 
+  if(next){ next.focus(); next.scrollIntoView({block:'center',behavior:'smooth'}); }
+  else { cur.blur(); }
+}
+document.getElementById('main').addEventListener('click',e=>{
+  if(e.target.closest('h2')){ e.target.closest('.ex').classList.toggle('open'); return; }
+  const b=e.target.closest('button'); if(!b) return;
+  const {w,d}=DATA.cur;
+  if(b.dataset.chk!==undefined){ const g=ensure(w,d,+b.dataset.chk); g.done=!g.done; save(); 
+    b.closest('.ex').classList.toggle('done',g.done); const dd=document.querySelectorAll('.days button')[d]; dd.classList.toggle('done',dayDone(w,d)); if(g.done) startRest(DAYS[d].ex[+b.dataset.chk].rest); }
+  if(b.dataset.rir!==undefined){ const g=ensure(w,d,+b.dataset.e); g.rir=g.rir===+b.dataset.rir?null:+b.dataset.rir; save(); b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.rir===g.rir)); return; }
+  if(b.dataset.rest!==undefined){ startRest(DAYS[d].ex[+b.dataset.rest].rest); }
+  if(b.dataset.hist!==undefined){ showHist(d,+b.dataset.hist); }
+});
+document.getElementById('wprev').onclick=()=>{ if(DATA.cur.w>1){DATA.cur.w--;save();render();window.scrollTo(0,0);} };
+document.getElementById('wnext').onclick=()=>{ if(DATA.cur.w<WEEKS){DATA.cur.w++;save();render();window.scrollTo(0,0);} };
+document.getElementById('nvToday').onclick=()=>{ closeSheet(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+
+/* ============ REST TIMER ============ */
+let rI=null,rTot=0,rLeft=0;
+function startRest(sec){ clearInterval(rI); rTot=rLeft=sec; const el=document.getElementById('rest'); el.classList.add('on'); tick();
+  rI=setInterval(()=>{ rLeft--; tick(); if(rLeft<=0){ clearInterval(rI); el.classList.remove('on'); if(navigator.vibrate) navigator.vibrate([200,100,200]); beep(); } },1000); }
+function tick(){ document.getElementById('rt').textContent=`${Math.floor(rLeft/60)}:${String(rLeft%60).padStart(2,'0')}`; document.getElementById('rbar').style.width=(rLeft/rTot*100)+'%'; }
+document.getElementById('rstop').onclick=()=>{ clearInterval(rI); document.getElementById('rest').classList.remove('on'); };
+function beep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(); const gn=c.createGain(); o.connect(gn); gn.connect(c.destination); o.frequency.value=880; gn.gain.value=.15; o.start(); o.stop(c.currentTime+.35); }catch(e){} }
+
+/* ============ SHEETS ============ */
+function openSheet(html){ document.getElementById('sheetIn').innerHTML=html; document.getElementById('sheet').classList.add('on'); }
+function closeSheet(){ document.getElementById('sheet').classList.remove('on'); }
+document.getElementById('sheet').addEventListener('click',e=>{ if(e.target.id==='sheet') closeSheet(); });
+
+function showHist(d,e){
+  const ex=DAYS[d].ex[e]; let rows='';
+  for(let w=1;w<=WEEKS;w++){ const g=get(w,d,e); if(g&&g.sets.some(s=>s&&(s.w||s.r))) rows+=`<div class="wkrow"><span>Săpt. ${w}${isDeload(w)?' ⇩':''}</span><span>${esc(fmtSets(g.sets))}</span></div>`; }
+  openSheet(`<h3>${esc(ex.n)}</h3><p>${DAYS[d].name} · ${ex.t}</p><div class="hist">${rows||'<div class="empty">Nimic logat încă.</div>'}</div>
+  <div class="btns" style="margin-top:14px"><button onclick="closeSheet()">Închide</button></div>`);
+}
+
+document.getElementById('nvBack').onclick=()=>{
+  const n=Object.values(DATA.log).filter(g=>g.sets.some(s=>s&&s.w)).length;
+  openSheet(`<h3>Backup</h3><p>${n} exerciții logate · salvat local pe acest telefon${DATA.updated?' · ultima salvare '+new Date(DATA.updated).toLocaleString('ro-RO'):''}</p>
+  <div class="btns">
+    <button class="pri" id="bExp">Exportă fișier JSON</button>
+    <button id="bCopy">Copiază datele în clipboard</button>
+    <label><input type="file" id="bImp" accept=".json,application/json">Importă din fișier</label>
+    <button id="bPaste">Importă din clipboard</button>
+    <button class="danger" id="bReset">Șterge tot și pornește de la zero</button>
+    <button onclick="closeSheet()">Închide</button>
+  </div>
+  <div class="tip">Datele stau în memoria Safari pentru acest site. Rămân după ce închizi aplicația. Se pierd doar dacă ștergi datele site-ului din setări sau muți aplicația pe altă adresă. Fă un export la fiecare 2-3 săptămâni și trimite-l pe Drive.</div>`);
+  document.getElementById('bExp').onclick=exportJson;
+  document.getElementById('bCopy').onclick=async()=>{ try{ await navigator.clipboard.writeText(JSON.stringify(DATA)); status('Copiat'); }catch(e){ status('Clipboard indisponibil'); } };
+  document.getElementById('bImp').onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importJson(r.result); r.readAsText(f); };
+  document.getElementById('bPaste').onclick=async()=>{ try{ importJson(await navigator.clipboard.readText()); }catch(e){ status('Clipboard indisponibil'); } };
+  document.getElementById('bReset').onclick=()=>{ if(confirm('Ștergi toate datele logate? Nu se poate anula.')){ DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString()}; flush(); closeSheet(); render(); } };
+};
+async function exportJson(){
+  const txt=JSON.stringify(DATA,null,1); const name=`ppl_backup_${new Date().toISOString().slice(0,10)}.json`;
+  const blob=new Blob([txt],{type:'application/json'}); const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+function importJson(txt){
+  try{ const o=JSON.parse(txt); if(!o||typeof o.log!=='object') throw 0;
+    if(!confirm('Înlocuiești datele curente cu cele din backup?')) return;
+    DATA=Object.assign({v:6,log:{},cur:{w:1,d:0}},o); flush(); closeSheet(); render(); status('Importat');
+  }catch(e){ alert('Fișierul nu e un backup valid.'); }
+}
+
+document.getElementById('nvInfo').onclick=()=>{
+  let h='<h3>Programul</h3><p>Push / Pull / Legs × 2 pe săptămână, 24 săptămâni, deload în săptămânile 6, 12, 18, 24.</p>';
+  DAYS.forEach(d=>{ h+=`<div style="margin:12px 0 4px;font-weight:700">${d.name} <span style="color:var(--mute);font-weight:500">· ${d.sub}</span></div>`; d.ex.forEach(x=>h+=`<div class="row"><span>${esc(x.n)}</span><span>${x.t}</span></div>`); });
+  h+=`<div class="tip"><b>Hipertrofie, regulile care contează:</b> 10-20 seturi pe grupă pe săptămână (programul e la 12-16), fiecare set la RIR 1-2, ultimul set al fiecărui exercițiu la RIR 0-1 în săptămâna dinaintea deloadului. Excentrică controlată 2-3s, amplitudine completă cu accent pe poziția de întindere. Proteine 1,6-2,2 g/kg, somn 7-9 h, surplus caloric mic (200-300 kcal). Bifează RIR-ul ultimului set: fără el nu pot măsura intensitatea reală.<br><br>
+  <b>Deload:</b> programat în săptămânile 6, 12, 18, 24 (jumătate din seturi, aceeași greutate, RIR 3-4). Din Progres poți pune unul manual mai devreme dacă apar regres pe mai multe exerciții, RIR 0 fără creștere, somn prost sau DOMS care nu trece. Sărirea deloadului nu dă mușchi în plus, dă doar accidentări.<br><br>
+  <b>Progresie dublă:</b> când atingi capătul de sus al intervalului la toate seturile cu RIR 1-2, crești greutatea (2,5 kg la bară, 2 kg la gantere) și revii la capătul de jos.<br><br>
+  <b>Deget:</b> cârlige/chingi la orice tragere grea (RDL, ramat, shrugs, tracțiuni). Flexiile cu bară EZ și gantere se testează cu greutate mică; dacă doare, alternativa cu manșetă la încheietură. Durere la încărcare = schimbi exercițiul, nu strângi din dinți.<br><br>
+  <b>Pauze:</b> butonul de sub fiecare exercițiu pornește cronometrul; bifarea exercițiului îl pornește automat.</div>
+  <div class="btns" style="margin-top:14px"><button onclick="closeSheet()">Închide</button></div>`;
+  openSheet(h);
+};
+
+
+/* ============ ANALYTICS ============ */
+const MUSCLES=[['piept','Piept'],['umeri','Umeri'],['brate','Brațe'],['spate','Spate'],['cvadriceps','Cvadriceps'],['posterior','Posterior']];
+const e1rm=s=>s&&s.w&&s.r?+s.w*(1+ +s.r/30):0;
+function range(t){ const m=t.match(/(\d+)\s*-\s*(\d+)/); return m?[+m[1],+m[2]]:[8,12]; }
+function series(d,e){ const out=[]; for(let w=1;w<=WEEKS;w++){ const g=get(w,d,e); if(!g) continue; const b=best(g.sets); if(b&&!isDeload(w)) out.push({w,v:e1rm(b),ton:g.sets.reduce((a,s)=>a+(s&&s.w&&s.r?s.w*s.r:0),0),sets:g.sets.filter(s=>s&&s.w&&s.r)}); } return out; }
+function trend(ser){ if(ser.length<2) return null; const last=ser.slice(-4); return (last[last.length-1].v-last[0].v)/last[0].v; }
+function status3(ser){ if(ser.length<2) return 'none'; const l=ser.slice(-3).map(x=>x.v); const up=l[l.length-1]>l[0]*1.01, down=l[l.length-1]<l[0]*0.99;
+  if(up) return 'up'; if(down) return 'down'; return ser.length>=3?'stag':'flat'; }
+const score=t=>t==null?null:Math.max(0,Math.min(100,Math.round(50+t*500)));
+function weekTon(w){ let t=0; DAYS.forEach((d,di)=>d.ex.forEach((x,ei)=>{ const g=get(w,di,ei); if(g) g.sets.forEach(s=>{ if(s&&s.w&&s.r) t+=s.w*s.r; }); })); return t; }
+function analyze(){
+  const per=[]; DAYS.forEach((d,di)=>d.ex.forEach((x,ei)=>{ const ser=series(di,ei); per.push({d:di,e:ei,name:x.n,day:d.name,m:x.m,ser,tr:trend(ser),st:status3(ser),rng:range(x.t),compound:ei===0}); }));
+  const muscles=MUSCLES.map(([k,l])=>{ const xs=per.filter(p=>p.m===k&&p.tr!=null); const s=xs.length?Math.round(xs.reduce((a,p)=>a+score(p.tr),0)/xs.length):null; return {k,l,s,n:xs.length}; });
+  const weeks=[]; for(let w=1;w<=WEEKS;w++){ const t=weekTon(w); if(t>0) weeks.push({w,t,deload:isDeload(w)}); }
+  const done=[]; for(let w=1;w<=WEEKS;w++) for(let d=0;d<6;d++){ if(hasAnyData(w,d)) done.push({w,d,full:dayDone(w,d)}); }
+  const lastW=weeks.length?weeks[weeks.length-1].w:0;
+  const planned=lastW?(lastW-1)*6+Math.max(...done.filter(x=>x.w===lastW).map(x=>x.d+1),0):0;
+  const consist=planned?Math.round(done.filter(x=>x.full).length/planned*100):null;
+  const rirs=[]; for(let w=1;w<=WEEKS;w++) for(let d=0;d<6;d++) DAYS[d].ex.forEach((x,ei)=>{ const g=get(w,d,ei); if(g&&g.rir!=null&&!isDeload(w)) rirs.push({w,r:g.rir}); });
+  const logged=per.flatMap(p=>p.ser.flatMap(s=>s.sets.map(x=>[x,p.rng])));
+  const inRange=rirs.length>=6?Math.round(rirs.filter(x=>x.r<=2).length/rirs.length*100):(logged.length?Math.round(logged.filter(([s,r])=>s.r>=r[0]).length/logged.length*100):null);
+  const fatigue=[]; const rec=per.filter(p=>p.st==='down'); if(rec.length>=4) fatigue.push(`${rec.length} exerciții în regres`);
+  const lastRir=rirs.filter(x=>x.w===lastW); if(lastRir.length>=4&&lastRir.filter(x=>x.r===0).length/lastRir.length>.5&&progresieLow()) fatigue.push('RIR 0 frecvent fără progres');
+  function progresieLow(){ const t=per.filter(p=>p.st!=='none'); return t.length&&t.filter(p=>p.st==='up').length/t.length<.4; }
+  const comp=per.filter(p=>p.compound&&p.tr!=null); const forta=comp.length?Math.round(comp.reduce((a,p)=>a+score(p.tr),0)/comp.length):null;
+  const nd=weeks.filter(x=>!x.deload); const volum=nd.length>=2?score((nd[nd.length-1].t-nd[Math.max(0,nd.length-4)].t)/nd[Math.max(0,nd.length-4)].t):null;
+  const withTr=per.filter(p=>p.st!=='none'); const progresie=withTr.length?Math.round(withTr.filter(p=>p.st==='up').length/withTr.length*100):null;
+  const shares=[0,0,0]; if(lastW){ DAYS.forEach((d,di)=>d.ex.forEach((x,ei)=>{ const g=get(lastW,di,ei)||get(lastW-1,di,ei); if(g) g.sets.forEach(s=>{ if(s&&s.w&&s.r) shares[di%3]+=s.w*s.r; }); })); }
+  const echilibru=Math.max(...shares)>0?Math.round(Math.min(...shares)/Math.max(...shares)*100):null;
+  const profile=[['Forță',forta],['Volum',volum],['Consistență',consist],['Intensitate',inRange],['Progresie',progresie],['Echilibru',echilibru]];
+  return {per,muscles,weeks,profile,lastW,fatigue,rirs};
+}
+function radar(axes,size=300){
+  const c=size/2,r=size/2-40,n=axes.length; const pt=(i,v)=>{ const a=-Math.PI/2+i*2*Math.PI/n; return [c+Math.cos(a)*r*v,c+Math.sin(a)*r*v]; };
+  let g=''; [.25,.5,.75,1].forEach(v=>{ g+=`<polygon points="${axes.map((_,i)=>pt(i,v).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="1"/>`; });
+  axes.forEach((_,i)=>{ const [x,y]=pt(i,1); g+=`<line x1="${c}" y1="${c}" x2="${x}" y2="${y}" stroke="var(--line)"/>`; });
+  const has=axes.some(a=>a[1]!=null);
+  const poly=axes.map((a,i)=>pt(i,(a[1]??0)/100).join(',')).join(' ');
+  if(has) g+=`<polygon points="${poly}" fill="rgba(224,161,58,.28)" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round"/>`;
+  axes.forEach((a,i)=>{ const [x,y]=pt(i,1.22); const v=a[1]; g+=`<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="600" fill="var(--fg)">${a[0]}</text><text x="${x}" y="${y+14}" text-anchor="middle" dominant-baseline="middle" font-size="11" fill="${v==null?'var(--mute)':v>=60?'var(--up)':v<=40?'var(--down)':'var(--acc)'}">${v==null?'–':v}</text>`; if(has&&v!=null){ const [px,py]=pt(i,v/100); g+=`<circle cx="${px}" cy="${py}" r="4" fill="var(--acc)"/>`; } });
+  return `<svg viewBox="0 0 ${size} ${size}" width="100%" style="max-width:340px;display:block;margin:0 auto">${g}</svg>`;
+}
+function bars(weeks){
+  if(!weeks.length) return ''; const W=340,H=120,pad=22,bw=Math.min(28,(W-pad*2)/weeks.length-4),max=Math.max(...weeks.map(x=>x.t));
+  let g=''; weeks.forEach((x,i)=>{ const h=x.t/max*(H-30); const px=pad+i*((W-pad*2)/weeks.length)+((W-pad*2)/weeks.length-bw)/2;
+    g+=`<rect x="${px}" y="${H-12-h}" width="${bw}" height="${h}" rx="3" fill="${x.deload?'var(--deload)':'var(--acc)'}"/><text x="${px+bw/2}" y="${H-1}" font-size="10" text-anchor="middle" fill="var(--mute)">${x.w}</text><text x="${px+bw/2}" y="${H-16-h}" font-size="9" text-anchor="middle" fill="var(--mute)">${(x.t/1000).toFixed(1)}t</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="display:block">${g}</svg>`;
+}
+const STL={up:['▲','progresezi','var(--up)'],down:['▼','regresezi','var(--down)'],stag:['▬','stagnezi','var(--acc)'],flat:['▬','stabil','var(--mute)'],none:['·','date puține','var(--mute)']};
+function renderProgress(){
+  const A=analyze(); const m=document.getElementById('main'); m.innerHTML='';
+  document.getElementById('days').style.display='none';
+  const up=A.per.filter(p=>p.st==='up').length, st=A.per.filter(p=>p.st==='stag').length, dn=A.per.filter(p=>p.st==='down').length, tot=A.per.filter(p=>p.st!=='none').length;
+  let verdict= !tot ? 'Loghează cel puțin 2 săptămâni la același exercițiu ca să apară comparațiile.'
+    : `${up} din ${tot} exerciții cu istoric progresează, ${st} stagnează, ${dn} regresează. `+(up/tot>=.6?'Programul funcționează, continuă.':st>=up?'Prea multe stagnări: verifică somnul și mâncarea, apoi schimbă varianta la ce e blocat de 3 săptămâni.':'Progres mixt, normal după primele săptămâni.');
+  m.insertAdjacentHTML('beforeend',`<div class="dayhead"><h1>Progres</h1><span>${A.lastW?'până la săpt. '+A.lastW:''}</span></div>
+   <div class="ex"><div style="font-size:14px;line-height:1.45">${verdict}</div></div>
+   <div class="ex"><h2 style="margin:0 0 4px;font-size:15px">Ce merge și ce nu</h2><div class="alt" style="display:block;margin:0 0 6px">Scor 50 = staționar. Peste 60 crește, sub 40 scade, pe ultimele 4 săptămâni logate (e1RM Epley, cel mai bun set).</div>${radar(A.muscles.map(x=>[x.l,x.s]))}</div>
+   <div class="ex"><h2 style="margin:0 0 4px;font-size:15px">Profilul tău</h2><div class="alt" style="display:block;margin:0 0 6px">Forță = trend la primul exercițiu din fiecare zi. Volum = tonaj săptămânal. Consistență = zile complet bifate. Intensitate = seturi în intervalul de repetări. Progresie = % exerciții în urcare. Echilibru = push/pull/legs.</div>${radar(A.profile)}</div>
+   <div class="ex"><h2 style="margin:0 0 4px;font-size:15px">Deload</h2><div style="font-size:14px;line-height:1.45">${(()=>{ const cw=DATA.cur.w; const nd=nextDeload(A.lastW||cw); const sched=nd?`Următorul deload programat: săptămâna ${nd}${nd-(A.lastW||cw)>0?' (peste '+(nd-(A.lastW||cw))+' săpt.)':' (acum)'}.`:'Programul s-a terminat.';
+     const f=A.fatigue.length?`<div style="color:var(--down);margin-top:6px">Semne de oboseală acumulată: ${A.fatigue.join(', ')}. Recomandare: deload anticipat săptămâna viitoare, nu aștepta programarea.</div>`:`<div style="color:var(--mute);margin-top:6px">Fără semne de oboseală acumulată. Ține-te de programare.</div>`;
+     return sched+f; })()}</div>
+     <div class="btns" style="margin-top:10px"><button id="bDeload">${isDeload(DATA.cur.w+1)?'Anulează deloadul manual din săpt. '+(DATA.cur.w+1):'Pune deload săptămâna viitoare (săpt. '+(DATA.cur.w+1)+')'}</button></div></div>
+   <div class="ex"><h2 style="margin:0 0 6px;font-size:15px">Tonaj pe săptămână</h2>${bars(A.weeks)||'<div class="empty">Nimic logat.</div>'}</div>`);
+  const cmp=A.lastW>1?DAYS.map((d,di)=>{ const a=A.per.filter(p=>p.d===di); const rows=a.map(p=>{ const s=p.ser; const cur=s.find(x=>x.w===A.lastW), prev=s.filter(x=>x.w<A.lastW).slice(-1)[0]; if(!cur||!prev) return ''; const dv=(cur.v-prev.v)/prev.v*100; return `<div class="row"><span>${esc(p.name.split(' (')[0].slice(0,34))}</span><span style="color:${dv>1?'var(--up)':dv<-1?'var(--down)':'var(--mute)'}">${dv>0?'+':''}${dv.toFixed(1)}%</span></div>`; }).join(''); return rows?`<div style="font-weight:700;margin:10px 0 2px">${d.name}</div>${rows}`:''; }).join(''):'';
+  if(cmp) m.insertAdjacentHTML('beforeend',`<div class="ex"><h2 style="margin:0;font-size:15px">Săptămâna ${A.lastW} față de precedenta</h2><div class="alt" style="display:block">Variație e1RM la cel mai bun set.</div>${cmp}</div>`);
+  const list=A.per.filter(p=>p.st!=='none').sort((a,b)=>['stag','down','flat','up'].indexOf(a.st)-['stag','down','flat','up'].indexOf(b.st));
+  if(list.length) m.insertAdjacentHTML('beforeend',`<div class="ex"><h2 style="margin:0 0 4px;font-size:15px">Exercițiu cu exercițiu</h2>${list.map(p=>{ const s=STL[p.st]; const last=p.ser[p.ser.length-1]; return `<div class="row"><span style="color:var(--fg)">${esc(p.name.split(' (')[0].slice(0,30))}<br><span style="font-size:12px;color:var(--mute)">${p.day} · ${last.sets.map(x=>x.w+'×'+x.r).join(' ')}</span></span><span style="color:${s[2]};font-weight:600;text-align:right">${s[0]} ${s[1]}${p.st==='stag'?'<br><span style="font-size:11px;font-weight:400;color:var(--mute)">3 săpt. fără creștere: +2,5 kg sau varianta B</span>':''}</span></div>`; }).join('')}</div>`);
+  document.getElementById('nvToday').classList.remove('on'); document.getElementById('nvProg').classList.add('on');
+  const bd=document.getElementById('bDeload'); if(bd) bd.onclick=()=>{ const w=DATA.cur.w+1; if(DELOAD.includes(w)) return; DATA.deloads=DATA.deloads||[]; const i=DATA.deloads.indexOf(w); if(i>=0) DATA.deloads.splice(i,1); else DATA.deloads.push(w); save(); renderProgress(); };
+}
+document.getElementById('nvProg').onclick=()=>{ closeSheet(); renderProgress(); window.scrollTo(0,0); };
+
+/* ============ INIT ============ */
+load(); render();
+(function(){ let bad=false; try{ bad=location.origin==='null'||window.top!==window.self||/claude\.(ai|site)/.test(location.hostname); }catch(e){ bad=true; }
+  if(bad) document.getElementById('main').insertAdjacentHTML('afterbegin','<div class="banner" style="background:#3a1a16;border-color:var(--down);color:#f3c9c0">Această adresă nu păstrează datele între sesiuni (cadru izolat). Ce scrii aici dispare la închidere. Instalează fișierul pe o adresă proprie (GitHub Pages / Cloudflare Pages) și deschide-l de acolo.</div>'); })();
+</script>
+</body>
+</html>
