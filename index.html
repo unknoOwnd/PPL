@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="ro" data-theme="aqua">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PPL">
+<meta name="theme-color" content="#0a0e13">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>PPL</title>
+<style>
+/* Font: DM Sans (subset), SIL Open Font License 1.1, © The DM Sans Project Authors */
+@font-face{font-family:"PPL Sans";src:url(data:font/woff;base64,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) format("woff");font-weight:400 800;font-style:normal;font-display:block}
+:root{
+  --ink:#0a0e13; --steel:#121922; --steel2:#18212c; --steel3:#212c39; --well:#0c1118;
+  --line:rgba(160,190,220,.10); --line2:rgba(160,190,220,.18);
+  --chalk:#eef3f8; --fg2:#c2ccd8; --slate:#8794a6; --dim:#586577;
+  --a1:#7fe2ff; --a2:#3a9dff; --on:#03141f; --soft:rgba(110,205,255,.10); --soft2:rgba(110,205,255,.2);
+  --body:#1a232e; --mu0:#2b3744; --mux:#232d38;
+  --m1:#235c77; --m2:#2a8fba; --m2b:#216f93; --m3:#3ab9e6; --m3b:#2491c0; --m4:#8ae7ff; --m4b:#38b6ee;
+  --gold:#ffd27a; --goldsoft:rgba(255,210,122,.13); --amber:#ffb65c; --ambersoft:rgba(255,182,92,.13); --rose:#ff8585; --good:#5fe0a8;
+  --grad:linear-gradient(135deg,var(--a1),var(--a2));
+  --r:22px;
+  --font:"PPL Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+html[data-theme=volt]{--a1:#e2ff6b;--a2:#9fdc3c;--on:#101b00;--soft:rgba(200,255,90,.09);--soft2:rgba(200,255,90,.19);--m1:#46591f;--m2:#7ba02a;--m2b:#5c7a22;--m3:#aad636;--m3b:#84ae2c;--m4:#e6ff7a;--m4b:#b4e23e}
+html[data-theme=ember]{--a1:#ffc07a;--a2:#ff6a3d;--on:#200b00;--soft:rgba(255,150,80,.10);--soft2:rgba(255,150,80,.21);--m1:#6a2f22;--m2:#b24a2a;--m2b:#8a3a23;--m3:#ef7038;--m3b:#c6542c;--m4:#ffc684;--m4b:#ff8443}
+html[data-theme=violet]{--a1:#d3c4ff;--a2:#8a78ff;--on:#0e0824;--soft:rgba(165,140,255,.12);--soft2:rgba(165,140,255,.24);--m1:#3a3472;--m2:#6257c0;--m2b:#4b4298;--m3:#8d7df4;--m3b:#6c5fd2;--m4:#d8caff;--m4b:#9685ff}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--ink);color:var(--chalk);font:500 15px/1.45 var(--font);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom));overscroll-behavior-y:none;
+  background:radial-gradient(130% 440px at 50% -140px,var(--soft2),transparent 70%) fixed,var(--ink)}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+/* antet */
+header{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) 16px 12px;background:rgba(10,14,19,.84);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px}
+.ttl{flex:1;min-width:0}
+.ttl h1{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.15;white-space:nowrap}
+.wsub{display:flex;gap:10px;align-items:center;font-size:12.5px;color:var(--slate);white-space:nowrap}
+.wsub b{color:var(--a1);font-weight:700}
+.saved{display:flex;align-items:center;gap:5px;color:var(--dim);min-width:0;overflow:hidden;text-overflow:ellipsis}
+.saved::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--good)}
+.saved.err{color:var(--rose)} .saved.err::before{background:var(--rose)}
+.saved:empty{display:none}
+.nb{width:38px;height:38px;border-radius:50%;background:var(--steel2);color:var(--fg2);display:grid;place-items:center;flex:none}
+.nb:disabled{opacity:.3}
+.ring{width:46px;height:46px;flex:none;display:block}
+.tl{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:12px}
+.tl i{height:3px;border-radius:2px;background:var(--steel3)}
+.tl i.p{background:var(--m2b)} .tl i.c{background:var(--a1)}
+.tl i.d{background:none;box-shadow:inset 0 0 0 1px var(--line2)}
+.tl i.d.p{box-shadow:inset 0 0 0 1px var(--m2b)} .tl i.d.c{box-shadow:inset 0 0 0 1px var(--a1)}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.days button{position:relative;height:46px;border-radius:14px;background:var(--steel);border:1px solid transparent;color:var(--slate);font-size:12.5px;font-weight:700;letter-spacing:-.01em}
+.days button span{display:block;margin-top:-7px}
+.days button.on{background:var(--steel3);border-color:var(--line2);color:var(--chalk)}
+.days button u{position:absolute;left:13px;right:13px;bottom:8px;height:3px;border-radius:2px;background:rgba(255,255,255,.05);overflow:hidden}
+.days button u b{display:block;height:100%;border-radius:2px;background:var(--grad)}
+
+main{padding:0 14px}
+.banner{padding:12px 14px;border-radius:16px;background:rgba(255,133,133,.1);color:#ffd4d4;font-size:13.5px;line-height:1.45;margin-top:14px}
+
+/* ziua: figura cu mușchii vizați */
+.hero{margin:14px 0;padding:18px 10px 16px 18px;border-radius:26px;border:1px solid var(--line);overflow:hidden;
+  background:radial-gradient(150px 190px at 80% 48%,var(--soft2),transparent 72%),linear-gradient(160deg,var(--steel3),var(--steel) 64%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.hr{display:flex;gap:6px;align-items:stretch}
+.hx{flex:1;min-width:0;display:flex;flex-direction:column}
+.hero h2{font-size:36px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.hero p{margin-top:7px;color:var(--fg2);font-size:14px}
+.hs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto;padding-top:18px}
+.hs b{display:block;font-size:20px;font-weight:800;letter-spacing:-.035em;line-height:1.15;white-space:nowrap}
+.hs span{font-size:11.5px;color:var(--slate);white-space:nowrap}
+.hf{width:clamp(108px,36vw,148px);flex:none;align-self:center}
+.hn{margin:14px 8px 0 0;padding:10px 12px;border-radius:13px;background:rgba(0,0,0,.24);font-size:12.5px;line-height:1.45;color:var(--fg2)}
+.hn b{color:var(--a1);font-weight:700}
+
+/* carduri */
+.card,.ex{background:linear-gradient(180deg,var(--steel2),var(--steel));border:1px solid var(--line);border-radius:var(--r);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.card{padding:16px;margin-bottom:12px}
+.ex{padding:16px;margin-bottom:12px;transition:border-color .2s}
+.ex.done{border-color:var(--soft2)}
+.exh{display:flex;gap:12px;align-items:flex-start}
+.ix{width:26px;height:26px;border-radius:9px;background:var(--steel3);color:var(--slate);font-size:13px;font-weight:800;display:grid;place-items:center;flex:none;margin-top:1px}
+.ex.done .ix{background:var(--soft2);color:var(--a1)}
+.exh .t{flex:1;min-width:0}
+.exh h3{font-size:17px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+.mm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--slate)}
+.tag{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--steel3);color:var(--fg2);white-space:nowrap}
+.tag.warn{background:var(--ambersoft);color:var(--amber)} .tag.new{background:var(--soft2);color:var(--a1)} .tag.pr{background:var(--goldsoft);color:var(--gold)}
+.chk{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--steel3);color:var(--dim);transition:background .2s,color .2s}
+.chk .ic{width:20px;height:20px;stroke-width:2.5}
+.ex.done .chk{background:var(--grad);color:var(--on);animation:pop .25s ease-out}
+@keyframes pop{0%{transform:scale(.82)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.note{display:none;margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--well);font-size:13.5px;line-height:1.5;color:var(--fg2)}
+.note b{color:var(--chalk);font-weight:700}
+.ex.open .note{display:block}
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--soft)}
+.tgx{min-width:0}
+.tg span{display:block;font-size:12px;color:var(--slate)}
+.tg b{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.2;color:var(--a1);white-space:nowrap}
+.tg em{display:block;font-style:normal;font-size:12px;color:var(--slate)}
+.tg.first{background:var(--well)} .tg.first em{font-size:13px;color:var(--fg2);margin-top:2px}
+.spark{width:74px;height:30px;flex:none;display:block}
+.last{display:flex;align-items:center;gap:8px;margin-top:10px;padding:0 2px;font-size:12.5px;color:var(--slate)}
+.last b{color:var(--fg2);font-weight:600;word-spacing:.3em}
+.tri{width:9px;height:9px;flex:none} .tri.u{fill:var(--good)} .tri.d{fill:var(--rose)}
+.sets{margin-top:12px;display:grid;gap:8px}
+.sh,.set{display:grid;grid-template-columns:24px 1fr 1fr;gap:8px;align-items:center}
+.sh span{font-size:11.5px;color:var(--dim);text-align:center}
+.set .n{font-size:13px;font-weight:700;color:var(--dim);text-align:center}
+.set input{width:100%;height:52px;border-radius:15px;border:1px solid var(--line);background:var(--well);text-align:center;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--chalk);-moz-appearance:textfield;-webkit-appearance:none;appearance:none;transition:border-color .15s,background .15s}
+.set input::-webkit-outer-spin-button,.set input::-webkit-inner-spin-button{-webkit-appearance:none}
+.set input::placeholder{color:#3b4757;font-weight:600}
+.set input:focus{outline:none;border-color:var(--a1);background:#0e1620}
+.set input.over{color:var(--amber)}
+.rir{display:flex;align-items:center;gap:6px;margin-top:14px}
+.rir .l{flex:1;font-size:12.5px;color:var(--slate)}
+.rir button{min-width:40px;height:34px;border-radius:11px;background:var(--steel3);font-size:13.5px;font-weight:700;color:var(--fg2)}
+.rir button.on{background:var(--grad);color:var(--on)}
+.exf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.exf button{height:40px;border-radius:13px;background:var(--steel3);font-size:13px;font-weight:600;color:var(--fg2);display:flex;align-items:center;justify-content:center;gap:6px}
+.exf button .ic{width:16px;height:16px;color:var(--slate)}
+.exf button:active{background:var(--soft2);color:var(--chalk)}
+
+/* rezumat + progres */
+.ch{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.card h4{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.sub{font-size:12.5px;color:var(--slate)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:6px}
+.kpis div{padding:11px 10px;border-radius:15px;background:var(--well);min-width:0}
+.kpis b{display:block;font-size:19px;font-weight:800;letter-spacing:-.04em;line-height:1.2;white-space:nowrap}
+.kpis b.prv{color:var(--gold)}
+.kpis span{font-size:11.5px;color:var(--slate);white-space:nowrap}
+.kpis i{font-style:normal;font-weight:700} .kpis i.u{color:var(--good)} .kpis i.d{color:var(--rose)}
+.bm{padding:10px 18px 0}
+.lg{display:flex;align-items:center;justify-content:center;gap:5px;margin:10px 0 14px;font-size:11.5px;color:var(--slate)}
+.lg i{width:22px;height:6px;border-radius:3px} .lg span:first-child{margin-right:4px} .lg span:last-child{margin-left:4px}
+.mus{display:grid;gap:9px}
+.mus div{display:grid;grid-template-columns:108px 1fr 34px;align-items:center;gap:10px;font-size:13px}
+.mus span{color:var(--fg2)} .mus em{font-style:normal;font-weight:700;text-align:right}
+.mus u{height:6px;border-radius:3px;background:var(--steel3);overflow:hidden} .mus u i{display:block;height:100%;border-radius:3px;background:var(--grad)}
+.fn{margin-top:14px;font-size:12.5px;color:var(--slate);line-height:1.5} .fn b{color:var(--fg2);font-weight:700}
+.pt{margin:18px 2px 14px;font-size:32px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{padding:14px;border-radius:18px;background:linear-gradient(180deg,var(--steel2),var(--steel));border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.045em;line-height:1.15}
+.stat span{font-size:12px;color:var(--slate)}
+.chart{display:block;width:100%;height:auto}
+.chart text{font-family:var(--font);font-weight:600}
+.dts{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.dth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.dth b{font-size:13.5px;font-weight:700} .dth span{font-size:12.5px;font-weight:600;color:var(--slate)}
+.seg{display:flex;padding:4px;border-radius:15px;background:var(--steel);border:1px solid var(--line);margin-bottom:12px}
+.seg button{flex:1;height:36px;border-radius:11px;font-size:13px;font-weight:700;color:var(--slate)}
+.seg button.on{background:var(--steel3);color:var(--chalk)}
+#plist{padding:4px 16px}
+.exrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.exrow:last-child{border-bottom:0}
+.exrow .t{flex:1;min-width:0}
+.t1{font-size:14.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t1 span{color:var(--slate);font-weight:500}
+.t2{font-size:12.5px;color:var(--slate);margin-top:2px}
+.t2 b{color:var(--a1);font-weight:700} .t2 .g{color:var(--gold);font-weight:700}
+.mbar{width:60px;height:5px;border-radius:3px;background:var(--steel3);overflow:hidden;flex:none} .mbar i{display:block;height:100%;border-radius:3px;background:var(--grad)}
+.empty{color:var(--slate);font-size:14px;padding:22px 0;text-align:center}
+
+/* cronometru, navigare */
+.rest{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(24,33,44,.95);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:7}
+.rest.on{display:flex}
+.rest b{font-size:26px;font-weight:800;letter-spacing:-.03em;min-width:62px}
+.rest .bar{flex:1;height:5px;border-radius:3px;background:var(--steel3);overflow:hidden}
+.rest .bar i{display:block;height:100%;width:100%;border-radius:3px;background:var(--grad);transition:width 1s linear}
+.rest button{height:36px;padding:0 12px;border-radius:11px;background:var(--steel3);font-size:13px;font-weight:700;color:var(--fg2)}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;padding:6px;border-radius:24px;background:rgba(19,27,37,.92);border:1px solid var(--line2);box-shadow:0 12px 36px rgba(0,0,0,.5);backdrop-filter:blur(20px) saturate(1.5);-webkit-backdrop-filter:blur(20px) saturate(1.5);z-index:6}
+nav button{flex:1;height:52px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:600;color:var(--slate)}
+nav button .ic{width:21px;height:21px}
+nav button.on{background:var(--steel3);color:var(--chalk)} nav button.on .ic{color:var(--a1)}
+
+/* foi */
+.sheet{position:fixed;inset:0;background:rgba(4,7,10,.64);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:10;display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .in{width:100%;max-height:90vh;max-height:90dvh;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:var(--steel);border-top:1px solid var(--line2);animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(26px);opacity:.5}}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--steel3);margin:0 auto 16px}
+.sheet h3{font-size:23px;font-weight:800;letter-spacing:-.04em;line-height:1.15}
+.lead{margin:6px 0 16px;color:var(--slate);font-size:13.5px;line-height:1.45}
+.lead b{color:var(--a1);font-weight:700}
+.sheet .card{background:var(--well);box-shadow:none}
+.sheet .kpis div{background:var(--steel2)}
+.btns{display:grid;gap:8px;margin-top:16px}
+.btn{height:50px;border-radius:16px;background:var(--steel3);font-size:15px;font-weight:700;color:var(--chalk);display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.btn.pri{background:var(--grad);color:var(--on)}
+.btn.danger{background:rgba(255,133,133,.1);color:var(--rose)}
+.btn input[type=file]{display:none}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row .v{color:var(--slate);white-space:nowrap;font-weight:600}
+.pd{display:flex;align-items:baseline;gap:8px;margin:20px 0 2px}
+.pd b{font-size:17px;font-weight:800;letter-spacing:-.03em} .pd span{font-size:12.5px;color:var(--slate)}
+.tip{font-size:13px;color:var(--slate);line-height:1.55;margin-top:16px}
+.tip b{color:var(--fg2);font-weight:700}
+.sh4{margin-top:24px;font-size:15px;font-weight:700}
+.sw{display:flex;gap:12px;margin-top:12px}
+.sw button{width:46px;height:46px;border-radius:50%;padding:3px;border:2px solid transparent}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%}
+.sw button.on{border-color:var(--chalk)}
+.hrow{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;align-items:start}
+.hrow>span:first-child{color:var(--slate);padding-top:3px}
+.sx{display:flex;flex-wrap:wrap;gap:5px}
+.sx i{font-style:normal;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--steel3);font-size:12.5px}
+.sx i.o{background:var(--ambersoft);color:var(--amber)}
+.was{margin:18px 0 2px;font-size:12.5px;color:var(--dim)}
+.onb{padding:calc(64px + env(safe-area-inset-top)) 10px 0;text-align:center}
+.onb .logo{width:88px;height:88px;margin:0 auto 24px;border-radius:28px;background:linear-gradient(160deg,var(--steel3),var(--steel));border:1px solid var(--line2);display:grid;place-items:center;color:var(--a1)}
+.onb .logo .ic{width:42px;height:42px;stroke-width:1.7}
+.onb h2{font-size:32px;font-weight:800;letter-spacing:-.05em}
+.onb p{margin:8px auto 26px;max-width:290px;color:var(--slate);font-size:14.5px}
+
+.body{display:block;width:100%;height:auto}
+.fig .sil{fill:var(--body)}
+.fig .silo{fill:none;stroke:rgba(200,225,250,.2);stroke-width:.9;stroke-linecap:round}
+.fig .shade{fill:url(#gShade);pointer-events:none}
+.fig .mu{stroke:var(--body);stroke-width:1.1;stroke-linejoin:round}
+.fig .l0{fill:var(--mu0)} .fig .lx{fill:var(--mux)}
+.fig .l1{fill:var(--m1)} .fig .l2{fill:url(#gM2)} .fig .l3{fill:url(#gM3)} .fig .l4{fill:url(#gM4)}
+@media (max-width:359px){.ttl h1{font-size:21px} .ring{display:none} .days button{font-size:11px} .hero h2{font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="defs"></div>
+<header id="hdr">
+  <div class="top">
+    <button class="nb" id="wprev" aria-label="Săptămâna anterioară"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="ttl"><h1 id="wlab">Săptămâna 1</h1><div class="wsub"><span id="wsub"></span><span class="saved" id="status"></span></div></div>
+    <svg class="ring" id="ring" viewBox="0 0 48 48" role="img" aria-label="Zile terminate în săptămână"></svg>
+    <button class="nb" id="wnext" aria-label="Săptămâna următoare"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="tl" id="tl" aria-hidden="true"></div>
+  <div class="days" id="days"></div>
+</header>
+<main id="main"></main>
+
+<div class="rest" id="rest"><b id="rt">2:00</b><div class="bar"><i id="rbar"></i></div><button id="radd">+30 s</button><button id="rstop">Oprește</button></div>
+
+<nav>
+  <button id="nvToday" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Antrenament</button>
+  <button id="nvProg"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Progres</button>
+  <button id="nvInfo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Program</button>
+  <button id="nvBack"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Backup</button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script>
+/* ===== PROGRAM (aceeași ordine a exercițiilor ca în jurnalul vechi, ca istoricul să rămână legat) ===== */
+const WEEKS=24, DELOAD=[6,10,13,16,19,22];   // din săpt. 10: deload după fiecare 2 săptămâni grele
+const KEY='ppl_bara_v6';
+const INC={bar:2.5,mac:2.5,lp:5,db:1,ez:1,cab:1};
+const DAYS=[{"k":"pushA","s":"Push","v":"A","name":"Push A","sub":"accent piept","ex":[{"m":"piept","n":"Presă înclinată cu bară, 30°","t":"3 × 6-10","sets":3,"rest":150,"note":"Bara jos la nivelul pieptului, coate ~45°. Excentrică controlată, 2s.","eq":"bar","mu":[["chest","delt_f"],["triceps"]]},{"m":"piept","n":"Presă orizontală cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"Întindere completă jos, nu bloca coatele sus.","eq":"db","mu":[["chest"],["delt_f","triceps"]]},{"m":"piept","n":"Fluturări gantere, bancă înclinată","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate ușor îndoite, fixe. Tensiune în întindere, nu strânge sus.","eq":"db","mu":[["chest"],["delt_f"]]},{"m":"umeri","n":"Lateral raise cu gantere","t":"3 × 12-20","sets":3,"rest":75,"note":"Ușoară aplecare înainte, ridici cu cotul, nu cu mâna.","eq":"db","mu":[["delt_s"],["traps"]]},{"m":"brate","n":"Skull crusher cu bară EZ","t":"3 × 10-15","sets":3,"rest":90,"note":"Bara peste cap (nu la frunte) ca să ții capul lung întins. Coate fixe.","eq":"ez","mu":[["triceps"],[]]},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate lângă urechi, întindere maximă jos.","eq":"ez","mu":[["triceps"],[]]}]},{"k":"pullA","s":"Pull","v":"A","name":"Pull A","sub":"accent lățime","ex":[{"m":"spate","n":"Tracțiuni lestate (cârlige) / lat pulldown aparat cu discuri","t":"3 × 6-10","sets":3,"rest":150,"note":"Cârlige/chingi obligatoriu. La aparat cu discuri: kg per mână.","alt":"Dacă degetul doare la bară: lat pulldown aparat cu discuri, kg per mână.","eq":"mac","mu":[["lats"],["biceps","upback"]]},{"m":"spate","n":"Ramat cu bară, aplecat (chingi)","t":"3 × 8-12","sets":3,"rest":150,"note":"Trunchi ~45°, tragi spre abdomenul inferior, lombară neutră. Chingi, nu strânge bara cu degetele.","eq":"bar","mu":[["upback","lats"],["delt_r","biceps","lowback"]]},{"m":"spate","n":"Pullover cu ganteră","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate ușor îndoite, coborâre lentă până simți dorsalul întins. Ținută cu palmele sub disc, fără priză pe mâner.","eq":"db","mu":[["lats"],["chest","triceps"]]},{"m":"umeri","n":"Rear delt fly gantere, piept pe bancă înclinată","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept sprijinit pe bancă, greutate mică, pauză 1s sus.","eq":"db","mu":[["delt_r"],["upback"]]},{"m":"brate","n":"Flexii biceps pe bancă înclinată, gantere","t":"3 × 8-12","sets":3,"rest":75,"note":"Capul lung în întindere. Priză neutră-supinată, testează cu greutate mică.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"db","mu":[["biceps"],["forearm"]]},{"m":"brate","n":"Curl cu bară EZ","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză pe porțiunea înclinată a barei EZ, coate fixe lângă corp, coborâre în 2-3 secunde. Dacă degetul doare, ia o priză mai lată sau fă hammer curl cu gantere.","eq":"ez","mu":[["biceps"],["forearm"]],"since":10,"was":"Cable curl cu manșetă la încheietură"}]},{"k":"legsA","s":"Legs","v":"A","name":"Legs A","sub":"accent cvadriceps","ex":[{"m":"cvadriceps","n":"Genuflexiuni cu bară (high-bar)","t":"3 × 6-10","sets":3,"rest":180,"note":"Adâncime completă cât permite mobilitatea, genunchii merg înainte peste degete. Trunchi cât mai vertical.","eq":"bar","mu":[["quads","glutes"],["lowback","hams"]]},{"m":"cvadriceps","n":"Presă picioare","t":"3 × 8-12","sets":3,"rest":120,"note":"Tălpi la mijloc, coboară până femurul e sub paralel, nu ridica bazinul.","eq":"lp","mu":[["quads"],["glutes"]]},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus, coborâre 2-3s.","eq":"mac","mu":[["quads"],[]]},{"m":"posterior","n":"Leg curl așezat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șold flectat = femural mai întins decât la lying. Excentrică lentă.","eq":"mac","mu":[["hams"],[]]},{"m":"posterior","n":"Gambe stând cu bară (Smith sau presă)","t":"4 × 8-12","sets":4,"rest":75,"note":"Pauză 1s jos în întindere, sus pe vârfuri complet.","eq":"bar","mu":[["calves"],[]]},{"m":"core","n":"Abdomen încărcat (crunch cu disc / ridicări genunchi la bară)","t":"3 × 10-15","sets":3,"rest":60,"note":"La bară folosești cârlige. Rulează coloana, nu doar flexie de șold.","eq":"mac","mu":[["abs"],[]]}]},{"k":"pushB","s":"Push","v":"B","name":"Push B","sub":"accent umeri","ex":[{"m":"umeri","n":"Presă militară cu bară, stând","t":"3 × 6-10","sets":3,"rest":180,"note":"Fesieri și abdomen încordate, bara urcă în linie dreaptă, capul se dă înapoi și revine.","eq":"bar","mu":[["delt_f"],["delt_s","triceps","traps"]]},{"m":"piept","n":"Presă înclinată cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"30-45°, coborâre până gantera e la nivelul pieptului.","eq":"db","mu":[["chest","delt_f"],["triceps"]]},{"m":"umeri","n":"Lateral raise cu gantere","t":"4 × 12-20","sets":4,"rest":60,"note":"Volum mare, greutate mică. Ultimul set poate fi drop set.","eq":"db","mu":[["delt_s"],["traps"]]},{"m":"piept","n":"Fluturări gantere orizontal (sau pec deck)","t":"2 × 10-15","sets":2,"rest":75,"note":"Întindere completă jos, controlat.","eq":"mac","mu":[["chest"],["delt_f"]]},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate lângă urechi, nu le lăsa să fugă în lateral.","eq":"ez","mu":[["triceps"],[]]},{"m":"brate","n":"Presă cu priză îngustă, bară EZ","t":"2 × 10-15","sets":2,"rest":75,"note":"Culcat pe bancă, mâinile la lățimea umerilor pe bara EZ, coate aproape de corp. Bara coboară spre partea de jos a pieptului.","eq":"ez","mu":[["triceps"],["chest","delt_f"]],"since":10,"was":"Kickback triceps gantere (sau pushdown frânghie)","muWas":[["triceps"],[]]}]},{"k":"pullB","s":"Pull","v":"B","name":"Pull B","sub":"accent grosime + trapez","ex":[{"m":"spate","n":"T-bar row / ramat cu bară priză supinată (chingi)","t":"3 × 6-10","sets":3,"rest":150,"note":"Chingi obligatoriu. Coate aproape de corp, tragi spre buric.","eq":"bar","mu":[["upback","lats"],["biceps","delt_r","lowback"]]},{"m":"spate","n":"Ramat cu ganteră, unilateral (chingi)","t":"3 × 8-12","sets":3,"rest":90,"note":"Mâna liberă pe bancă. Întindere completă jos, cot spre șold sus.","eq":"db","mu":[["lats","upback"],["biceps","delt_r"]]},{"m":"spate","n":"Shrugs cu bară (chingi)","t":"3 × 10-15","sets":3,"rest":75,"note":"Pauză 1s sus, coborâre lentă. Fără rotiri.","eq":"bar","mu":[["traps"],["forearm"]]},{"m":"umeri","n":"Rear delt row (aparat)","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept lipit de pernă, coatele ies larg în lateral la nivelul umerilor, strângi omoplații o secundă la final. Chingi dacă mânerul deranjează degetul.","eq":"mac","mu":[["delt_r","upback"],["traps","biceps"]],"since":10,"was":"Face pull (sau rear delt fly gantere)","muWas":[["delt_r","upback"],["traps"]]},{"m":"brate","n":"Preacher curl cu bară EZ","t":"3 × 8-12","sets":3,"rest":75,"note":"Doar dacă degetul permite. Nu ridica cotul de pe pernă, întindere completă jos.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"ez","mu":[["biceps"],["forearm"]]},{"m":"brate","n":"Hammer curl gantere","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză neutră, mai blândă pentru deget. Testează.","alt":"Dacă doare: cable curl cu manșetă, 2 × 12-15.","eq":"db","mu":[["biceps","forearm"],[]]}]},{"k":"legsB","s":"Legs","v":"B","name":"Legs B","sub":"accent posterior","ex":[{"m":"posterior","n":"RDL cu bară (cârlige obligatoriu)","t":"4 × 6-10","sets":4,"rest":180,"note":"Excentrică 3s, bara lipită de tibie, te oprești înainte de rotunjirea lombarei. Cel mai mare consumator de priză din program.","eq":"bar","mu":[["hams","glutes"],["lowback","forearm"]]},{"m":"posterior","n":"Leg curl culcat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șoldul rămâne pe pernă, pauză 1s sus.","eq":"mac","mu":[["hams"],["calves"]]},{"m":"cvadriceps","n":"Bulgarian split squat cu gantere","t":"3 × 8-12 / picior","sets":3,"rest":120,"note":"Trunchi ușor aplecat pentru fesier. Loghezi per picior aceeași greutate.","alt":"Dacă genunchiul sau echilibrul nu permit: presă picioare, tălpi sus și late, 3 × 8-12.","eq":"db","mu":[["quads","glutes"],["hams"]]},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus.","eq":"mac","mu":[["quads"],[]]},{"m":"posterior","n":"Gambe așezat","t":"4 × 10-15","sets":4,"rest":60,"note":"Pauză 1s jos în întindere.","eq":"mac","mu":[["calves"],[]]},{"m":"core","n":"Abdomen încărcat","t":"3 × 10-15","sets":3,"rest":60,"note":"Variază față de Legs A: dacă acolo ai făcut crunch, aici ridicări de genunchi.","eq":"db","mu":[["abs"],[]]}]}];
+const MNAME={chest:'Piept',delt_f:'Umeri față',delt_s:'Umeri laterali',delt_r:'Umeri spate',biceps:'Biceps',triceps:'Triceps',forearm:'Antebrațe',abs:'Abdomen',lats:'Dorsali',traps:'Trapez',upback:'Spate mijloc',lowback:'Lombari',glutes:'Fesieri',quads:'Cvadriceps',hams:'Femurali',calves:'Gambe'};
+const THEMES=[['aqua','#7fe2ff','#3a9dff'],['volt','#e2ff6b','#9fdc3c'],['ember','#ffc07a','#ff6a3d'],['violet','#d3c4ff','#8a78ff']];
+/* ===== FIGURĂ ANATOMICĂ =====
+   Desen original. Se desenează jumătatea stângă; dreapta se obține în oglindă față de axa x=100.4.
+   Cheile care încep cu "_" sunt detalii fără date (gât, rotulă etc.). */
+const AX=100.4;
+const SIL='M100.4,3 C91.6,3 85,11.4 85,23.6 C85,31 86.6,37.4 89.2,41.8 C90.6,43.8 92,45.4 92.6,46.8 L92.3,53 C91.5,56 88,58.5 83,60.5 C78,62.5 73,64 68.5,65.5 C60.6,66 53.4,70 50.8,77.4 C48.8,83.4 48.8,90 49.6,96 C48.6,106 47.2,116 46.2,126 C45.7,132 44.8,137 43.6,142 C40.4,148 38.6,156 38,166 C37.6,178 37,189 36.6,198 C34.5,201 32.4,205 31.6,210 C30.8,216 31.4,223 33.4,228.4 C35,231.6 38.8,232 41.2,230 C44,226.4 45.5,219 45.8,212 C45.9,207 45.8,202 45.6,198 C47.6,188 50.6,177 53.4,166 C54.8,158 55.8,151 56.4,144 C58.6,134 60.6,122 62,110 C62.5,106 62.8,102 63,99 C63.6,107 64.8,116 66.4,125 C67.8,133 69.6,142 70.4,150 C70.6,156 70.2,162 69.2,167 C67.4,174 65.2,182 63.6,190 C61.8,200 61,212 61.2,224 C61.5,240 63.8,258 67.2,274 C67.8,278 67.6,283 66.6,287 C64,295 63.2,306 64,317 C65,332 69,352 72.6,370 C73,375 72.4,381 71.2,386 C69.8,390 69.6,395 71.4,397.5 C74,399.5 83,399.5 86.6,398 C88.8,396.5 88.8,392 88.2,388 C87.6,382 88.6,376 89.2,370 C90.6,354 92.6,336 92.8,320 C92.9,308 92,296 91.6,286 C91.4,280 91.8,274 92.6,268 C94.4,250 96.8,228 98.6,212 C99.2,207 99.8,204 100.4,202';
+const SIL_FILL=SIL+' L101,202 L101,3 Z';
+const ARM_F=[
+ ['delt_s','M68,67 C61.6,67.4 55.6,70.6 53,76.6 C51.2,82 51,89.6 51.8,96.4 L55.4,99 C55.2,91 55.8,83 57.8,77 C59.6,72.2 63.4,69 68,67 Z'],
+ ['forearm','M45.8,144 C42.8,149.6 40.6,157.6 39.9,166 C39.5,174 39,182 38.6,190 L41.8,193.4 C42.8,184 44.2,174 45.8,165 C46.9,158 48.2,151.4 49.6,146 C48.4,144.8 47,144.2 45.8,144 Z'],
+ ['forearm','M51.2,147.2 C53,147.2 54.6,146.4 55.6,145 C55.2,151.4 54,158.4 52.6,166 C50.8,174.6 48.4,184 46.6,193.6 L43.6,193.6 C44.6,184 46,174 47.6,165 C48.7,158 50,152.4 51.2,147.2 Z'],
+];
+const FRONT=[
+ ['_neck','M93.9,48 C95.6,50.4 97.8,51.8 100.4,52.2 L100.4,66.4 C98.2,66.6 96,66.7 94.2,66.6 C94.5,62 94.4,56 93.9,48 Z'],
+ ['traps','M92.8,56.6 C90.6,58.8 87.6,60.6 83.8,62 C80,63.4 76,64.6 72.6,65.6 C78.6,66.9 85.6,67.2 92.4,66.6 C93,63.4 93.1,60 92.8,56.6 Z'],
+ ['chest','M99,69.6 C91.5,68.7 81.5,68.6 74,69.4 C71,72.6 68.2,78 66.6,84.4 C65.4,89.4 65,94.6 66,98.6 C69,103.2 75.4,106 82.8,106.4 C89.2,106.8 95,105.4 99,102.8 Z'],
+ ['delt_f','M72,68.8 C67,69.2 62.8,71.6 60.4,76.2 C58.4,81 57.6,89 57.8,98 C60.6,95.6 63,91 64.5,85.6 C66.1,79.4 69,73.6 72,68.8 Z'],
+ ['biceps','M58.6,100.6 C60.4,102.6 61,106 60.9,110 C60.6,118 59.6,127 57.8,134.4 C56.8,138.4 55.4,141.4 53.4,142.8 C51.8,139.4 51,134 51.1,128 C51.3,118 52.8,108 55.6,101 C56.6,100 57.8,100 58.6,100.6 Z'],
+ ['triceps','M52.4,99.6 C50.4,105.4 49.2,113 48.6,121 C48.2,127.6 47.4,133.6 46.2,139 L48.4,141.6 C49.2,135 49.6,128 49.8,121 C50.2,113 51.6,105.8 54,100.8 Z'],
+ ['lats','M64.3,101 C64.8,109 66,117.6 67.5,125.6 C68.5,131.4 69.6,137 70.5,142.6 L72.3,145 C71.6,138 70.4,131 69.3,124.6 C68.2,117.6 67.4,110.6 67.3,103.6 C66.2,103 65.2,102.1 64.3,101 Z'],
+ ['obl','M69.2,105.4 C72.2,107.6 76.2,109.2 80.4,109.9 C82.3,110.2 83.7,110.9 84.4,112.2 L84.8,150 C85,158 86,167 88.4,176 C82.6,173.2 77,170.2 72.2,166 C72.8,160.6 73,155.4 72.8,150.6 C72.4,146 71.8,141 71,136 C70,128 69.4,117 69.2,105.4 Z'],
+ ['abs','M99,107.5 L90,109.8 Q86.6,110.6 86.6,113.6 L86.8,118 Q87,120.6 89.6,120.6 L99,120.2 Z'],
+ ['abs','M99,123 L89.6,123.2 Q86.8,123.3 86.8,126 L87,132.4 Q87.2,135 89.8,135 L99,134.8 Z'],
+ ['abs','M99,137.6 L89.8,137.8 Q87.2,137.9 87.2,140.6 L87.4,147.6 Q87.6,150.4 90.2,150.4 L99,150.2 Z'],
+ ['abs','M99,153 L90.4,153.2 Q87.6,153.4 87.8,156.4 C88.6,168 92.6,180.5 99,191 Z'],
+ ['quads','M68.8,188 C65,197 62.8,210 62.8,224 C62.9,240 65,256 68.4,270 C70.4,273.2 73.4,274.8 76.4,274.6 C74,264 72.8,252 72.8,240 C72.8,224 74.6,208 78.4,197.5 C75.6,193.5 72.4,190.2 68.8,188 Z'],
+ ['quads','M80.6,199.5 C77.2,210 75.4,226 75.6,242 C75.8,254 77.4,264 80,271.5 C81,272.8 82.4,272.8 83.4,271.5 C86.2,264 87.8,253 88,241 C88.2,226 86.8,211 84.2,200 C83,199 81.8,198.9 80.6,199.5 Z'],
+ ['quads','M90.4,238 C92.2,246 92.8,255 92,263 C91.4,269.5 89.2,274.5 85.8,276.2 C84.4,276.5 83.6,275.4 84,274 C87.2,266 89.4,255 90,245 C90.2,242.5 90.3,240.2 90.4,238 Z'],
+ ['_add','M86.8,201 C89.4,211 90.6,223 90.6,235 C93.2,226 95.6,216 97.4,207 C97.6,205 97.2,203.4 96,202.4 C93,201.4 89.8,200.9 86.8,201 Z'],
+ ['_knee','M79.6,277.5 C82.6,277 85.6,278.5 86.2,281.5 C86.6,284.5 84.4,287.5 81.2,288 C78,288.3 75.4,286 75.2,283 C75.1,280.2 77,278 79.6,277.5 Z'],
+ ['calves','M68.4,290.6 C65.6,299 65,310 65.8,320 C66.6,331 69.2,343 72,353 L74,351.4 C72,340 70.4,330 69.9,320 C69.4,310 69.8,300 71.2,292 C70.2,291.2 69.3,290.8 68.4,290.6 Z'],
+ ['_shin','M73,292.4 C71.8,301 71.6,311 72.2,321 C72.9,332 74.6,345 76.6,357 L79,357 C78.4,345 78.2,333 78.4,321 C78.6,311 79.2,301 80.2,293 C77.8,291.4 75.2,291.4 73,292.4 Z'],
+ ['calves','M85.6,289 C89.6,296 91.6,307 91.4,319 C91.2,330 89.4,342 86.6,352 C84,343 82.4,331 82.4,319 C82.4,308 83.4,297 85.6,289 Z'],
+].concat(ARM_F);
+const BACK=[
+ ['traps','M99,45.5 L94,47.2 C93.6,52 91.8,56 87.4,59.6 C82.4,62.8 76.6,64.8 71,66.2 C77.4,69 84.6,70.6 91.4,71.2 C94.2,71.4 96.8,71.4 99,71.2 Z'],
+ ['upback','M99,73.6 C91,73.7 83.4,72.8 76.6,70.8 C78.4,76.6 82.2,83 87.6,89.4 C92.4,96.6 96.4,110 99,126 Z'],
+ ['delt_r','M72,68.8 C67,69.2 62.8,71.6 60.4,76.2 C58.4,81 57.6,89 57.8,98 C60.6,95.6 63,91 64.5,85.6 C66.1,79.4 69,73.6 72,68.8 Z'],
+ ['upback','M74,73.4 C76,79.4 79.6,85.6 84.4,91 C81.2,95 76.2,98.2 70.6,99.8 C68.6,96.4 68.2,91.4 69,86.6 C70,81.6 71.8,77.2 74,73.4 Z'],
+ ['lats','M67,103.4 C72.6,102.2 79.2,99 85,94.6 C90.4,101.8 95,112.6 97.8,125 L98.6,138.6 C96,144.4 91,148.8 85,150.6 C80,151.6 75.2,150.8 71.6,148.8 C70.6,140 69,131 67.6,123 C66.8,116 66.6,109.4 67,103.4 Z'],
+ ['lowback','M99,141.6 C96.4,146.6 92.4,150.8 87.6,152.8 C87.4,160 88.6,168 91.4,174.6 C94,175.6 96.6,176 99,176 Z'],
+ ['obl','M72,151.6 C76,153.4 80.6,154 85,153.4 C85,160.6 86.2,168 88.8,174.4 C82.4,173.2 76.2,171 70.8,167.6 C71.8,162.4 72.2,157 72,151.6 Z'],
+ ['glutes','M70,170 C75.4,173 81.8,175 88.2,176 C84.2,177.4 80.6,179.8 77.6,183 C73.8,181.8 70.2,181.8 67,183 C67.6,178.4 68.6,174 70,170 Z'],
+ ['glutes','M99,178.8 C93.6,178.4 88.2,178.8 83.6,180.8 C77.8,183.6 73.6,188.8 71.6,195 C70.2,200 70.8,205.4 73.6,209 C79.6,213.6 90.4,213.4 99,208.8 Z'],
+ ['quads','M65.2,196 C63.4,206 62.6,216 62.8,226 C63,240 65,254 67.8,266 L69.6,263 C67.6,252 66.6,240 66.6,228 C66.6,216 67.6,206 69.2,198 C67.8,197.6 66.4,197 65.2,196 Z'],
+ ['hams','M71.8,213 C68.8,222.4 67.6,234 68.2,246 C68.8,257 70.8,267 73.4,274.4 C76.4,271.4 78.4,264.4 79.4,256 C80.6,244 80.4,230 79.2,217.4 C76.6,216.8 74,215.2 71.8,213 Z'],
+ ['hams','M82.2,217.8 C81.8,230 82.2,244 83.4,256 C84.4,264.6 86.2,271.6 88.6,276 C90.8,270 92.2,261 93,251 C94,238 95.6,225 97.8,213.6 C92.8,216.2 87.6,217.8 82.2,217.8 Z'],
+ ['calves','M69,285.6 C66,293 65.6,304 66.2,315 C67,325 69.4,334 72.8,340.4 C75.6,336.4 77.4,329 77.8,320 C78.2,308 77,296 75,286.8 C73,285.2 71,285 69,285.6 Z'],
+ ['calves','M80.4,286.8 C79.4,297 79.6,310 80.8,322 C81.8,332 84,340.6 86.8,346 C89.4,341 91.2,332 91.6,321 C92,309 91.2,297 89.8,287.2 C86.6,285.6 83.4,285.6 80.4,286.8 Z'],
+ ['_sol','M73.8,345 C75,352 76.4,361 77.6,368.4 L85.8,368.4 C86,362 86.2,355 86.2,350 C82.2,352.4 77.6,350.4 73.8,345 Z'],
+ ['triceps','M54,99.8 C51,105.6 49.2,113.6 48.5,121.6 C48.1,128 48.2,134 49,139.4 C51.6,136.8 53.4,131 54.3,124.6 C55.3,116.6 56,108 56.4,100.6 C55.6,99.9 54.8,99.7 54,99.8 Z'],
+ ['triceps','M58.4,100.8 C60.2,102.8 60.9,106 60.9,110 C60.6,118 59.6,127 58,134.6 C57.2,138.2 55.8,141.2 54,143 C54.2,137.6 55.2,131.6 56.2,125 C57.2,116.6 57.9,108.2 58.4,100.8 Z'],
+].concat(ARM_F);
+function figure(shapes,vals,ref,front){
+  const val=k=>k==='obl'?(vals.abs||0)*.5:(vals[k]||0);
+  const lvl=k=>{ if(k[0]==='_') return 'x'; const r=val(k)/ref; return r<=0?0:r<=.3?1:r<=.55?2:r<=.8?3:4; };
+  const half=shapes.map(([k,d])=>`<path class="mu l${lvl(k)}" d="${d}"/>`).join('');
+  const mir=`transform="translate(${AX*2},0) scale(-1,1)"`;
+  const jaw='M89.2,41.8 C91.8,47.6 95.8,50.8 100.4,51.2';
+  return `<g class="fig"><path class="sil" d="${SIL_FILL}"/><path class="sil" d="${SIL_FILL}" ${mir}/>
+   ${half}<g ${mir}>${half}</g>
+   <rect class="shade" x="20" y="0" width="161" height="404" clip-path="url(#clipSil)"/>
+   <path class="silo" d="${SIL}"/><path class="silo" d="${SIL}" ${mir}/>
+   ${front?`<path class="silo" d="${jaw}"/><path class="silo" d="${jaw}" ${mir}/>`:''}</g>`;
+}
+function bodyMap(vals,ref,cls){
+  return `<svg class="body ${cls||''}" viewBox="24 0 334 404" role="img" aria-label="Mușchi lucrați, față și spate">${figure(FRONT,vals,ref,true)}<g transform="translate(181,0)">${figure(BACK,vals,ref,false)}</g></svg>`;
+}
+/* definiții globale, o singură dată în pagină: decupaj, umbre, degradeuri pe niveluri */
+function bodyDefs(){
+  const mir=`transform="translate(${AX*2},0) scale(-1,1)"`;
+  const g=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(${a})"/><stop offset="1" style="stop-color:var(${b})"/></linearGradient>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+   <clipPath id="clipSil"><path d="${SIL_FILL}"/><path d="${SIL_FILL}" ${mir}/></clipPath>
+   <linearGradient id="gShade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="404"><stop offset="0" stop-color="#fff" stop-opacity=".07"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+   ${g('gM2','--m2','--m2b')}${g('gM3','--m3','--m3b')}${g('gM4','--m4','--m4b')}${g('gBar','--a1','--a2')}
+   <linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--a1);stop-opacity:.3"/><stop offset="1" style="stop-color:var(--a1);stop-opacity:0"/></linearGradient>
+   <linearGradient id="gRing" gradientUnits="userSpaceOnUse" x1="4" y1="4" x2="44" y2="44"><stop offset="0" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:var(--a2)"/></linearGradient>
+  </defs></svg>`;
+}
+const $=id=>document.getElementById(id);
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const IC={check:ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),timer:ic('<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M9.5 3h5"/>'),
+  hist:ic('<path d="M4 19V5M4 19h16M8 15l3.5-4 3 2.5L19 8"/>'),info:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 7.6v.4"/>'),
+  bell:ic('<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>')};
+
+/* ===== STORAGE ===== */
+let DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString()};
+let SEEN=null;   // ultimul conținut al stocării citit sau scris de fereastra asta
+function load(){
+  let o=null, raw=null; try{ raw=localStorage.getItem(KEY); if(raw) o=JSON.parse(raw); }catch(e){}
+  SEEN=raw;
+  if(o&&o.log){ DATA=Object.assign({v:6,log:{},cur:{w:1,d:0},created:DATA.created},o); }
+}
+const hasData=()=>Object.values(DATA.log).some(g=>g&&g.sets&&g.sets.some(s=>s&&(s.w||s.r)));
+function advanceIfDone(){ if(dayDoneAll(DATA.cur.w)&&DATA.cur.w<WEEKS) DATA.cur={w:DATA.cur.w+1,d:0}; }
+function flush(quiet){
+  try{ DATA.updated=new Date().toISOString(); const txt=JSON.stringify(DATA); localStorage.setItem(KEY,txt); SEEN=txt; if(!quiet) status('Salvat '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})); }
+  catch(e){ status('Nu s-a salvat. Exportă un backup.',true); }
+}
+const save=()=>flush();
+/* Fiecare modificare se scrie pe loc, deci la ascunderea paginii nu mai e nimic de salvat.
+   O altă filă a aceluiași site (ex. jurnalul vechi) poate scrie între timp: fereastra asta nu scrie fără o acțiune a ta
+   și își recitește datele când revine în față, ca să nu suprascrie nimic cu o copie veche. */
+function resync(){
+  let raw=null; try{ raw=localStorage.getItem(KEY); }catch(e){ return; }
+  if(raw===null||raw===SEEN) return;
+  load(); view==='day'?render():renderProgress();
+}
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) resync(); });
+window.addEventListener('pageshow',e=>{ if(e.persisted) resync(); });
+window.addEventListener('storage',e=>{ if(e.key===KEY) resync(); });
+function status(t,err){ const s=$('status'); s.textContent=t; s.classList.toggle('err',!!err); }
+
+const id=(w,d,e)=>`w${w}d${d}e${e}`;
+const get=(w,d,e)=>DATA.log[id(w,d,e)];
+function ensure(w,d,e){ const k=id(w,d,e); if(!DATA.log[k]) DATA.log[k]={sets:[],done:false}; return DATA.log[k]; }
+const isDeload=w=>DELOAD.includes(w)||(DATA.deloads||[]).includes(w);
+function nextDeload(w){ for(let x=w;x<=WEEKS;x++) if(isDeload(x)) return x; return null; }
+const setCount=(ex,w)=>isDeload(w)?(w<10?Math.max(1,Math.ceil(ex.sets/2)):Math.max(2,ex.sets-1)):ex.sets;   // deload din săpt. 10: un set mai puțin, minim 2
+const dayDone=(w,d)=>DAYS[d].ex.every((x,i)=>get(w,d,i)?.done);
+const dayDoneAll=w=>DAYS.every((x,d)=>dayDone(w,d));
+const valid=s=>s&&+s.w>0&&+s.r>0;
+const since=(d,e)=>DAYS[d].ex[e].since||1;   // exercițiile înlocuite pornesc istoricul de la săptămâna din care sunt în program
+
+/* ===== PROGRESIE ===== */
+const range=t=>{ const m=t.match(/(\d+)\s*-\s*(\d+)/); return m?[+m[1],+m[2]]:[8,12]; };
+const e1=s=>+s.w*(1+ +s.r/30);
+function topSet(sets){ let b=null; (sets||[]).forEach(s=>{ if(!valid(s)) return; if(!b||+s.w>b.w||(+s.w===b.w&&+s.r>b.r)) b={w:+s.w,r:+s.r}; }); return b; }
+function lastReal(w,d,e){ for(let x=w-1;x>=since(d,e);x--){ if(isDeload(x)) continue; const g=get(x,d,e); const t=g&&topSet(g.sets); if(t) return {w:x,g,t}; } return null; }
+function prevAny(w,d,e){ for(let x=w-1;x>=since(d,e);x--){ const g=get(x,d,e); if(g&&g.sets.some(valid)) return {w:x,g}; } return null; }
+const fl=(v,inc)=>Math.floor(v/inc+1e-9)*inc;
+const fmtKg=v=>(Math.round(v*10)/10).toString().replace('.',',');
+const fmtN=v=>String(Math.round(v*10)/10).replace('.',',');
+const fmtT=v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+' t':Math.round(v)+' kg';
+/* Țintă pentru setul greu, după progresia dublă:
+   - peste capătul de sus al intervalului: greutatea care, după Epley, duce setul înapoi la capătul de sus (max +25%, min un pas)
+   - exact la capătul de sus: + un pas de greutate
+   - în interval: aceeași greutate, încă o repetare
+   - deload: 60% din greutatea setului greu din ultima săptămână grea */
+function target(w,d,e){
+  const ex=DAYS[d].ex[e]; const [lo,hi]=range(ex.t); const inc=INC[ex.eq]||2.5;
+  const L=lastReal(w,d,e); if(!L) return null;
+  const t=L.t;
+  if(isDeload(w)){ const dw=Math.max(inc,fl(t.w*0.6,inc)); return {kind:'deload',w:dw,lo,hi,from:L,txt:`${fmtKg(dw)} kg × ${lo}–${hi}`,why:`60% din ${fmtKg(t.w)} kg`}; }
+  if(t.r>hi){ let nw=fl(Math.min(e1(t)/(1+hi/30),t.w*1.25),inc); if(nw<t.w+inc) nw=t.w+inc;
+    return {kind:'over',w:nw,lo,hi,from:L,over:t.r-hi,txt:`${fmtKg(nw)} kg × ${lo}–${hi}`,why:`ai făcut ${fmtKg(t.w)}×${t.r}, peste ${hi}`}; }
+  if(t.r===hi) return {kind:'up',w:t.w+inc,lo,hi,from:L,txt:`${fmtKg(t.w+inc)} kg × ${lo}–${hi}`,why:`ai atins ${hi} repetări cu ${fmtKg(t.w)} kg`};
+  return {kind:'keep',w:t.w,lo,hi,from:L,txt:`${fmtKg(t.w)} kg × ${Math.min(hi,t.r+1)}+`,why:`ai făcut ${fmtKg(t.w)}×${t.r}, acum o repetare în plus`};
+}
+/* PR: setul greu bate cel mai bun e1RM de până acum la exercițiu */
+function isPR(w,d,e){ const g=get(w,d,e); const t=g&&topSet(g.sets); if(!t) return false; let best=0;
+  for(let x=since(d,e);x<w;x++){ const h=get(x,d,e); const ht=h&&topSet(h.sets); if(ht) best=Math.max(best,e1(ht)); }
+  return best>0&&e1(t)>best+.01; }
+
+/* ===== MUȘCHI + REZUMAT ===== */
+function sessionStats(w,d){
+  const r={sets:0,reps:0,ton:0,pr:0,mu:{},top:null,ex:0};
+  DAYS[d].ex.forEach((x,e)=>{ const g=get(w,d,e); if(!g) return; const vs=g.sets.filter(valid); if(!vs.length) return; r.ex++;
+    vs.forEach(s=>{ r.sets++; r.reps+=+s.r; r.ton+=s.w*s.r; });
+    const mu=(x.since&&w<x.since&&x.muWas)||x.mu||[[],[]];   // înainte de înlocuire, locul avea alt exercițiu
+    mu[0].forEach(m=>r.mu[m]=(r.mu[m]||0)+vs.length); mu[1].forEach(m=>r.mu[m]=(r.mu[m]||0)+vs.length*.5);
+    if(isPR(w,d,e)) r.pr++;
+    const t=topSet(vs); if(t&&(!r.top||e1(t)>e1(r.top.t))) r.top={t,n:x.n}; });
+  return r;
+}
+function planMuscles(w,d){ const mu={}; DAYS[d].ex.forEach(x=>{ const n=setCount(x,w); (x.mu?.[0]||[]).forEach(m=>mu[m]=(mu[m]||0)+n); (x.mu?.[1]||[]).forEach(m=>mu[m]=(mu[m]||0)+n*.5); }); return mu; }
+function weekMuscles(w){ const mu={}; for(let d=0;d<6;d++){ const S=sessionStats(w,d); for(const [k,v] of Object.entries(S.mu)) mu[k]=(mu[k]||0)+v; } return mu; }
+function sessionsList(){ const out=[]; for(let w=1;w<=WEEKS;w++) for(let d=0;d<6;d++){ const S=sessionStats(w,d); if(S.sets) out.push({w,d,S}); } return out; }
+const legend=()=>`<div class="lg"><span>Puțin</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><span>Mult</span></div>`;
+const musRows=(list,mx)=>`<div class="mus">${list.map(([k,v])=>`<div><span>${MNAME[k]}</span><u><i style="width:${v/mx*100}%"></i></u><em>${fmtN(v)}</em></div>`).join('')}</div>`;
+function summaryHtml(w,d,inSheet){
+  const S=sessionStats(w,d); if(!S.sets) return '';
+  const mus=Object.entries(S.mu).sort((a,b)=>b[1]-a[1]);
+  let delta=null; const complete=DAYS[d].ex.every((x,e)=>get(w,d,e)?.sets?.some(valid));   // comparația are sens doar la antrenament complet
+  if(complete&&!isDeload(w)){ for(let x=w-1;x>=1;x--){ if(isDeload(x)) continue; const P=sessionStats(x,d); if(P.sets){ delta=Math.round((S.ton-P.ton)/P.ton*100); break; } } }
+  const dt=DATA.dates?.[`w${w}d${d}`];
+  const when=dt?new Date(dt).toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'}):'';
+  const head=inSheet?`<h3>${DAYS[d].name}</h3><p class="lead">Săptămâna ${w}${isDeload(w)?', deload':''}${when?', '+when:''}</p>`
+                    :`<div class="ch"><h4>Rezumatul antrenamentului</h4><span class="sub">${when}</span></div>`;
+  const body=`<div class="kpis"><div><b>${fmtT(S.ton)}</b><span>tonaj${delta!=null?` <i class="${delta>=0?'u':'d'}">${delta>=0?'+':''}${delta}%</i>`:''}</span></div><div><b>${S.sets}</b><span>seturi</span></div><div><b>${S.reps}</b><span>repetări</span></div><div><b class="${S.pr?'prv':''}">${S.pr}</b><span>PR</span></div></div>
+   <div class="bm">${bodyMap(S.mu,Math.max(4,mus[0][1]))}</div>${legend()}${musRows(mus,mus[0][1])}
+   <p class="fn">${S.top?`Cel mai greu set: <b>${fmtKg(S.top.t.w)} kg × ${S.top.t.r}</b>, ${esc(S.top.n)}.<br>`:''}Un set contează întreg pentru mușchiul principal și jumătate pentru cei care ajută.</p>`;
+  return inSheet?head+body:`<section class="card">${head}${body}</section>`;
+}
+function openSession(w,d){ openSheet(summaryHtml(w,d,true)+'<div class="btns"><button class="btn" data-close>Închide</button></div>'); }
+function refreshSummary(){ const el=$('daySum'); if(el){ const {w,d}=DATA.cur; el.innerHTML=summaryHtml(w,d); } }
+
+/* ===== ANTET ===== */
+let view='day';
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const scheme=t=>t.replace(/(\d)\s*-\s*(\d)/,'$1–$2');
+const accent=day=>'Accent pe '+day.sub.replace(/^accent\s+/,'');
+function spark(d,e,W=74,H=30){
+  const pts=[]; for(let w=since(d,e);w<DATA.cur.w;w++){ if(isDeload(w)) continue; const g=get(w,d,e); const t=g&&topSet(g.sets); if(t) pts.push(e1(t)); }
+  if(pts.length<2) return '';
+  const mn=Math.min(...pts),mx=Math.max(...pts),sp=mx-mn||1;
+  const xy=pts.map((v,i)=>[(i/(pts.length-1))*(W-8)+4,H-4-((v-mn)/sp)*(H-8)]);
+  const c=pts[pts.length-1]>=pts[0]?'var(--a1)':'var(--rose)';
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline points="${xy.map(p=>p.map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/><circle cx="${xy[xy.length-1][0].toFixed(1)}" cy="${xy[xy.length-1][1].toFixed(1)}" r="3" fill="${c}"/></svg>`;
+}
+function ring(){
+  const {w}=DATA.cur; const n=DAYS.filter((x,d)=>dayDone(w,d)).length; const C=2*Math.PI*19;
+  $('ring').innerHTML=`<circle cx="24" cy="24" r="19" fill="none" stroke="var(--steel3)" stroke-width="4"/>${n?`<circle cx="24" cy="24" r="19" fill="none" stroke="url(#gRing)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(C*n/6).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 24 24)"/>`:''}<text x="24" y="28.6" text-anchor="middle" font-size="13" font-weight="800" fill="var(--chalk)">${n}<tspan fill="var(--slate)" font-weight="600">/6</tspan></text>`;
+}
+function header(){
+  const {w,d}=DATA.cur;
+  $('hdr').style.display='';
+  $('wlab').textContent=`Săptămâna ${w}`;
+  $('wsub').innerHTML=isDeload(w)?'<b>Deload</b>':'Săptămână grea';
+  $('wprev').disabled=w<=1; $('wnext').disabled=w>=WEEKS;
+  $('tl').innerHTML=Array.from({length:WEEKS},(_,i)=>`<i class="${isDeload(i+1)?'d ':''}${i+1<w?'p':i+1===w?'c':''}"></i>`).join('');
+  const days=$('days'); days.style.display=view==='day'?'':'none';
+  days.innerHTML=DAYS.map((day,i)=>{ const n=day.ex.filter((x,e)=>get(w,i,e)?.done).length; return `<button data-d="${i}" class="${i===d?'on':''}" aria-label="${day.name}, ${n} din ${day.ex.length} exerciții terminate"><span>${day.name}</span><u><b style="width:${n/day.ex.length*100}%"></b></u></button>`; }).join('');
+  ring();
+}
+$('days').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DATA.cur.d=+b.dataset.d; save(); render(); window.scrollTo(0,0); });
+
+/* ===== ZIUA ===== */
+function heroHtml(w,d){
+  const day=DAYS[d]; const P=planMuscles(w,d); const planned=day.ex.reduce((a,x)=>a+setCount(x,w),0);
+  let lastT=null; for(let x=w-1;x>=1;x--){ if(isDeload(x)) continue; const S=sessionStats(x,d); if(S.sets){ lastT=S.ton; break; } }
+  const note=isDeload(w)?'<div class="hn"><b>Deload.</b> Cam 60% din greutate, un set mai puțin, departe de eșec.</div>'
+            :nextDeload(w)===w+1?'<div class="hn"><b>Ultima săptămână grea.</b> Săptămâna viitoare e deload.</div>':'';
+  return `<section class="hero"><div class="hr"><div class="hx"><h2>${day.name}</h2><p>${accent(day)}</p>
+    <div class="hs"><div><b>${day.ex.length}</b><span>exerciții</span></div><div><b>${planned}</b><span>seturi</span></div>${lastT?`<div><b>${fmtT(lastT)}</b><span>data trecută</span></div>`:''}</div></div>
+    <div class="hf">${bodyMap(P,Math.max(1,...Object.values(P)))}</div></div>${note}</section>`;
+}
+function render(){
+  view='day'; tabs();
+  const m=$('main'); m.innerHTML='';
+  if(!hasData()&&!DATA.fresh){ $('hdr').style.display='none';
+    m.innerHTML=`<div class="onb"><div class="logo">${IC.bell}</div><h2>Jurnal PPL</h2><p>Importă backup-ul ca să continui de unde ai rămas.</p>
+    <div class="btns"><label class="btn pri"><input type="file" id="oImp" accept=".json,application/json">Importă backup</label><button class="btn" id="oNew">Încep de la zero</button></div></div>`;
+    $('oImp').onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importJson(r.result,true); r.readAsText(f); };
+    $('oNew').onclick=()=>{ DATA.fresh=true; save(); render(); };
+    return; }
+  header();
+  const {w,d}=DATA.cur; const day=DAYS[d];
+  m.insertAdjacentHTML('beforeend',heroHtml(w,d));
+  day.ex.forEach((ex,i)=>{
+    const g=ensure(w,d,i); const n=Math.max(setCount(ex,w),g.sets.filter(x=>x&&(x.w||x.r)).length); const [lo,hi]=range(ex.t);
+    const P=lastReal(w,d,i)||prevAny(w,d,i); const T=target(w,d,i);
+    const tags=[`<span class="tag">${n} × ${lo}–${hi}${/picior/.test(ex.t)?' / picior':''}</span>`];
+    if(T&&T.kind==='over'&&T.over>=4) tags.push('<span class="tag warn">peste interval</span>');
+    if(ex.since&&w>=ex.since&&w<ex.since+2) tags.push('<span class="tag new">nou</span>');
+    tags.push(`<span class="tag pr" data-pr="${i}" style="display:${isPR(w,d,i)?'':'none'}">PR</span>`);
+    const mus=(ex.mu?.[0]||[]).map((k,j)=>j?MNAME[k].toLowerCase():MNAME[k]).join(', ');
+    const tgt=T?`<div class="tg"><div class="tgx"><span>${{deload:'Deload',over:'Crește la',up:'Crește la',keep:'Țintă'}[T.kind]}</span><b>${T.txt}</b><em>${T.why}</em></div>${spark(d,i)}</div>`
+               :`<div class="tg first"><div class="tgx"><span>Prima dată</span><em>Alege o greutate cu care faci ${lo}–${hi} repetări curate.</em></div></div>`;
+    let last='';
+    if(P){ const pt=topSet(P.g.sets), ct=topSet(g.sets); let cmp='';
+      if(pt&&ct&&!isDeload(w)){ const up=(ct.w>pt.w&&ct.r>=lo)||e1(ct)>e1(pt)+.01, down=!up&&ct.w<=pt.w&&e1(ct)<e1(pt)-.01; const s=up?'u':down?'d':''; if(s) cmp=`<svg class="tri ${s}" viewBox="0 0 10 10" aria-hidden="true"><path d="${s==='u'?'M5 1.5l4 7H1z':'M5 8.5l4-7H1z'}"/></svg>`; }
+      last=`<div class="last">${cmp}<span>Săptămâna ${P.w}</span><b>${P.g.sets.filter(valid).map(s=>fmtKg(s.w)+'×'+s.r).join(' ')}</b></div>`; }
+    let sets='<div class="sh"><span></span><span>kg</span><span>repetări</span></div>';
+    const pv=P?P.g.sets:[];
+    for(let s=0;s<n;s++){ const v=g.sets[s]||{}; const isTop=s===n-1;
+      const ph=(T&&(isDeload(w)||isTop))?fmtKg(T.w):(pv[s]&&pv[s].w?fmtKg(pv[s].w):'');
+      const over=v.r&&+v.r>hi&&+v.w>0;
+      sets+=`<div class="set"><span class="n">${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w" aria-label="Setul ${s+1}, kilograme"><input class="${over?'over':''}" type="number" inputmode="numeric" placeholder="${lo}–${hi}" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r" aria-label="Setul ${s+1}, repetări"></div>`; }
+    m.insertAdjacentHTML('beforeend',`<section class="ex${g.done?' done':''}" data-e="${i}">
+      <div class="exh"><span class="ix">${i+1}</span><div class="t"><h3 data-open="${i}">${esc(ex.n)}</h3><div class="mm">${tags.join('')}<span>${mus}</span></div></div>
+        <button class="chk" data-chk="${i}" aria-label="Exercițiu terminat">${IC.check}</button></div>
+      <div class="note">${esc(ex.note||'')}${ex.alt?`<br><br><b>Alternativă:</b> ${esc(ex.alt)}`:''}</div>
+      ${tgt}${last}
+      <div class="sets">${sets}</div>
+      <div class="rir"><span class="l">RIR la ultimul set</span>${[0,1,2,3].map(r=>`<button data-rir="${r}" data-e="${i}" class="${g.rir===r?'on':''}">${r===3?'3+':r}</button>`).join('')}</div>
+      <div class="exf"><button data-rest="${i}">${IC.timer}Pauză ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button><button data-hist="${i}">${IC.hist}Istoric</button><button data-open="${i}">${IC.info}Indicații</button></div>
+    </section>`);
+  });
+  m.insertAdjacentHTML('beforeend','<div id="daySum"></div>'); refreshSummary();
+}
+
+/* ===== INPUT ===== */
+let advT=null, sumT=null;
+const main=$('main');
+main.addEventListener('input',e=>{
+  const inp=e.target; if(inp.tagName!=='INPUT'||view!=='day'||inp.type==='file') return;
+  const {w,d}=DATA.cur; const g=ensure(w,d,+inp.dataset.e); const s=+inp.dataset.s;
+  if(!g.sets[s]) g.sets[s]={}; g.sets[s][inp.dataset.f]=inp.value===''?'':+inp.value;
+  DATA.dates=DATA.dates||{}; if(!DATA.dates[`w${w}d${d}`]) DATA.dates[`w${w}d${d}`]=new Date().toISOString();
+  for(let i=0;i<g.sets.length;i++) if(!g.sets[i]) g.sets[i]={};
+  save();
+  const pr=document.querySelector(`[data-pr="${inp.dataset.e}"]`); if(pr) pr.style.display=isPR(w,d,+inp.dataset.e)?'':'none';
+  if(inp.dataset.f==='r'){ const [,hi]=range(DAYS[d].ex[+inp.dataset.e].t); inp.classList.toggle('over',+inp.value>hi); }
+  clearTimeout(advT); advT=setTimeout(()=>advance(inp),1100);
+  clearTimeout(sumT); sumT=setTimeout(refreshSummary,600);
+});
+function advance(cur){
+  if(document.activeElement!==cur||cur.value==='') return;
+  const all=[...document.querySelectorAll('.set input')]; const i=all.indexOf(cur);
+  const next=all.slice(i+1).find(x=>x.value==='');
+  if(next){ next.focus({preventScroll:true}); next.scrollIntoView({block:'center',behavior:'smooth'}); } else cur.blur();
+}
+main.addEventListener('click',e=>{
+  if(view!=='day') return;
+  const o=e.target.closest('[data-open]'); if(o){ o.closest('.ex').classList.toggle('open'); return; }
+  const b=e.target.closest('button'); if(!b) return;
+  const {w,d}=DATA.cur;
+  if(b.dataset.chk!==undefined){ const g=ensure(w,d,+b.dataset.chk); g.done=!g.done; save();
+    b.closest('.ex').classList.toggle('done',g.done); header();
+    if(g.done) startRest(DAYS[d].ex[+b.dataset.chk].rest); return; }
+  if(b.dataset.rir!==undefined){ const g=ensure(w,d,+b.dataset.e); g.rir=g.rir===+b.dataset.rir?null:+b.dataset.rir; save(); b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.rir===g.rir)); return; }
+  if(b.dataset.rest!==undefined) startRest(DAYS[d].ex[+b.dataset.rest].rest);
+  if(b.dataset.hist!==undefined) showHist(d,+b.dataset.hist);
+});
+$('wprev').onclick=()=>{ if(DATA.cur.w>1){ DATA.cur.w--; save(); view==='day'?render():renderProgress(); window.scrollTo(0,0);} };
+$('wnext').onclick=()=>{ if(DATA.cur.w<WEEKS){ DATA.cur.w++; save(); view==='day'?render():renderProgress(); window.scrollTo(0,0);} };
+
+/* ===== CRONOMETRU ===== */
+let rI=null,rTot=0,rLeft=0;
+function startRest(sec){ clearInterval(rI); rTot=rLeft=sec; $('rest').classList.add('on'); tick();
+  rI=setInterval(()=>{ rLeft--; tick(); if(rLeft<=0){ clearInterval(rI); $('rest').classList.remove('on'); if(navigator.vibrate) navigator.vibrate([200,100,200]); beep(); } },1000); }
+function tick(){ $('rt').textContent=`${Math.floor(Math.max(0,rLeft)/60)}:${String(Math.max(0,rLeft)%60).padStart(2,'0')}`; $('rbar').style.width=(Math.max(0,rLeft)/rTot*100)+'%'; }
+$('rstop').onclick=()=>{ clearInterval(rI); $('rest').classList.remove('on'); };
+$('radd').onclick=()=>{ rLeft+=30; rTot=Math.max(rTot,rLeft); tick(); };
+function beep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(); const gn=c.createGain(); o.connect(gn); gn.connect(c.destination); o.frequency.value=880; gn.gain.value=.15; o.start(); o.stop(c.currentTime+.35); }catch(e){} }
+
+/* ===== FOI ===== */
+function openSheet(html){ $('sheetIn').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.add('on'); $('sheetIn').scrollTop=0; }
+function closeSheet(){ $('sheet').classList.remove('on'); }
+$('sheet').addEventListener('click',e=>{ if(e.target.id==='sheet'||e.target.closest('[data-close]')) closeSheet(); });
+
+function bigChart(d,e){
+  const pts=[]; for(let w=since(d,e);w<=WEEKS;w++){ const g=get(w,d,e); const t=g&&topSet(g.sets); if(t) pts.push({w,t,dl:isDeload(w)}); }
+  if(pts.length<2) return '';
+  const W=340,H=160,pl=36,pr=12,pt=14,pb=24; const ws=pts.map(p=>p.t.w); const mn=Math.min(...ws),mx=Math.max(...ws),sp=(mx-mn)||1;
+  const x=i=>pl+i*(W-pl-pr)/(pts.length-1), y=v=>pt+(1-(v-mn)/sp)*(H-pt-pb);
+  let g=''; [mn,(mn+mx)/2,mx].forEach(v=>{ g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-8}" y="${y(v)+3.5}" font-size="10" text-anchor="end" fill="var(--slate)">${fmtKg(v)}</text>`; });
+  const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p.t.w).toFixed(1)}`).join(' ');
+  g+=`<polygon points="${pl},${H-pb} ${line} ${W-pr},${H-pb}" fill="url(#gArea)"/><polyline points="${line}" fill="none" stroke="var(--a1)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{ g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.t.w).toFixed(1)}" r="3.4" fill="${p.dl?'var(--steel)':'var(--a1)'}" stroke="var(--a1)" stroke-width="${p.dl?1.6:0}"/><text x="${x(i).toFixed(1)}" y="${H-7}" font-size="10" text-anchor="middle" fill="var(--slate)">${p.w}</text>`; });
+  return `<div class="card" style="padding:14px 10px 8px"><div class="sub" style="margin:0 6px 6px">Greutatea setului greu, kg, pe săptămâni. Cerc gol înseamnă deload.</div><svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
+}
+function showHist(d,e){
+  const ex=DAYS[d].ex[e]; const [,hi]=range(ex.t); let rows='';
+  for(let w=WEEKS;w>=1;w--){ const g=get(w,d,e); if(w===since(d,e)-1&&ex.was) rows+=`<div class="was">Înainte, pe acest loc: ${esc(ex.was)}</div>`;
+    if(g&&g.sets.some(valid)) rows+=`<div class="hrow"${w<since(d,e)?' style="opacity:.5"':''}><span>Săpt. ${w}${isDeload(w)?', deload':''}</span><span class="sx">${g.sets.filter(valid).map(s=>`<i class="${+s.r>hi?'o':''}">${fmtKg(s.w)}×${s.r}</i>`).join('')}</span></div>`; }
+  const T=target(DATA.cur.w,d,e);
+  openSheet(`<h3>${esc(ex.n)}</h3><p class="lead">${DAYS[d].name}, ${scheme(ex.t)}${T?`. Ținta pentru săptămâna ${DATA.cur.w}: <b>${T.txt}</b>`:''}</p>${bigChart(d,e)}
+   <div>${rows||'<div class="empty">Nimic logat încă.</div>'}</div><p class="tip">Cu galben sunt seturile cu peste ${hi} repetări, adică peste capătul de sus al intervalului.</p>
+   <div class="btns"><button class="btn" data-close>Închide</button></div>`);
+}
+
+/* ===== PROGRES ===== */
+let progTab='sess', showAllSess=false;
+function weekTon(w){ let t=0; DAYS.forEach((dy,di)=>dy.ex.forEach((x,ei)=>{ const g=get(w,di,ei); if(g) g.sets.forEach(s=>{ if(valid(s)) t+=s.w*s.r; }); })); return t; }
+function tonBars(){
+  const weeks=[]; for(let w=1;w<=WEEKS;w++){ const t=weekTon(w); if(t>0) weeks.push({w,t,dl:isDeload(w)}); }
+  if(!weeks.length) return '';
+  const W=340,H=150,pad=2,mx=Math.max(...weeks.map(x=>x.t)),slot=(W-pad*2)/weeks.length,bw=Math.min(26,slot-7);
+  let g=''; weeks.forEach((x,i)=>{ const h=Math.max(4,x.t/mx*(H-42)); const px=pad+i*slot+(slot-bw)/2;
+    g+=`<rect x="${px.toFixed(1)}" y="${(H-20-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(7,bw/2).toFixed(1)}" fill="${x.dl?'var(--steel3)':'url(#gBar)'}"/><text x="${(px+bw/2).toFixed(1)}" y="${H-4}" font-size="10.5" text-anchor="middle" fill="var(--slate)">${x.w}</text><text x="${(px+bw/2).toFixed(1)}" y="${(H-26-h).toFixed(1)}" font-size="10.5" text-anchor="middle" fill="var(--fg2)">${(x.t/1000).toFixed(0)}</text>`; });
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+}
+/* tonajul fiecărui tip de antrenament, pe săptămâni (fiecare grafic are scara lui) */
+function dayTrends(){
+  const cells=DAYS.map((day,d)=>{ const pts=[]; for(let w=1;w<=WEEKS;w++){ const S=sessionStats(w,d); if(S.sets) pts.push({w,t:S.ton,dl:isDeload(w)}); }
+    if(!pts.length) return '';
+    const L=pts.slice(-12); const mx=Math.max(...L.map(p=>p.t)); const W=150,H=46,slot=W/L.length,bw=Math.max(3,Math.min(10,slot-3));
+    const bars=L.map((p,i)=>{ const h=Math.max(2,p.t/mx*H); return `<rect x="${(i*slot+(slot-bw)/2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(bw/2,h/2).toFixed(1)}" fill="${p.dl?'var(--steel3)':'url(#gBar)'}"/>`; }).join('');
+    const real=pts.filter(p=>!p.dl); const last=real[real.length-1]||pts[pts.length-1];
+    return `<div class="dt"><div class="dth"><b>${day.name}</b><span>${fmtT(last.t)}</span></div><svg class="chart" viewBox="0 0 ${W} ${H}">${bars}</svg></div>`; }).join('');
+  return cells?`<div class="dts">${cells}</div>`:'';
+}
+function renderProgress(){
+  view='prog'; tabs(); header();
+  const m=$('main'); m.innerHTML='';
+  const w=DATA.cur.w;
+  let sessions=0; const weeksLogged=new Set(); for(let x=1;x<=WEEKS;x++) for(let d=0;d<6;d++){ if(DAYS[d].ex.some((e,i)=>get(x,d,i)?.sets?.some(valid))){ sessions++; weeksLogged.add(x);} }
+  const rows=[]; DAYS.forEach((dy,di)=>dy.ex.forEach((x,ei)=>{ const T=target(w,di,ei); rows.push({di,ei,x,T}); }));
+  const over=rows.filter(r=>r.T&&r.T.kind==='over').sort((a,b)=>b.T.over-a.T.over);
+  const lastW=[...weeksLogged].pop()||0; const WM=lastW?weekMuscles(lastW):{}; const wmL=Object.entries(WM).sort((a,b)=>b[1]-a[1]); const wmx=Math.max(1,...Object.values(WM));
+  const tb=tonBars(), sb=dayTrends();
+  m.insertAdjacentHTML('beforeend',`<h2 class="pt">Progres</h2>
+   <div class="stats"><div class="stat"><b>${weeksLogged.size}</b><span>săptămâni</span></div><div class="stat"><b>${sessions}</b><span>antrenamente</span></div><div class="stat"><b>${over.length}</b><span>de crescut</span></div></div>
+   ${tb?`<section class="card"><div class="ch"><h4>Tonaj pe săptămână</h4><span class="sub">tone, gri la deload</span></div>${tb}</section>`:''}
+   ${sb?`<section class="card"><div class="ch"><h4>Tonaj pe antrenament</h4><span class="sub">pe săptămâni</span></div>${sb}</section>`:''}
+   ${lastW?`<section class="card"><div class="ch"><h4>Mușchi lucrați</h4><span class="sub">seturi în săptămâna ${lastW}</span></div><div class="bm">${bodyMap(WM,wmx)}</div>${legend()}${musRows(wmL,wmx)}</section>`:''}
+   <div class="seg"><button data-pt="sess" class="${progTab==='sess'?'on':''}">Antrenamente</button><button data-pt="over" class="${progTab==='over'?'on':''}">De crescut</button><button data-pt="all" class="${progTab==='all'?'on':''}">Exerciții</button></div>
+   <section class="card" id="plist"></section>`);
+  m.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ progTab=b.dataset.pt; const y=window.scrollY; renderProgress(); window.scrollTo(0,y); });
+  if(progTab==='sess'){ const ALL=sessionsList().reverse(); const L=showAllSess?ALL:ALL.slice(0,12); const mx=Math.max(1,...L.map(x=>x.S.ton));
+    $('plist').innerHTML=(L.map(x=>{ const dt=DATA.dates?.[`w${x.w}d${x.d}`]; return `<div class="exrow" data-s="${x.w},${x.d}"><div class="t"><div class="t1">${DAYS[x.d].name} <span>săptămâna ${x.w}${isDeload(x.w)?', deload':''}${dt?', '+new Date(dt).toLocaleDateString('ro-RO',{day:'numeric',month:'short'}):''}</span></div><div class="t2">${fmtT(x.S.ton)}, ${x.S.sets} seturi, ${x.S.reps} repetări${x.S.pr?`, <span class="g">${x.S.pr} PR</span>`:''}</div></div><div class="mbar"><i style="width:${x.S.ton/mx*100}%"></i></div></div>`; }).join('')||'<div class="empty">Niciun antrenament logat încă.</div>')
+      +(ALL.length>12&&!showAllSess?`<div class="btns" style="margin:4px 0 12px"><button class="btn" id="bAllS">Arată toate cele ${ALL.length}</button></div>`:'');
+    const ba=$('bAllS'); if(ba) ba.onclick=()=>{ showAllSess=true; const y=window.scrollY; renderProgress(); window.scrollTo(0,y); };
+    m.querySelectorAll('[data-s]').forEach(r=>r.onclick=()=>{ const [a,b]=r.dataset.s.split(',').map(Number); openSession(a,b); });
+  } else {
+    const list=progTab==='over'?over:rows.filter(r=>r.T);
+    $('plist').innerHTML=list.length?list.map(r=>{ const t=r.T.from.t;
+      const tag=r.T.kind==='over'?`<span class="tag warn">+${r.T.over} rep</span>`:r.T.kind==='up'?'<span class="tag new">crește</span>':r.T.kind==='deload'?'<span class="tag">deload</span>':'<span class="tag">ține</span>';
+      return `<div class="exrow" data-h="${r.di},${r.ei}"><div class="t"><div class="t1">${esc(r.x.n)}</div><div class="t2">${DAYS[r.di].name}, ai făcut ${fmtKg(t.w)}×${t.r}. Acum <b>${r.T.txt}</b></div></div>${spark(r.di,r.ei,56,26)}${tag}</div>`; }).join('')
+      :'<div class="empty">Niciun exercițiu peste interval.</div>';
+    m.querySelectorAll('[data-h]').forEach(r=>r.onclick=()=>{ const [a,b]=r.dataset.h.split(',').map(Number); showHist(a,b); });
+  }
+  const nd=nextDeload(w);
+  m.insertAdjacentHTML('beforeend',`<section class="card"><div class="ch"><h4>Deload</h4><span class="sub">${nd?(nd===w?'săptămâna asta':'următorul: săptămâna '+nd):'programul s-a terminat'}</span></div>
+    <button class="btn" id="bDeload">${(DATA.deloads||[]).includes(w+1)?'Scoate deloadul din săptămâna '+(w+1):'Pune deload în săptămâna '+(w+1)}</button></section>`);
+  $('bDeload').onclick=()=>{ const x=w+1; if(DELOAD.includes(x)||x>WEEKS) return; DATA.deloads=DATA.deloads||[]; const i=DATA.deloads.indexOf(x); if(i>=0) DATA.deloads.splice(i,1); else DATA.deloads.push(x); save(); const y=window.scrollY; renderProgress(); window.scrollTo(0,y); };
+}
+
+/* ===== BACKUP ===== */
+function setTheme(t){ document.documentElement.dataset.theme=t; try{ localStorage.setItem('ppl_theme',t); }catch(e){} }
+$('nvBack').onclick=()=>{
+  const n=Object.values(DATA.log).filter(g=>g.sets&&g.sets.some(valid)).length; const cur=document.documentElement.dataset.theme;
+  openSheet(`<h3>Backup</h3><p class="lead">${n} exerciții logate${DATA.updated?'. Ultima salvare: '+new Date(DATA.updated).toLocaleString('ro-RO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}.</p>
+  <div class="btns" style="margin-top:0"><button class="btn pri" id="bExp">Exportă backup</button><label class="btn"><input type="file" id="bImp" accept=".json,application/json">Importă backup</label></div>
+  <p class="tip"><b>Unde stau datele:</b> doar pe acest telefon, în aplicația de pe ecranul principal. Safari și aplicația de pe ecran au memorii separate, deci loghează dintr-un singur loc. Exportă un backup la 2–3 săptămâni și pune-l pe Drive.</p>
+  <h4 class="sh4">Culoare</h4><div class="sw">${THEMES.map(([k,a,b])=>`<button data-th="${k}" class="${k===cur?'on':''}" aria-label="Tema ${k}"><i style="background:linear-gradient(135deg,${a},${b})"></i></button>`).join('')}</div>
+  <div class="btns" style="margin-top:26px"><button class="btn danger" id="bReset">Șterge toate datele</button><button class="btn" data-close>Închide</button></div>`);
+  $('bExp').onclick=exportJson;
+  $('bImp').onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importJson(r.result); r.readAsText(f); };
+  document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ setTheme(b.dataset.th); document.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b)); });
+  $('bReset').onclick=()=>{ if(confirm('Ștergi toate datele logate? Nu se poate anula. Exportă întâi un backup.')){ DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString(),fresh:true}; flush(); closeSheet(); render(); } };
+};
+async function exportJson(){
+  const txt=JSON.stringify(DATA,null,1); const name=`ppl_backup_${new Date().toISOString().slice(0,10)}.json`;
+  const blob=new Blob([txt],{type:'application/json'}); const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file],title:name}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+}
+function importJson(txt,first){
+  try{ const o=JSON.parse(txt); if(!o||typeof o.log!=='object') throw 0;
+    if(!first&&!confirm('Înlocuiești datele de acum cu cele din backup?')) return;
+    DATA=Object.assign({v:6,log:{},cur:{w:1,d:0}},o); advanceIfDone(); flush(true); closeSheet(); render(); status('Importat');
+  }catch(e){ alert('Fișierul nu e un backup valid.'); }
+}
+
+/* ===== PROGRAM ===== */
+$('nvInfo').onclick=()=>{
+  let h=`<h3>Programul</h3><p class="lead">Push, Pull, Legs de două ori pe săptămână, ${WEEKS} de săptămâni. Deload în săptămânile ${DELOAD.join(', ')}.</p>`;
+  DAYS.forEach(d=>{ h+=`<div class="pd"><b>${d.name}</b><span>${accent(d)}</span></div>`; d.ex.forEach(x=>h+=`<div class="row"><span>${esc(x.n)}${x.since?' <span class="tag new">nou</span>':''}</span><span class="v">${scheme(x.t)}</span></div>`); });
+  h+=`<p class="tip"><b>Progresie dublă.</b> Lucrezi în interval. Când setul greu atinge capătul de sus, crești greutatea cu un pas și revii jos. Dacă ai trecut mult peste, aplicația calculează direct greutatea nouă. Un set de peste 20 de repetări îl spargi în două seturi la aceeași greutate.<br><br><b>Deload.</b> După fiecare două săptămâni grele: cam 60% din greutatea setului greu, un set mai puțin, departe de eșec.<br><br><b>PR</b> apare când setul greu bate cel mai bun rezultat de până acum la acel exercițiu.<br><br><b>Deget.</b> Cârlige sau chingi la orice tragere grea. Dacă doare la încărcare, schimbi exercițiul.</p>
+  <div class="btns"><button class="btn" data-close>Închide</button></div>`;
+  openSheet(h);
+};
+
+function tabs(){ $('nvToday').classList.toggle('on',view==='day'); $('nvProg').classList.toggle('on',view==='prog'); }
+$('nvToday').onclick=()=>{ closeSheet(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+$('nvProg').onclick=()=>{ closeSheet(); renderProgress(); window.scrollTo(0,0); };
+
+/* ===== INIT ===== */
+$('defs').innerHTML=bodyDefs();
+try{ const t=localStorage.getItem('ppl_theme'); if(t&&THEMES.some(x=>x[0]===t)) document.documentElement.dataset.theme=t; }catch(e){}
+load(); render();
+(function(){ let bad=false; try{ bad=location.origin==='null'||window.top!==window.self||/claude\.(ai|site)|whatsapp/i.test(location.hostname); }catch(e){ bad=true; }
+  if(bad) main.insertAdjacentHTML('afterbegin','<div class="banner">Adresa asta nu păstrează datele. Deschide aplicația de pe unknoownd.github.io/PPL/.</div>'); })();
+if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
