@@ -157,6 +157,16 @@ main{padding:0 14px}
 .stat span{font-size:12px;color:var(--slate)}
 .chart{display:block;width:100%;height:auto}
 .chart text{font-family:var(--font);font-weight:600}
+.radar{max-width:360px;margin:0 auto}
+.radar .gr{fill:none;stroke:var(--mu0);stroke-width:1}
+.radar polygon.out{fill:var(--well);fill-opacity:.55;stroke:var(--dim);stroke-opacity:.6}
+.radar polygon.mid{stroke:var(--dim);stroke-dasharray:2 4}
+.radar .ar{fill:var(--a1);fill-opacity:.15;stroke:url(#gBar);stroke-width:2.2;stroke-linejoin:round}
+.radar .dot{fill:var(--a1);stroke:var(--steel);stroke-width:2}
+.radar .ax{font-size:12.5px;font-weight:600;fill:var(--slate)}
+.radar .vl{font-size:15px;font-weight:800;fill:var(--chalk);letter-spacing:-.02em}
+.radar .vl.lo{fill:var(--amber)} .radar .vl.na{fill:var(--dim)}
+.prow .t2{line-height:1.45;margin-top:3px} .prow>b{font-size:17px;font-weight:800;letter-spacing:-.03em;min-width:34px;text-align:right}
 .dts{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
 .dth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
 .dth b{font-size:13.5px;font-weight:700} .dth span{font-size:12.5px;font-weight:600;color:var(--slate)}
@@ -633,6 +643,67 @@ function dayTrends(){
     return `<div class="dt"><div class="dth"><b>${day.name}</b><span>${fmtT(last.t)}</span></div><svg class="chart" viewBox="0 0 ${W} ${H}">${bars}</svg></div>`; }).join('');
   return cells?`<div class="dts">${cells}</div>`:'';
 }
+/* ===== PROFIL (radarul din jurnalul vechi) =====
+   Forță, Intensitate și Progresie se calculează ca în jurnalul vechi.
+   Volum, Consistență și Echilibru numără bifele, nu zilele din calendar: ordinea și pauzele dintre antrenamente
+   nu contează, iar săptămâna în curs nu depunctează cât timp nu e încheiată. */
+const scoreT=t=>t==null?null:Math.max(0,Math.min(100,Math.round(50+t*500)));   // 50 = pe loc
+function serie(d,e){ const out=[]; for(let w=since(d,e);w<=WEEKS;w++){ if(isDeload(w)) continue; const g=get(w,d,e); const t=g&&topSet(g.sets); if(t) out.push({w,v:e1(t),sets:g.sets.filter(valid)}); } return out; }
+const trendOf=s=>{ if(s.length<2) return null; const l=s.slice(-4); return (l[l.length-1].v-l[0].v)/l[0].v; };
+function statusOf(s){ if(s.length<2) return 'none'; const l=s.slice(-3).map(x=>x.v); return l[l.length-1]>l[0]*1.01?'up':l[l.length-1]<l[0]*.99?'down':s.length>=3?'stag':'flat'; }
+const dayChecked=(w,d)=>DAYS[d].ex.filter((x,e)=>get(w,d,e)?.done).length/DAYS[d].ex.length;   // cât din antrenament e bifat
+const dayStarted=(w,d)=>DAYS[d].ex.some((x,e)=>{ const g=get(w,d,e); return g&&(g.done||g.sets.some(valid)); });
+function profile(){
+  const used=[]; for(let w=1;w<=WEEKS;w++) if(DAYS.some((x,d)=>dayStarted(w,d))) used.push(w);
+  if(!used.length) return null;
+  const lastW=used[used.length-1], prevW=used[used.length-2];
+  const per=[]; DAYS.forEach((dy,d)=>dy.ex.forEach((x,e)=>{ const s=serie(d,e); per.push({e,s,tr:trendOf(s),st:statusOf(s),lo:range(x.t)[0]}); }));
+  // Forță: trendul setului greu la primul exercițiu din fiecare zi
+  const comp=per.filter(p=>p.e===0&&p.tr!=null); const forta=comp.length?Math.round(comp.reduce((a,p)=>a+scoreT(p.tr),0)/comp.length):null;
+  // Volum: tonajul săptămânilor grele bifate complet, ultima față de a patra din urmă
+  const full=used.filter(w=>!isDeload(w)&&dayDoneAll(w)).map(weekTon); const ref=full[Math.max(0,full.length-4)];
+  const volum=full.length>=2?scoreT((full[full.length-1]-ref)/ref):null;
+  // Consistență: antrenamente bifate complet din cele programate; în săptămâna în curs se numără doar cele deja bifate
+  let fullDays=0, planned=0; used.forEach(w=>{ const n=DAYS.filter((x,d)=>dayDone(w,d)).length; fullDays+=n; planned+=w<lastW?6:n; });
+  const consist=planned?Math.round(fullDays/planned*100):null;
+  // Intensitate: ultimul set la RIR 0–2; până se strâng 6 RIR-uri, seturile care ating minimul intervalului
+  const rirs=[]; for(let w=1;w<=WEEKS;w++){ if(isDeload(w)) continue; DAYS.forEach((dy,d)=>dy.ex.forEach((x,e)=>{ const g=get(w,d,e); if(g&&g.rir!=null) rirs.push(g.rir); })); }
+  const logged=per.flatMap(p=>p.s.flatMap(x=>x.sets.map(q=>+q.r>=p.lo))); const byRir=rirs.length>=6;
+  const intens=byRir?Math.round(rirs.filter(r=>r<=2).length/rirs.length*100):(logged.length?Math.round(logged.filter(Boolean).length/logged.length*100):null);
+  // Progresie: exerciții în urcare, din cele cu istoric
+  const withSt=per.filter(p=>p.st!=='none'); const progresie=withSt.length?Math.round(withSt.filter(p=>p.st==='up').length/withSt.length*100):null;
+  // Echilibru: push, pull și legs din ultimul rând de 6 antrenamente. Pentru fiecare antrenament se ia săptămâna în curs
+  // dacă e bifat complet, altfel săptămâna dinainte (sau cea în curs, dacă acolo e bifat mai mult). Toate cele 6 bifate = 100, oricâte zile de pauză au fost între ele.
+  const slots=DAYS.map((x,d)=>{ const c=dayChecked(lastW,d); if(c>=1||!prevW) return {w:lastW,v:c}; const p=dayChecked(prevW,d); return p>c?{w:prevW,v:p}:{w:lastW,v:c}; });
+  const grp=[0,1,2].map(i=>(slots[i].v+slots[i+3].v)/2); const mx=Math.max(...grp);
+  const echilibru=(!prevW&&!dayDoneAll(lastW))||mx<=0?null:Math.round(Math.min(...grp)/mx*100);   // prima săptămână: abia când e completă
+  return {axes:[['Forță',forta],['Volum',volum],['Consistență',consist],['Intensitate',intens],['Progresie',progresie],['Echilibru',echilibru]],lastW,slots,grp,byRir};
+}
+function radar(axes){
+  const W=352,H=296,cx=176,cy=150,R=100,n=axes.length;
+  const ang=i=>-Math.PI/2+i*2*Math.PI/n, pt=(i,v)=>[cx+Math.cos(ang(i))*R*v,cy+Math.sin(ang(i))*R*v];
+  const str=ps=>ps.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ');
+  let g=[.25,.5,.75,1].map(v=>`<polygon class="gr${v===.5?' mid':v===1?' out':''}" points="${str(axes.map((_,i)=>pt(i,v)))}"/>`).join('');
+  g+=axes.map((_,i)=>{ const [x,y]=pt(i,1); return `<line class="gr" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('');
+  if(axes.some(a=>a[1]!=null)){ const ps=axes.map((a,i)=>pt(i,Math.max(.03,(a[1]??0)/100)));
+    g+=`<polygon class="ar" points="${str(ps)}"/>`+axes.map((a,i)=>a[1]==null?'':`<circle class="dot" cx="${ps[i][0].toFixed(1)}" cy="${ps[i][1].toFixed(1)}" r="3.8"/>`).join(''); }
+  g+=axes.map((a,i)=>{ const [x,y]=pt(i,1), c=Math.cos(ang(i)), side=Math.abs(c)>.01, v=a[1];
+    const lx=x+(side?(c>0?12:-12):0), ly=side?y-2:(y<cy?y-27:y+21), anchor=side?(c>0?'start':'end'):'middle';
+    return `<text class="ax" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${a[0]}</text><text class="vl${v==null?' na':v<=40?' lo':''}" x="${lx.toFixed(1)}" y="${(ly+17).toFixed(1)}" text-anchor="${anchor}">${v==null?'–':v}</text>`; }).join('');
+  return `<svg class="chart radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${axes.map(a=>a[0]+' '+(a[1]??'fără date')).join(', ')}">${g}</svg>`;
+}
+function showProfile(){
+  const P=profile(); if(!P) return; const v=P.axes.map(a=>a[1]==null?'–':a[1]); const pc=x=>Math.round(x*100)+'%';
+  const why=['Trendul setului greu la primul exercițiu din fiecare zi, pe ultimele 4 săptămâni grele. 50 înseamnă că stai pe loc.',
+    'Cum s-a mișcat tonajul pe ultimele 4 săptămâni grele bifate complet. 50 înseamnă că stai pe loc. Săptămâna în curs intră în calcul când are toate cele 6 antrenamente bifate.',
+    'Antrenamente bifate complet, din cele programate. În săptămâna în curs se numără doar cele deja bifate.',
+    P.byRir?'Cât din ultimele seturi au fost la RIR 0–2, în săptămânile grele.':'Cât din seturi ating minimul de repetări al intervalului. Trece pe RIR după 6 exerciții cu RIR bifat.',
+    'Câte exerciții sunt în urcare pe ultimele 3 săptămâni grele, din cele cu istoric.',
+    `Push, pull și legs din ultimul rând de 6 antrenamente. Contează bifele, nu zilele: pentru fiecare antrenament se ia săptămâna în curs dacă e bifat, altfel săptămâna dinainte. Acum: Push ${pc(P.grp[0])}, Pull ${pc(P.grp[1])}, Legs ${pc(P.grp[2])}.`];
+  openSheet(`<h3>Profilul tău</h3><p class="lead">Șase scoruri de la 0 la 100, calculate până la săptămâna ${P.lastW}.</p>
+   <div>${P.axes.map((a,i)=>`<div class="exrow prow"><div class="t"><div class="t1">${a[0]}</div><div class="t2">${why[i]}</div></div><b>${v[i]}</b></div>`).join('')}</div>
+   <div class="btns"><button class="btn" data-close>Închide</button></div>`);
+}
 function renderProgress(){
   view='prog'; tabs(); header();
   const m=$('main'); m.innerHTML='';
@@ -641,15 +712,19 @@ function renderProgress(){
   const rows=[]; DAYS.forEach((dy,di)=>dy.ex.forEach((x,ei)=>{ const T=target(w,di,ei); rows.push({di,ei,x,T}); }));
   const over=rows.filter(r=>r.T&&r.T.kind==='over').sort((a,b)=>b.T.over-a.T.over);
   const lastW=[...weeksLogged].pop()||0; const WM=lastW?weekMuscles(lastW):{}; const wmL=Object.entries(WM).sort((a,b)=>b[1]-a[1]); const wmx=Math.max(1,...Object.values(WM));
-  const tb=tonBars(), sb=dayTrends();
+  const tb=tonBars(), sb=dayTrends(), PF=profile();
   m.insertAdjacentHTML('beforeend',`<h2 class="pt">Progres</h2>
    <div class="stats"><div class="stat"><b>${weeksLogged.size}</b><span>săptămâni</span></div><div class="stat"><b>${sessions}</b><span>antrenamente</span></div><div class="stat"><b>${over.length}</b><span>de crescut</span></div></div>
    ${tb?`<section class="card"><div class="ch"><h4>Tonaj pe săptămână</h4><span class="sub">tone, gri la deload</span></div>${tb}</section>`:''}
    ${sb?`<section class="card"><div class="ch"><h4>Tonaj pe antrenament</h4><span class="sub">pe săptămâni</span></div>${sb}</section>`:''}
    ${lastW?`<section class="card"><div class="ch"><h4>Mușchi lucrați</h4><span class="sub">seturi în săptămâna ${lastW}</span></div><div class="bm">${bodyMap(WM,wmx)}</div>${legend()}${musRows(wmL,wmx)}</section>`:''}
+   ${PF?`<section class="card"><div class="ch"><h4>Profilul tău</h4><span class="sub">până la săptămâna ${PF.lastW}</span></div>${radar(PF.axes)}
+     <p class="fn">La Forță și Volum, 50 înseamnă că stai pe loc. Echilibru ajunge la 100 când toate cele 6 antrenamente sunt bifate, oricâte pauze iei între ele.</p>
+     <div class="btns"><button class="btn" id="bProf">Cum se calculează</button></div></section>`:''}
    <div class="seg"><button data-pt="sess" class="${progTab==='sess'?'on':''}">Antrenamente</button><button data-pt="over" class="${progTab==='over'?'on':''}">De crescut</button><button data-pt="all" class="${progTab==='all'?'on':''}">Exerciții</button></div>
    <section class="card" id="plist"></section>`);
   m.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ progTab=b.dataset.pt; const y=window.scrollY; renderProgress(); window.scrollTo(0,y); });
+  const bp=$('bProf'); if(bp) bp.onclick=showProfile;
   if(progTab==='sess'){ const ALL=sessionsList().reverse(); const L=showAllSess?ALL:ALL.slice(0,12); const mx=Math.max(1,...L.map(x=>x.S.ton));
     $('plist').innerHTML=(L.map(x=>{ const dt=DATA.dates?.[`w${x.w}d${x.d}`]; return `<div class="exrow" data-s="${x.w},${x.d}"><div class="t"><div class="t1">${DAYS[x.d].name} <span>săptămâna ${x.w}${isDeload(x.w)?', deload':''}${dt?', '+new Date(dt).toLocaleDateString('ro-RO',{day:'numeric',month:'short'}):''}</span></div><div class="t2">${fmtT(x.S.ton)}, ${x.S.sets} seturi, ${x.S.reps} repetări${x.S.pr?`, <span class="g">${x.S.pr} PR</span>`:''}</div></div><div class="mbar"><i style="width:${x.S.ton/mx*100}%"></i></div></div>`; }).join('')||'<div class="empty">Niciun antrenament logat încă.</div>')
       +(ALL.length>12&&!showAllSess?`<div class="btns" style="margin:4px 0 12px"><button class="btn" id="bAllS">Arată toate cele ${ALL.length}</button></div>`:'');
