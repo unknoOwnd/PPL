@@ -187,6 +187,7 @@ main{padding:0 14px}
 /* cronometru, navigare */
 .rest{position:fixed;left:14px;right:14px;bottom:calc(84px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;padding:10px 10px 10px 16px;border-radius:20px;background:rgba(24,33,44,.95);border:1px solid var(--line2);box-shadow:0 14px 40px rgba(0,0,0,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:7}
 .rest.on{display:flex}
+.rest.fin{border-color:var(--a1)} .rest.fin b{color:var(--a1)} .rest.fin #radd{display:none} .rest.fin .bar{visibility:hidden}
 .rest b{font-size:26px;font-weight:800;letter-spacing:-.03em;min-width:62px}
 .rest .bar{flex:1;height:5px;border-radius:3px;background:var(--steel3);overflow:hidden}
 .rest .bar i{display:block;height:100%;width:100%;border-radius:3px;background:var(--grad);transition:width 1s linear}
@@ -537,7 +538,7 @@ function render(){
     for(let s=0;s<n;s++){ const v=g.sets[s]||{}; const isTop=s===n-1;
       const ph=(T&&(isDeload(w)||isTop))?fmtKg(T.w):(pv[s]&&pv[s].w?fmtKg(pv[s].w):'');
       const over=v.r&&+v.r>hi&&+v.w>0;
-      sets+=`<div class="set"><span class="n">${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w" aria-label="Setul ${s+1}, kilograme"><input class="${over?'over':''}" type="number" inputmode="numeric" placeholder="${lo}–${hi}" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r" aria-label="Setul ${s+1}, repetări"></div>`; }
+      sets+=`<div class="set"><span class="n">${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w" enterkeyhint="next" aria-label="Setul ${s+1}, kilograme"><input class="${over?'over':''}" type="number" inputmode="numeric" placeholder="${lo}–${hi}" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r" enterkeyhint="next" aria-label="Setul ${s+1}, repetări"></div>`; }
     m.insertAdjacentHTML('beforeend',`<section class="ex${g.done?' done':''}" data-e="${i}">
       <div class="exh"><span class="ix">${i+1}</span><div class="t"><h3 data-open="${i}">${esc(ex.n)}</h3><div class="mm">${tags.join('')}<span>${mus}</span></div></div>
         <button class="chk" data-chk="${i}" aria-label="Exercițiu terminat">${IC.check}</button></div>
@@ -552,7 +553,7 @@ function render(){
 }
 
 /* ===== INPUT ===== */
-let advT=null, sumT=null;
+let sumT=null;
 const main=$('main');
 main.addEventListener('input',e=>{
   const inp=e.target; if(inp.tagName!=='INPUT'||view!=='day'||inp.type==='file') return;
@@ -563,15 +564,15 @@ main.addEventListener('input',e=>{
   save();
   const pr=document.querySelector(`[data-pr="${inp.dataset.e}"]`); if(pr) pr.style.display=isPR(w,d,+inp.dataset.e)?'':'none';
   if(inp.dataset.f==='r'){ const [,hi]=range(DAYS[d].ex[+inp.dataset.e].t); inp.classList.toggle('over',+inp.value>hi); }
-  clearTimeout(advT); advT=setTimeout(()=>advance(inp),1100);
   clearTimeout(sumT); sumT=setTimeout(refreshSummary,600);
 });
-function advance(cur){
-  if(document.activeElement!==cur||cur.value==='') return;
-  const all=[...document.querySelectorAll('.set input')]; const i=all.indexOf(cur);
-  const next=all.slice(i+1).find(x=>x.value==='');
+/* Trecerea la câmpul următor o face doar utilizatorul (Enter / Next / săgețile tastaturii), niciodată un timer:
+   saltul automat tăia numerele scrise mai încet. */
+main.addEventListener('keydown',e=>{
+  const cur=e.target; if(e.key!=='Enter'||cur.tagName!=='INPUT'||!cur.closest('.set')) return;
+  e.preventDefault(); const all=[...document.querySelectorAll('.set input')]; const next=all[all.indexOf(cur)+1];
   if(next){ next.focus({preventScroll:true}); next.scrollIntoView({block:'center',behavior:'smooth'}); } else cur.blur();
-}
+});
 main.addEventListener('click',e=>{
   if(view!=='day') return;
   const o=e.target.closest('[data-open]'); if(o){ o.closest('.ex').classList.toggle('open'); return; }
@@ -588,13 +589,30 @@ $('wprev').onclick=()=>{ if(DATA.cur.w>1){ DATA.cur.w--; save(); view==='day'?re
 $('wnext').onclick=()=>{ if(DATA.cur.w<WEEKS){ DATA.cur.w++; save(); view==='day'?render():renderProgress(); window.scrollTo(0,0);} };
 
 /* ===== CRONOMETRU ===== */
-let rI=null,rTot=0,rLeft=0;
-function startRest(sec){ clearInterval(rI); rTot=rLeft=sec; $('rest').classList.add('on'); tick();
-  rI=setInterval(()=>{ rLeft--; tick(); if(rLeft<=0){ clearInterval(rI); $('rest').classList.remove('on'); if(navigator.vibrate) navigator.vibrate([200,100,200]); beep(); } },1000); }
-function tick(){ $('rt').textContent=`${Math.floor(Math.max(0,rLeft)/60)}:${String(Math.max(0,rLeft)%60).padStart(2,'0')}`; $('rbar').style.width=(Math.max(0,rLeft)/rTot*100)+'%'; }
-$('rstop').onclick=()=>{ clearInterval(rI); $('rest').classList.remove('on'); };
-$('radd').onclick=()=>{ rLeft+=30; rTot=Math.max(rTot,rLeft); tick(); };
-function beep(){ try{ const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(); const gn=c.createGain(); o.connect(gn); gn.connect(c.destination); o.frequency.value=880; gn.gain.value=.15; o.start(); o.stop(c.currentTime+.35); }catch(e){} }
+/* Pauza ține minte ORA DE FINAL, nu numără secunde: iOS oprește aplicația cu ecranul blocat,
+   iar la revenire timpul rămas se recalculează din ceas. Ora de final e salvată, deci supraviețuiește și închiderii aplicației. */
+const RKEY='ppl_rest'; let rI=null, rEnd=0, rTot=0, rHide=null, AC=null;
+const rSave=()=>{ try{ rEnd?localStorage.setItem(RKEY,JSON.stringify({end:rEnd,tot:rTot})):localStorage.removeItem(RKEY); }catch(e){} };
+const rLeft=()=>Math.max(0,Math.ceil((rEnd-Date.now())/1000));
+function audio(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} }
+function startRest(sec){ audio(); clearTimeout(rHide); rTot=sec; rEnd=Date.now()+sec*1000; rSave(); runRest(); }
+function runRest(){ clearInterval(rI); $('rstop').textContent='Oprește'; const r=$('rest'); r.classList.add('on'); r.classList.remove('fin'); tick(); rI=setInterval(tick,500); }
+function tick(){
+  const left=rLeft(); $('rt').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; $('rbar').style.width=(rTot?left/rTot*100:0)+'%';
+  if(left<=0&&rEnd) finishRest(true);
+}
+function finishRest(sound){ clearInterval(rI); rEnd=0; rSave(); const r=$('rest'); r.classList.add('on','fin'); $('rt').textContent='Gata'; $('rbar').style.width='0%'; $('rstop').textContent='Închide';
+  if(sound){ beep(); if(navigator.vibrate) navigator.vibrate([200,100,200]); }
+  clearTimeout(rHide); rHide=setTimeout(()=>r.classList.remove('on','fin'),5000); }
+function stopRest(){ clearInterval(rI); clearTimeout(rHide); rEnd=0; rSave(); $('rest').classList.remove('on','fin'); }
+$('rstop').onclick=stopRest;
+$('radd').onclick=()=>{ audio(); if(!rEnd){ startRest(30); return; } rEnd+=30000; rTot=Math.max(rTot,rLeft()); rSave(); tick(); };
+function resumeRest(){ let o=null; try{ o=JSON.parse(localStorage.getItem(RKEY)||'null'); }catch(e){}
+  if(!o||!o.end) return; rEnd=o.end; rTot=o.tot||60; if(rEnd>Date.now()) runRest(); else if(Date.now()-rEnd<10*60000) finishRest(true); else stopRest(); }
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) resumeRest(); });
+window.addEventListener('pageshow',resumeRest);
+function beep(){ try{ audio(); const c=AC; [0,.45].forEach(t=>{ const o=c.createOscillator(), gn=c.createGain(); o.type='sine'; o.frequency.value=880; o.connect(gn); gn.connect(c.destination);
+  gn.gain.setValueAtTime(.0001,c.currentTime+t); gn.gain.exponentialRampToValueAtTime(.25,c.currentTime+t+.02); gn.gain.exponentialRampToValueAtTime(.0001,c.currentTime+t+.35); o.start(c.currentTime+t); o.stop(c.currentTime+t+.4); }); }catch(e){} }
 
 /* ===== FOI ===== */
 function openSheet(html){ $('sheetIn').innerHTML='<div class="grab"></div>'+html; $('sheet').classList.add('on'); $('sheetIn').scrollTop=0; }
@@ -787,7 +805,7 @@ $('nvProg').onclick=()=>{ closeSheet(); renderProgress(); window.scrollTo(0,0); 
 /* ===== INIT ===== */
 $('defs').innerHTML=bodyDefs();
 try{ const t=localStorage.getItem('ppl_theme'); if(t&&THEMES.some(x=>x[0]===t)) document.documentElement.dataset.theme=t; }catch(e){}
-load(); render();
+load(); render(); resumeRest();
 (function(){ let bad=false; try{ bad=location.origin==='null'||window.top!==window.self||/claude\.(ai|site)|whatsapp/i.test(location.hostname); }catch(e){ bad=true; }
   if(bad) main.insertAdjacentHTML('afterbegin','<div class="banner">Adresa asta nu păstrează datele. Deschide aplicația de pe unknoownd.github.io/PPL/.</div>'); })();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
