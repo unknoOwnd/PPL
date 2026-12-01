@@ -121,11 +121,13 @@ main{padding:0 14px}
 .xs span:last-child{white-space:nowrap}
 .xb{height:8px;border-radius:99px;background:var(--steel3);margin-top:12px;overflow:hidden} .xb i{display:block;height:100%;border-radius:99px;background:var(--grad)}
 .xs{display:flex;justify-content:space-between;gap:10px;margin-top:6px;font-size:12px;color:var(--slate)}
-.trs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:14px}
-.tr{padding:9px 10px;border-radius:13px;background:var(--steel3);opacity:.45} .tr.on{opacity:1;background:var(--soft2)}
+.trs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mds{display:flex;gap:8px;margin-top:14px} .mds .md{width:40px;height:40px}
+.tr{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:13px;background:var(--steel3);opacity:.5;min-width:0} .tr.on{opacity:1;background:var(--soft)} .tr .md{width:34px;height:34px;flex:none} .tr>div{min-width:0} .tr b,.tr span{overflow-wrap:break-word}
+@media (max-width:374px){.tr{gap:7px;padding:8px 7px} .tr .md{width:28px;height:28px} .tr b{font-size:12px}}
 .tr b{display:block;font-size:12.5px;font-weight:700;line-height:1.25} .tr span{display:block;font-size:11px;color:var(--slate);margin-top:2px;line-height:1.3}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:88vw;padding:11px 16px;border-radius:16px;background:var(--steel2);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:13.5px;font-weight:600;color:var(--fg2);text-align:center}
-.toast b{color:var(--a1)}
+.toast b{color:var(--a1)} .toast{display:flex;align-items:center;gap:10px;text-align:left} .toast .md{width:34px;height:34px;flex:none}
 .last{display:flex;align-items:center;gap:8px;margin-top:10px;padding:0 2px;font-size:12.5px;color:var(--slate)}
 .last b{color:var(--fg2);font-weight:600;word-spacing:.3em}
 .tri{width:9px;height:9px;flex:none} .tri.u{fill:var(--good)} .tri.d{fill:var(--rose)}
@@ -267,35 +269,42 @@ nav button.on{background:var(--steel3);color:var(--chalk)} nav button.on .ic{col
 <div id="defs"></div>
 <header id="hdr">
   <div class="top">
-    <button class="nb" id="wprev" aria-label="Săptămâna anterioară"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="nb" id="wprev" aria-label="prev"><svg class="ic" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ttl"><h1 id="wlab">Săptămâna 1</h1><div class="wsub"><span id="wsub"></span><span class="saved" id="status"></span></div></div>
-    <svg class="ring" id="ring" viewBox="0 0 48 48" role="img" aria-label="Zile terminate în săptămână"></svg>
-    <button class="nb" id="wnext" aria-label="Săptămâna următoare"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <svg class="ring" id="ring" viewBox="0 0 48 48" role="img" aria-label="ring"></svg>
+    <button class="nb" id="wnext" aria-label="next"><svg class="ic" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   </div>
   <div class="tl" id="tl" aria-hidden="true"></div>
   <div class="days" id="days"></div>
 </header>
 <main id="main"></main>
 
-<div class="rest" id="rest"><b id="rt">2:00</b><div class="bar"><i id="rbar"></i></div><button id="radd">+30 s</button><button id="rstop">Oprește</button></div>
+<div class="rest" id="rest"><b id="rt">2:00</b><div class="bar"><i id="rbar"></i></div><button id="radd">+30 s</button><button id="rstop">Stop</button></div>
 
 <nav>
-  <button id="nvToday" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg>Antrenament</button>
-  <button id="nvProg"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Progres</button>
-  <button id="nvInfo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Program</button>
-  <button id="nvBack"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Backup</button>
+  <button id="nvToday" class="on"><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg><span id="lToday">Antrenament</span></button>
+  <button id="nvProg"><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span id="lProg">Progres</span></button>
+  <button id="nvInfo"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span id="lInfo">Program</span></button>
+  <button id="nvBack"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="lBack">Backup</span></button>
 </nav>
 
 <div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
 
 <script>
 /* ===== PROGRAM (aceeași ordine a exercițiilor ca în jurnalul vechi, ca istoricul să rămână legat) ===== */
+let LANG='ro'; try{ const l=localStorage.getItem('ppl_lang'); if(l==='en'||l==='ro') LANG=l; }catch(e){}
+const t=(ro,en)=>LANG==='en'?en:ro;
+const LOC=()=>LANG==='en'?'en-GB':'ro-RO';
+const dec=v=>LANG==='en'?String(v):String(v).replace('.',',');
 const WEEKS=24, DELOAD=[6,10,13,16,19,22];   // din săpt. 10: deload după fiecare 2 săptămâni grele
-const KEY='ppl_bara_v6'; const APPV='v12 · 1 dec 2026';
+const KEY='ppl_bara_v6'; const APPV='v13 · 1 dec 2026';
 const INC={bar:2.5,mac:2.5,lp:5,db:1,ez:1,cab:1};
-const DAYS=[{"k":"pushA","s":"Push","v":"A","name":"Push A","sub":"accent piept","ex":[{"m":"piept","n":"Presă înclinată cu bară, 30°","t":"3 × 6-10","sets":3,"rest":150,"note":"Bara jos la nivelul pieptului, coate ~45°. Excentrică controlată, 2s.","eq":"bar","mu":[["chest","delt_f"],["triceps"]],"plate":true},{"m":"piept","n":"Presă orizontală cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"Întindere completă jos, nu bloca coatele sus.","eq":"db","mu":[["chest"],["delt_f","triceps"]],"plate":false},{"m":"piept","n":"Fluturări gantere, bancă înclinată","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate ușor îndoite, fixe. Tensiune în întindere, nu strânge sus.","eq":"db","mu":[["chest"],["delt_f"]],"plate":false},{"m":"umeri","n":"Lateral raise cu gantere","t":"3 × 12-20","sets":3,"rest":75,"note":"Ușoară aplecare înainte, ridici cu cotul, nu cu mâna.","eq":"db","mu":[["delt_s"],["traps"]],"plate":false},{"m":"brate","n":"Skull crusher cu bară EZ","t":"3 × 10-15","sets":3,"rest":90,"note":"Bara peste cap (nu la frunte) ca să ții capul lung întins. Coate fixe.","eq":"ez","mu":[["triceps"],[]],"plate":false},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate lângă urechi, întindere maximă jos.","eq":"ez","mu":[["triceps"],[]],"plate":false}]},{"k":"pullA","s":"Pull","v":"A","name":"Pull A","sub":"accent lățime","ex":[{"m":"spate","n":"Tracțiuni lestate (cârlige) / lat pulldown aparat cu discuri","t":"3 × 6-10","sets":3,"rest":150,"note":"Cârlige/chingi obligatoriu. La aparat cu discuri: kg per mână.","alt":"Dacă degetul doare la bară: lat pulldown aparat cu discuri, kg per mână.","eq":"mac","mu":[["lats"],["biceps","upback"]],"plate":false},{"m":"spate","n":"Ramat cu bară, aplecat (chingi)","t":"3 × 8-12","sets":3,"rest":150,"note":"Trunchi ~45°, tragi spre abdomenul inferior, lombară neutră. Chingi, nu strânge bara cu degetele.","eq":"bar","mu":[["upback","lats"],["delt_r","biceps","lowback"]],"plate":true},{"m":"spate","n":"Pullover cu ganteră","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate ușor îndoite, coborâre lentă până simți dorsalul întins. Ținută cu palmele sub disc, fără priză pe mâner.","eq":"db","mu":[["lats"],["chest","triceps"]],"plate":false},{"m":"umeri","n":"Rear delt fly gantere, piept pe bancă înclinată","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept sprijinit pe bancă, greutate mică, pauză 1s sus.","eq":"db","mu":[["delt_r"],["upback"]],"plate":false},{"m":"brate","n":"Flexii biceps pe bancă înclinată, gantere","t":"3 × 8-12","sets":3,"rest":75,"note":"Capul lung în întindere. Priză neutră-supinată, testează cu greutate mică.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"db","mu":[["biceps"],["forearm"]],"plate":false},{"m":"brate","n":"Curl cu bară EZ","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză pe porțiunea înclinată a barei EZ, coate fixe lângă corp, coborâre în 2-3 secunde. Dacă degetul doare, ia o priză mai lată sau fă hammer curl cu gantere.","eq":"ez","mu":[["biceps"],["forearm"]],"plate":false,"since":10,"was":"Cable curl cu manșetă la încheietură"}]},{"k":"legsA","s":"Legs","v":"A","name":"Legs A","sub":"accent cvadriceps","ex":[{"m":"cvadriceps","n":"Genuflexiuni cu bară (high-bar)","t":"3 × 6-10","sets":3,"rest":180,"note":"Adâncime completă cât permite mobilitatea, genunchii merg înainte peste degete. Trunchi cât mai vertical.","eq":"bar","mu":[["quads","glutes"],["lowback","hams"]],"plate":true},{"m":"cvadriceps","n":"Presă picioare","t":"3 × 8-12","sets":3,"rest":120,"note":"Tălpi la mijloc, coboară până femurul e sub paralel, nu ridica bazinul.","eq":"lp","mu":[["quads"],["glutes"]],"plate":false},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus, coborâre 2-3s.","eq":"mac","mu":[["quads"],[]],"plate":false},{"m":"posterior","n":"Leg curl așezat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șold flectat = femural mai întins decât la lying. Excentrică lentă.","eq":"mac","mu":[["hams"],[]],"plate":false},{"m":"posterior","n":"Gambe stând cu bară (Smith sau presă)","t":"4 × 8-12","sets":4,"rest":75,"note":"Pauză 1s jos în întindere, sus pe vârfuri complet.","eq":"bar","mu":[["calves"],[]],"plate":false},{"m":"core","n":"Abdomen încărcat (crunch cu disc / ridicări genunchi la bară)","t":"3 × 10-15","sets":3,"rest":60,"note":"La bară folosești cârlige. Rulează coloana, nu doar flexie de șold.","eq":"mac","mu":[["abs"],[]],"plate":false}]},{"k":"pushB","s":"Push","v":"B","name":"Push B","sub":"accent umeri","ex":[{"m":"umeri","n":"Presă militară cu bară, stând","t":"3 × 6-10","sets":3,"rest":180,"note":"Fesieri și abdomen încordate, bara urcă în linie dreaptă, capul se dă înapoi și revine.","eq":"bar","mu":[["delt_f"],["delt_s","triceps","traps"]],"plate":true},{"m":"piept","n":"Presă înclinată cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"30-45°, coborâre până gantera e la nivelul pieptului.","eq":"db","mu":[["chest","delt_f"],["triceps"]],"plate":false},{"m":"umeri","n":"Lateral raise cu gantere","t":"4 × 12-20","sets":4,"rest":60,"note":"Volum mare, greutate mică. Ultimul set poate fi drop set.","eq":"db","mu":[["delt_s"],["traps"]],"plate":false},{"m":"piept","n":"Fluturări gantere orizontal (sau pec deck)","t":"2 × 10-15","sets":2,"rest":75,"note":"Întindere completă jos, controlat.","eq":"mac","mu":[["chest"],["delt_f"]],"plate":false},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate lângă urechi, nu le lăsa să fugă în lateral.","eq":"ez","mu":[["triceps"],[]],"plate":false},{"m":"brate","n":"Presă cu priză îngustă, bară EZ","t":"2 × 10-15","sets":2,"rest":75,"note":"Culcat pe bancă, mâinile la lățimea umerilor pe bara EZ, coate aproape de corp. Bara coboară spre partea de jos a pieptului.","eq":"ez","mu":[["triceps"],["chest","delt_f"]],"plate":false,"since":10,"was":"Kickback triceps gantere (sau pushdown frânghie)","muWas":[["triceps"],[]]}]},{"k":"pullB","s":"Pull","v":"B","name":"Pull B","sub":"accent grosime + trapez","ex":[{"m":"spate","n":"T-bar row / ramat cu bară priză supinată (chingi)","t":"3 × 6-10","sets":3,"rest":150,"note":"Chingi obligatoriu. Coate aproape de corp, tragi spre buric.","eq":"bar","mu":[["upback","lats"],["biceps","delt_r","lowback"]],"plate":false},{"m":"spate","n":"Ramat cu ganteră, unilateral (chingi)","t":"3 × 8-12","sets":3,"rest":90,"note":"Mâna liberă pe bancă. Întindere completă jos, cot spre șold sus.","eq":"db","mu":[["lats","upback"],["biceps","delt_r"]],"plate":false},{"m":"spate","n":"Shrugs cu bară (chingi)","t":"3 × 10-15","sets":3,"rest":75,"note":"Pauză 1s sus, coborâre lentă. Fără rotiri.","eq":"bar","mu":[["traps"],["forearm"]],"plate":true},{"m":"umeri","n":"Rear delt row (aparat)","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept lipit de pernă, coatele ies larg în lateral la nivelul umerilor, strângi omoplații o secundă la final. Chingi dacă mânerul deranjează degetul.","eq":"mac","mu":[["delt_r","upback"],["traps","biceps"]],"plate":false,"since":10,"was":"Face pull (sau rear delt fly gantere)","muWas":[["delt_r","upback"],["traps"]]},{"m":"brate","n":"Preacher curl cu bară EZ","t":"3 × 8-12","sets":3,"rest":75,"note":"Doar dacă degetul permite. Nu ridica cotul de pe pernă, întindere completă jos.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"ez","mu":[["biceps"],["forearm"]],"plate":false},{"m":"brate","n":"Hammer curl gantere","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză neutră, mai blândă pentru deget. Testează.","alt":"Dacă doare: cable curl cu manșetă, 2 × 12-15.","eq":"db","mu":[["biceps","forearm"],[]],"plate":false}]},{"k":"legsB","s":"Legs","v":"B","name":"Legs B","sub":"accent posterior","ex":[{"m":"posterior","n":"RDL cu bară (cârlige obligatoriu)","t":"4 × 6-10","sets":4,"rest":180,"note":"Excentrică 3s, bara lipită de tibie, te oprești înainte de rotunjirea lombarei. Cel mai mare consumator de priză din program.","eq":"bar","mu":[["hams","glutes"],["lowback","forearm"]],"plate":true},{"m":"posterior","n":"Leg curl culcat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șoldul rămâne pe pernă, pauză 1s sus.","eq":"mac","mu":[["hams"],["calves"]],"plate":false},{"m":"cvadriceps","n":"Bulgarian split squat cu gantere","t":"3 × 8-12 / picior","sets":3,"rest":120,"note":"Trunchi ușor aplecat pentru fesier. Loghezi per picior aceeași greutate.","alt":"Dacă genunchiul sau echilibrul nu permit: presă picioare, tălpi sus și late, 3 × 8-12.","eq":"db","mu":[["quads","glutes"],["hams"]],"plate":false},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus.","eq":"mac","mu":[["quads"],[]],"plate":false},{"m":"posterior","n":"Gambe așezat","t":"4 × 10-15","sets":4,"rest":60,"note":"Pauză 1s jos în întindere.","eq":"mac","mu":[["calves"],[]],"plate":false},{"m":"core","n":"Abdomen încărcat","t":"3 × 10-15","sets":3,"rest":60,"note":"Variază față de Legs A: dacă acolo ai făcut crunch, aici ridicări de genunchi.","eq":"db","mu":[["abs"],[]],"plate":false}]}];
-const MNAME={chest:'Piept',delt_f:'Umeri față',delt_s:'Umeri laterali',delt_r:'Umeri spate',biceps:'Biceps',triceps:'Triceps',forearm:'Antebrațe',abs:'Abdomen',lats:'Dorsali',traps:'Trapez',upback:'Spate mijloc',lowback:'Lombari',glutes:'Fesieri',quads:'Cvadriceps',hams:'Femurali',calves:'Gambe'};
+const DAYS=[{"k":"pushA","s":"Push","v":"A","name":"Push A","sub":"accent piept","ex":[{"m":"piept","n":"Presă înclinată cu bară, 30°","t":"3 × 6-10","sets":3,"rest":150,"note":"Bara jos la nivelul pieptului, coate ~45°. Excentrică controlată, 2s.","eq":"bar","mu":[["chest","delt_f"],["triceps"]],"plate":true,"en":{"n":"Incline barbell press, 30°","note":"Bar down to chest level, elbows ~45°. Controlled 2 s lowering.","alt":null,"was":null}},{"m":"piept","n":"Presă orizontală cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"Întindere completă jos, nu bloca coatele sus.","eq":"db","mu":[["chest"],["delt_f","triceps"]],"plate":false,"en":{"n":"Flat dumbbell press","note":"Full stretch at the bottom, don’t lock the elbows at the top.","alt":null,"was":null}},{"m":"piept","n":"Fluturări gantere, bancă înclinată","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate ușor îndoite, fixe. Tensiune în întindere, nu strânge sus.","eq":"db","mu":[["chest"],["delt_f"]],"plate":false,"en":{"n":"Incline dumbbell fly","note":"Elbows slightly bent and fixed. Tension in the stretch, don’t squeeze at the top.","alt":null,"was":null}},{"m":"umeri","n":"Lateral raise cu gantere","t":"3 × 12-20","sets":3,"rest":75,"note":"Ușoară aplecare înainte, ridici cu cotul, nu cu mâna.","eq":"db","mu":[["delt_s"],["traps"]],"plate":false,"en":{"n":"Dumbbell lateral raise","note":"Lean forward slightly, lift with the elbow, not the hand.","alt":null,"was":null}},{"m":"brate","n":"Skull crusher cu bară EZ","t":"3 × 10-15","sets":3,"rest":90,"note":"Bara peste cap (nu la frunte) ca să ții capul lung întins. Coate fixe.","eq":"ez","mu":[["triceps"],[]],"plate":false,"en":{"n":"EZ-bar skull crusher","note":"Bar behind the head (not to the forehead) to stretch the long head. Elbows fixed.","alt":null,"was":null}},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate lângă urechi, întindere maximă jos.","eq":"ez","mu":[["triceps"],[]],"plate":false,"en":{"n":"Seated EZ-bar overhead extension","note":"Elbows next to the ears, full stretch at the bottom.","alt":null,"was":null}}],"subEn":"chest"},{"k":"pullA","s":"Pull","v":"A","name":"Pull A","sub":"accent lățime","ex":[{"m":"spate","n":"Tracțiuni lestate (cârlige) / lat pulldown aparat cu discuri","t":"3 × 6-10","sets":3,"rest":150,"note":"Cârlige/chingi obligatoriu. La aparat cu discuri: kg per mână.","alt":"Dacă degetul doare la bară: lat pulldown aparat cu discuri, kg per mână.","eq":"mac","mu":[["lats"],["biceps","upback"]],"plate":false,"en":{"n":"Weighted pull-ups (hooks) / plate-loaded lat pulldown","note":"Hooks or straps required. On the plate-loaded machine: kg per hand.","alt":"If the finger hurts on the bar: plate-loaded lat pulldown, kg per hand.","was":null}},{"m":"spate","n":"Ramat cu bară, aplecat (chingi)","t":"3 × 8-12","sets":3,"rest":150,"note":"Trunchi ~45°, tragi spre abdomenul inferior, lombară neutră. Chingi, nu strânge bara cu degetele.","eq":"bar","mu":[["upback","lats"],["delt_r","biceps","lowback"]],"plate":true,"en":{"n":"Bent-over barbell row (straps)","note":"Torso ~45°, pull to the lower belly, neutral lower back. Straps, don’t squeeze the bar with your fingers.","alt":null,"was":null}},{"m":"spate","n":"Pullover cu ganteră","t":"2 × 10-15","sets":2,"rest":75,"note":"Coate ușor îndoite, coborâre lentă până simți dorsalul întins. Ținută cu palmele sub disc, fără priză pe mâner.","eq":"db","mu":[["lats"],["chest","triceps"]],"plate":false,"en":{"n":"Dumbbell pullover","note":"Elbows slightly bent, lower slowly until you feel the lats stretch. Hold with palms under the plate, no grip on the handle.","alt":null,"was":null}},{"m":"umeri","n":"Rear delt fly gantere, piept pe bancă înclinată","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept sprijinit pe bancă, greutate mică, pauză 1s sus.","eq":"db","mu":[["delt_r"],["upback"]],"plate":false,"en":{"n":"Chest-supported rear delt fly, incline bench","note":"Chest on the bench, light weight, 1 s pause at the top.","alt":null,"was":null}},{"m":"brate","n":"Flexii biceps pe bancă înclinată, gantere","t":"3 × 8-12","sets":3,"rest":75,"note":"Capul lung în întindere. Priză neutră-supinată, testează cu greutate mică.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"db","mu":[["biceps"],["forearm"]],"plate":false,"en":{"n":"Incline dumbbell curl","note":"Long head in the stretch. Neutral-to-supinated grip, test with a light weight.","alt":"If the finger hurts: cable curl with wrist cuff, 3 × 10-15.","was":null}},{"m":"brate","n":"Curl cu bară EZ","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză pe porțiunea înclinată a barei EZ, coate fixe lângă corp, coborâre în 2-3 secunde. Dacă degetul doare, ia o priză mai lată sau fă hammer curl cu gantere.","eq":"ez","mu":[["biceps"],["forearm"]],"plate":false,"since":10,"was":"Cable curl cu manșetă la încheietură","en":{"n":"EZ-bar curl","note":"Grip on the angled part of the EZ bar, elbows fixed by your sides, 2–3 s lowering. If the finger hurts, take a wider grip or do dumbbell hammer curls.","alt":null,"was":"Cable curl with wrist cuff"}}],"subEn":"width"},{"k":"legsA","s":"Legs","v":"A","name":"Legs A","sub":"accent cvadriceps","ex":[{"m":"cvadriceps","n":"Genuflexiuni cu bară (high-bar)","t":"3 × 6-10","sets":3,"rest":180,"note":"Adâncime completă cât permite mobilitatea, genunchii merg înainte peste degete. Trunchi cât mai vertical.","eq":"bar","mu":[["quads","glutes"],["lowback","hams"]],"plate":true,"en":{"n":"Barbell back squat (high-bar)","note":"Full depth as mobility allows, knees travel forward over the toes. Torso as upright as possible.","alt":null,"was":null}},{"m":"cvadriceps","n":"Presă picioare","t":"3 × 8-12","sets":3,"rest":120,"note":"Tălpi la mijloc, coboară până femurul e sub paralel, nu ridica bazinul.","eq":"lp","mu":[["quads"],["glutes"]],"plate":false,"en":{"n":"Leg press","note":"Feet mid-platform, lower until the thighs are below parallel, don’t lift the hips.","alt":null,"was":null}},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus, coborâre 2-3s.","eq":"mac","mu":[["quads"],[]],"plate":false,"en":{"n":"Leg extension","note":"1 s pause at the top, 2–3 s lowering.","alt":null,"was":null}},{"m":"posterior","n":"Leg curl așezat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șold flectat = femural mai întins decât la lying. Excentrică lentă.","eq":"mac","mu":[["hams"],[]],"plate":false,"en":{"n":"Seated leg curl","note":"Hip flexed = hamstrings more stretched than lying. Slow eccentric.","alt":null,"was":null}},{"m":"posterior","n":"Gambe stând cu bară (Smith sau presă)","t":"4 × 8-12","sets":4,"rest":75,"note":"Pauză 1s jos în întindere, sus pe vârfuri complet.","eq":"bar","mu":[["calves"],[]],"plate":false,"en":{"n":"Standing barbell calf raise (Smith or press)","note":"1 s pause at the bottom in the stretch, full rise on the toes.","alt":null,"was":null}},{"m":"core","n":"Abdomen încărcat (crunch cu disc / ridicări genunchi la bară)","t":"3 × 10-15","sets":3,"rest":60,"note":"La bară folosești cârlige. Rulează coloana, nu doar flexie de șold.","eq":"mac","mu":[["abs"],[]],"plate":false,"en":{"n":"Weighted abs (plate crunch / hanging knee raise)","note":"Use hooks on the bar. Roll the spine, not just hip flexion.","alt":null,"was":null}}],"subEn":"quads"},{"k":"pushB","s":"Push","v":"B","name":"Push B","sub":"accent umeri","ex":[{"m":"umeri","n":"Presă militară cu bară, stând","t":"3 × 6-10","sets":3,"rest":180,"note":"Fesieri și abdomen încordate, bara urcă în linie dreaptă, capul se dă înapoi și revine.","eq":"bar","mu":[["delt_f"],["delt_s","triceps","traps"]],"plate":true,"en":{"n":"Standing barbell overhead press","note":"Glutes and abs tight, bar travels in a straight line, head moves back and returns.","alt":null,"was":null}},{"m":"piept","n":"Presă înclinată cu gantere","t":"3 × 8-12","sets":3,"rest":150,"note":"30-45°, coborâre până gantera e la nivelul pieptului.","eq":"db","mu":[["chest","delt_f"],["triceps"]],"plate":false,"en":{"n":"Incline dumbbell press","note":"30–45°, lower until the dumbbells reach chest level.","alt":null,"was":null}},{"m":"umeri","n":"Lateral raise cu gantere","t":"4 × 12-20","sets":4,"rest":60,"note":"Volum mare, greutate mică. Ultimul set poate fi drop set.","eq":"db","mu":[["delt_s"],["traps"]],"plate":false,"en":{"n":"Dumbbell lateral raise","note":"High volume, light weight. The last set can be a drop set.","alt":null,"was":null}},{"m":"piept","n":"Fluturări gantere orizontal (sau pec deck)","t":"2 × 10-15","sets":2,"rest":75,"note":"Întindere completă jos, controlat.","eq":"mac","mu":[["chest"],["delt_f"]],"plate":false,"en":{"n":"Flat dumbbell fly (or pec deck)","note":"Full stretch at the bottom, controlled.","alt":null,"was":null}},{"m":"brate","n":"Extensii overhead cu bară EZ, așezat","t":"3 × 10-15","sets":3,"rest":75,"note":"Coate lângă urechi, nu le lăsa să fugă în lateral.","eq":"ez","mu":[["triceps"],[]],"plate":false,"en":{"n":"Seated EZ-bar overhead extension","note":"Elbows next to the ears, don’t let them flare out.","alt":null,"was":null}},{"m":"brate","n":"Presă cu priză îngustă, bară EZ","t":"2 × 10-15","sets":2,"rest":75,"note":"Culcat pe bancă, mâinile la lățimea umerilor pe bara EZ, coate aproape de corp. Bara coboară spre partea de jos a pieptului.","eq":"ez","mu":[["triceps"],["chest","delt_f"]],"plate":false,"since":10,"was":"Kickback triceps gantere (sau pushdown frânghie)","muWas":[["triceps"],[]],"en":{"n":"Close-grip EZ-bar press","note":"Lying on a bench, hands shoulder-width on the EZ bar, elbows close to the body. Bar comes down to the lower chest.","alt":null,"was":"Dumbbell triceps kickback (or rope pushdown)"}}],"subEn":"shoulders"},{"k":"pullB","s":"Pull","v":"B","name":"Pull B","sub":"accent grosime + trapez","ex":[{"m":"spate","n":"T-bar row / ramat cu bară priză supinată (chingi)","t":"3 × 6-10","sets":3,"rest":150,"note":"Chingi obligatoriu. Coate aproape de corp, tragi spre buric.","eq":"bar","mu":[["upback","lats"],["biceps","delt_r","lowback"]],"plate":false,"en":{"n":"T-bar row / underhand barbell row (straps)","note":"Straps required. Elbows close to the body, pull toward the navel.","alt":null,"was":null}},{"m":"spate","n":"Ramat cu ganteră, unilateral (chingi)","t":"3 × 8-12","sets":3,"rest":90,"note":"Mâna liberă pe bancă. Întindere completă jos, cot spre șold sus.","eq":"db","mu":[["lats","upback"],["biceps","delt_r"]],"plate":false,"en":{"n":"One-arm dumbbell row (straps)","note":"Free hand on the bench. Full stretch at the bottom, elbow to hip at the top.","alt":null,"was":null}},{"m":"spate","n":"Shrugs cu bară (chingi)","t":"3 × 10-15","sets":3,"rest":75,"note":"Pauză 1s sus, coborâre lentă. Fără rotiri.","eq":"bar","mu":[["traps"],["forearm"]],"plate":true,"en":{"n":"Barbell shrugs (straps)","note":"1 s pause at the top, slow lowering. No rolling.","alt":null,"was":null}},{"m":"umeri","n":"Rear delt row (aparat)","t":"3 × 12-20","sets":3,"rest":60,"note":"Piept lipit de pernă, coatele ies larg în lateral la nivelul umerilor, strângi omoplații o secundă la final. Chingi dacă mânerul deranjează degetul.","eq":"mac","mu":[["delt_r","upback"],["traps","biceps"]],"plate":false,"since":10,"was":"Face pull (sau rear delt fly gantere)","muWas":[["delt_r","upback"],["traps"]],"en":{"n":"Rear delt row (machine)","note":"Chest against the pad, elbows wide at shoulder height, squeeze the shoulder blades for a second at the end. Straps if the handle bothers the finger.","alt":null,"was":"Face pull (or dumbbell rear delt fly)"}},{"m":"brate","n":"Preacher curl cu bară EZ","t":"3 × 8-12","sets":3,"rest":75,"note":"Doar dacă degetul permite. Nu ridica cotul de pe pernă, întindere completă jos.","alt":"Dacă degetul doare: cable curl cu manșetă la încheietură, 3 × 10-15.","eq":"ez","mu":[["biceps"],["forearm"]],"plate":false,"en":{"n":"EZ-bar preacher curl","note":"Only if the finger allows. Keep the elbow on the pad, full stretch at the bottom.","alt":"If the finger hurts: cable curl with wrist cuff, 3 × 10-15.","was":null}},{"m":"brate","n":"Hammer curl gantere","t":"2 × 10-15","sets":2,"rest":60,"note":"Priză neutră, mai blândă pentru deget. Testează.","alt":"Dacă doare: cable curl cu manșetă, 2 × 12-15.","eq":"db","mu":[["biceps","forearm"],[]],"plate":false,"en":{"n":"Dumbbell hammer curl","note":"Neutral grip, gentler on the finger. Test it.","alt":"If it hurts: cable curl with cuff, 2 × 12-15.","was":null}}],"subEn":"thickness + traps"},{"k":"legsB","s":"Legs","v":"B","name":"Legs B","sub":"accent posterior","ex":[{"m":"posterior","n":"RDL cu bară (cârlige obligatoriu)","t":"4 × 6-10","sets":4,"rest":180,"note":"Excentrică 3s, bara lipită de tibie, te oprești înainte de rotunjirea lombarei. Cel mai mare consumator de priză din program.","eq":"bar","mu":[["hams","glutes"],["lowback","forearm"]],"plate":true,"en":{"n":"Barbell RDL (hooks required)","note":"3 s lowering, bar close to the shins, stop before the lower back rounds. The biggest grip demand in the program.","alt":null,"was":null}},{"m":"posterior","n":"Leg curl culcat","t":"3 × 8-12","sets":3,"rest":75,"note":"Șoldul rămâne pe pernă, pauză 1s sus.","eq":"mac","mu":[["hams"],["calves"]],"plate":false,"en":{"n":"Lying leg curl","note":"Hips stay on the pad, 1 s pause at the top.","alt":null,"was":null}},{"m":"cvadriceps","n":"Bulgarian split squat cu gantere","t":"3 × 8-12 / picior","sets":3,"rest":120,"note":"Trunchi ușor aplecat pentru fesier. Loghezi per picior aceeași greutate.","alt":"Dacă genunchiul sau echilibrul nu permit: presă picioare, tălpi sus și late, 3 × 8-12.","eq":"db","mu":[["quads","glutes"],["hams"]],"plate":false,"en":{"n":"Dumbbell Bulgarian split squat","note":"Torso slightly forward for the glutes. Log the same weight per leg.","alt":"If the knee or balance doesn’t allow: leg press, feet high and wide, 3 × 8-12.","was":null}},{"m":"cvadriceps","n":"Leg extension","t":"2 × 12-15","sets":2,"rest":60,"note":"Pauză 1s sus.","eq":"mac","mu":[["quads"],[]],"plate":false,"en":{"n":"Leg extension","note":"1 s pause at the top.","alt":null,"was":null}},{"m":"posterior","n":"Gambe așezat","t":"4 × 10-15","sets":4,"rest":60,"note":"Pauză 1s jos în întindere.","eq":"mac","mu":[["calves"],[]],"plate":false,"en":{"n":"Seated calf raise","note":"1 s pause at the bottom in the stretch.","alt":null,"was":null}},{"m":"core","n":"Abdomen încărcat","t":"3 × 10-15","sets":3,"rest":60,"note":"Variază față de Legs A: dacă acolo ai făcut crunch, aici ridicări de genunchi.","eq":"db","mu":[["abs"],[]],"plate":false,"en":{"n":"Weighted abs","note":"Vary from Legs A: if you did crunches there, do knee raises here.","alt":null,"was":null}}],"subEn":"posterior chain"}];
+const MNAME_RO={chest:'Piept',delt_f:'Umeri față',delt_s:'Umeri laterali',delt_r:'Umeri spate',biceps:'Biceps',triceps:'Triceps',forearm:'Antebrațe',abs:'Abdomen',lats:'Dorsali',traps:'Trapez',upback:'Spate mijloc',lowback:'Lombari',glutes:'Fesieri',quads:'Cvadriceps',hams:'Femurali',calves:'Gambe'};
 const THEMES=[['aqua','#7fe2ff','#3a9dff'],['volt','#e2ff6b','#9fdc3c'],['ember','#ffc07a','#ff6a3d'],['violet','#d3c4ff','#8a78ff']];
+const MNAME_EN={chest:'Chest',delt_f:'Front delts',delt_s:'Side delts',delt_r:'Rear delts',biceps:'Biceps',triceps:'Triceps',forearm:'Forearms',abs:'Abs',lats:'Lats',traps:'Traps',upback:'Mid back',lowback:'Lower back',glutes:'Glutes',quads:'Quads',hams:'Hamstrings',calves:'Calves'};
+const MNAME=new Proxy({},{get:(o,k)=>(LANG==='en'?MNAME_EN:MNAME_RO)[k]});
+const xn=x=>LANG==='en'&&x.en?x.en.n:x.n, xnote=x=>LANG==='en'&&x.en?x.en.note:x.note, xalt=x=>LANG==='en'&&x.en?x.en.alt:x.alt, xwas=x=>LANG==='en'&&x.en?x.en.was:x.was;
 /* Body map paths from react-native-body-highlighter, used under the MIT License:
 MIT License
 
@@ -360,8 +369,8 @@ function load(){
 const hasData=()=>Object.values(DATA.log).some(g=>g&&g.sets&&g.sets.some(s=>s&&(s.w||s.r)));
 function advanceIfDone(){ if(dayDoneAll(DATA.cur.w)&&DATA.cur.w<WEEKS) DATA.cur={w:DATA.cur.w+1,d:0}; }
 function flush(quiet){
-  try{ if(!quiet&&typeof checkTrophies==='function') checkTrophies(); DATA.updated=new Date().toISOString(); const txt=JSON.stringify(DATA); localStorage.setItem(KEY,txt); SEEN=txt; if(!quiet) status('Salvat '+new Date().toLocaleTimeString('ro-RO',{hour:'2-digit',minute:'2-digit'})); }
-  catch(e){ status('Nu s-a salvat. Exportă un backup.',true); }
+  try{ if(!quiet&&typeof checkTrophies==='function') checkTrophies(); DATA.updated=new Date().toISOString(); const txt=JSON.stringify(DATA); localStorage.setItem(KEY,txt); SEEN=txt; if(!quiet) status(t('Salvat ','Saved ')+new Date().toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'})); }
+  catch(e){ status(t('Nu s-a salvat. Exportă un backup.','Not saved. Export a backup.'),true); }
 }
 const save=()=>flush();
 /* Fiecare modificare se scrie pe loc, deci la ascunderea paginii nu mai e nimic de salvat.
@@ -395,9 +404,9 @@ function topSet(sets){ let b=null; (sets||[]).forEach(s=>{ if(!valid(s)) return;
 function lastReal(w,d,e){ for(let x=w-1;x>=since(d,e);x--){ if(isDeload(x)) continue; const g=get(x,d,e); const t=g&&topSet(g.sets); if(t) return {w:x,g,t}; } return null; }
 function prevAny(w,d,e){ for(let x=w-1;x>=since(d,e);x--){ const g=get(x,d,e); if(g&&g.sets.some(valid)) return {w:x,g}; } return null; }
 const fl=(v,inc)=>Math.floor(v/inc+1e-9)*inc;
-const fmtKg=v=>(Math.round(v*10)/10).toString().replace('.',',');
-const fmtN=v=>String(Math.round(v*10)/10).replace('.',',');
-const fmtT=v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+' t':Math.round(v)+' kg';
+const fmtKg=v=>dec(Math.round(v*10)/10);
+const fmtN=v=>dec(Math.round(v*10)/10);
+const fmtT=v=>v>=1000?dec((v/1000).toFixed(1))+' t':Math.round(v)+' kg';
 /* Țintă pentru setul greu, după progresia dublă:
    - peste capătul de sus al intervalului: greutatea care, după Epley, duce setul înapoi la capătul de sus (max +25%, min un pas)
    - exact la capătul de sus: + un pas de greutate
@@ -406,13 +415,13 @@ const fmtT=v=>v>=1000?(v/1000).toFixed(1).replace('.',',')+' t':Math.round(v)+' 
 function target(w,d,e){
   const ex=DAYS[d].ex[e]; const [lo,hi]=range(ex.t); const inc=INC[ex.eq]||2.5;
   const L=lastReal(w,d,e); if(!L) return null;
-  const t=L.t;
-  if(isDeload(w)){ const dw=Math.max(inc,fl(t.w*0.6,inc)); return {kind:'deload',w:dw,lo,hi,from:L,txt:`${fmtKg(dw)} kg × ${lo}–${hi}`,why:`60% din ${fmtKg(t.w)} kg`}; }
-  if(t.r>hi){ let nw=fl(Math.min(e1(t)/(1+hi/30),t.w*1.25),inc); if(nw<t.w+inc) nw=t.w+inc;
-    return {kind:'over',w:nw,lo,hi,from:L,over:t.r-hi,txt:`${fmtKg(nw)} kg × ${lo}–${hi}`,why:`ai făcut ${fmtKg(t.w)}×${t.r}, peste ${hi}`}; }
-  if(t.r===hi&&L.g.rir===3) return {kind:'push',w:t.w,lo,hi,from:L,txt:`${fmtKg(t.w)} kg × ${hi}+`,why:`ai atins ${hi} cu RIR 3+, mai ai loc până la eșec`};
-  if(t.r===hi) return {kind:'up',w:t.w+inc,lo,hi,from:L,txt:`${fmtKg(t.w+inc)} kg × ${lo}–${hi}`,why:`ai atins ${hi} repetări cu ${fmtKg(t.w)} kg`};
-  return {kind:'keep',w:t.w,lo,hi,from:L,txt:`${fmtKg(t.w)} kg × ${Math.min(hi,t.r+1)}+`,why:`ai făcut ${fmtKg(t.w)}×${t.r}, acum o repetare în plus`};
+  const ts=L.t;
+  if(isDeload(w)){ const dw=Math.max(inc,fl(ts.w*0.6,inc)); return {kind:'deload',w:dw,lo,hi,from:L,txt:`${fmtKg(dw)} kg × ${lo}–${hi}`,why:t(`60% din ${fmtKg(ts.w)} kg`,`60% of ${fmtKg(ts.w)} kg`)}; }
+  if(ts.r>hi){ let nw=fl(Math.min(e1(ts)/(1+hi/30),ts.w*1.25),inc); if(nw<ts.w+inc) nw=ts.w+inc;
+    return {kind:'over',w:nw,lo,hi,from:L,over:ts.r-hi,txt:`${fmtKg(nw)} kg × ${lo}–${hi}`,why:t(`ai făcut ${fmtKg(ts.w)}×${ts.r}, peste ${hi}`,`you did ${fmtKg(ts.w)}×${ts.r}, above ${hi}`)}; }
+  if(ts.r===hi&&L.g.rir===3) return {kind:'push',w:ts.w,lo,hi,from:L,txt:`${fmtKg(ts.w)} kg × ${hi}+`,why:t(`ai atins ${hi} cu RIR 3+, mai ai loc până la eșec`,`you hit ${hi} at RIR 3+, there's room before failure`)};
+  if(ts.r===hi) return {kind:'up',w:ts.w+inc,lo,hi,from:L,txt:`${fmtKg(ts.w+inc)} kg × ${lo}–${hi}`,why:t(`ai atins ${hi} repetări cu ${fmtKg(ts.w)} kg`,`you hit ${hi} reps with ${fmtKg(ts.w)} kg`)};
+  return {kind:'keep',w:ts.w,lo,hi,from:L,txt:`${fmtKg(ts.w)} kg × ${Math.min(hi,ts.r+1)}+`,why:t(`ai făcut ${fmtKg(ts.w)}×${ts.r}, acum o repetare în plus`,`you did ${fmtKg(ts.w)}×${ts.r}, now one more rep`)};
 }
 /* PR: setul greu bate cel mai bun e1RM de până acum la exercițiu */
 function isPR(w,d,e){ const g=get(w,d,e); const t=g&&topSet(g.sets); if(!t) return false; let best=0;
@@ -427,53 +436,99 @@ function plates(total){ const bar=barKg(); let side=(total-bar)/2; if(side<=0) r
   for(const p of PLATES) while(side>=p-1e-9){ out.push(p); side-=p; }
   return {out,real:bar+2*out.reduce((a,b)=>a+b,0)}; }
 function platesHtml(ex,T){ if(!ex.plate||!T) return ''; const P=plates(T.w); if(!P||!P.out.length) return '';
-  return `<div class="pl">Discuri pe fiecare parte: <b>${P.out.map(x=>String(x).replace('.',',')).join(' + ')}</b>${Math.abs(P.real-T.w)>1e-6?`, total ${fmtKg(P.real)} kg`:''} (bara ${fmtKg(barKg())} kg)</div>`; }
+  return `<div class="pl">${t('Discuri pe fiecare parte','Plates per side')}: <b>${P.out.map(dec).join(' + ')}</b>${Math.abs(P.real-T.w)>1e-6?`, total ${fmtKg(P.real)} kg`:''} (${t('bara','bar')} ${fmtKg(barKg())} kg)</div>`; }
 function warmHtml(ex,i,w,T){ if(i!==0||!T||isDeload(w)) return ''; const inc=INC[ex.eq]||2.5; const floor=Math.max(inc,ex.plate?barKg():0);
   const W=[[.4,8],[.6,5],[.8,3]].map(([p,r])=>({w:Math.round(T.w*p/inc)*inc,r})).filter(x=>x.w>=floor&&x.w<T.w);
   if(!W.length) return '';
-  return `<details class="wu"><summary>Încălzire înainte de primul set</summary><div class="wr">${W.map(x=>`<span>${fmtKg(x.w)} kg × ${x.r}</span>`).join('')}</div></details>`; }
+  return `<details class="wu"><summary>${t('Încălzire înainte de primul set','Warm-up before your first set')}</summary><div class="wr">${W.map(x=>`<span>${fmtKg(x.w)} kg × ${x.r}</span>`).join('')}</div></details>`; }
 
 /* ===== RANK, XP, TROFEE (din Forge, gamification.ts) ===== */
 const RANKS=[['Bronze',1,'#c98a55','#8a5a32'],['Silver',5,'#dfe5ee','#8f9aab'],['Gold',10,'#ffd76a','#c99a1c'],['Platinum',16,'#bff4f0','#5fb8b2'],['Titanium',23,'#b9c6d8','#5d6b80'],['Obsidian',31,'#8f7ad1','#2a1f45'],['Monster',41,'#ff6a5a','#7a0f1a']];
+const TI={ // iconițe trofee (contur, 24×24)
+ bolt:'<path d="M13 2.5L4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
+ flame:'<path d="M12 3c1.2 3 4.5 5 4.5 9.5a4.5 4.5 0 0 1-9 0c0-2.3 1.2-3.6 2.3-4.6.1 1.9 1 3 2.2 3.1C12.3 8.2 10.5 6 12 3z"/>',
+ rocket:'<path d="M12 2.8c3.3 2.2 5 6.4 4 11.2H8C7 9.2 8.7 5 12 2.8z"/><path d="M8 13.5l-3 3.2 3.2.8M16 13.5l3 3.2-3.2.8M10.2 17.5l1.8 3.5 1.8-3.5"/><circle cx="12" cy="9" r="1.6"/>',
+ cal:'<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9 15l2 2 4-4"/>',
+ crown:'<path d="M3.5 8.5l4.2 3.8L12 5.5l4.3 6.8 4.2-3.8-1.8 10H5.3z"/>',
+ db:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',
+ arm:'<path d="M4.5 19.5c1.6-.9 3.7-1.2 6-.3 3.4 1.3 7.4.2 8.9-3 1.3-2.8-.2-6-3.4-6-1.7 0-3 .8-3.9 2L10.4 6.6c-.6-1.6-2.4-2.4-3.8-1.4l1.3 4.3-1.7 1.1c-1.5 2.4-2.1 5.9-1.7 8.9z"/><path d="M12.1 12.2c.8 1.4 2.4 2.1 4 1.6"/>',
+ mtn:'<path d="M2.5 19.5l6.5-11 4 6.4 2.8-3.9 5.7 8.5z"/><path d="M7.4 11.3l1.6 1.4 1.5-1.4"/>',
+ kb:'<path d="M9 8.5a3 3 0 0 1 6 0"/><path d="M7.5 9.5h9l1.8 10.5H5.7z"/>',
+ target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="12" cy="12" r="1.2"/>',
+ shield:'<path d="M12 3l7.5 3v5.8c0 4.7-3.3 7.9-7.5 9.2-4.2-1.3-7.5-4.5-7.5-9.2V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>'};
+const TIER={b:['#e0a774','#9a6334'],s:['#eef2f7','#9aa6b6'],g:['#ffe08a','#d19f1f']};
+/* [id, nume RO, nume EN, descriere RO, descriere EN, iconiță, nivel, condiție] */
 const TROPH=[
- ['w1','Primul antrenament','1 antrenament',s=>s.workouts>=1],
- ['w10','Consecvent','10 antrenamente',s=>s.workouts>=10],
- ['w50','Obișnuit al sălii','50 de antrenamente',s=>s.workouts>=50],
- ['w100','Centenar','100 de antrenamente',s=>s.workouts>=100],
- ['st4','Prins în ritm','4 săptămâni la rând',s=>s.streak>=4],
- ['st12','De neoprit','12 săptămâni la rând',s=>s.streak>=12],
- ['pr1','Primul PR','1 record',s=>s.pr>=1],
- ['pr100','Spărgător de recorduri','100 de PR-uri',s=>s.pr>=100],
- ['t100','Heavy lifter','100 t ridicate',s=>s.ton>=1e5],
- ['t1000','Munte de fier','1000 t ridicate',s=>s.ton>=1e6]];
-function gstats(){ let workouts=0,ton=0,pr=0; const wk=new Set();
-  for(let w=1;w<=WEEKS;w++) for(let d=0;d<6;d++){ let any=false;
-    DAYS[d].ex.forEach((x,e)=>{ const g=get(w,d,e); const vs=g&&g.sets?g.sets.filter(valid):[]; if(!vs.length) return; any=true; vs.forEach(s=>ton+=s.w*s.r); if(isPR(w,d,e)) pr++; });
-    if(any){ workouts++; wk.add(w); } }
+ ['c1','Primul antrenament','First workout','1 antrenament','1 workout','bolt','b',s=>s.workouts>=1],
+ ['c10','Consecvent','Consistent','10 antrenamente','10 workouts','bolt','b',s=>s.workouts>=10],
+ ['c25','Pe drumul bun','On track','25 de antrenamente','25 workouts','bolt','s',s=>s.workouts>=25],
+ ['c50','Obișnuit al sălii','Gym regular','50 de antrenamente','50 workouts','bolt','s',s=>s.workouts>=50],
+ ['c100','Centenar','Centurion','100 de antrenamente','100 workouts','bolt','g',s=>s.workouts>=100],
+ ['c144','Program complet','Full program','144 de antrenamente','144 workouts','crown','g',s=>s.workouts>=144],
+ ['st4','Prins în ritm','In the groove','4 săptămâni la rând','4 weeks in a row','flame','b',s=>s.streak>=4],
+ ['st8','Lansat','Lift-off','8 săptămâni la rând','8 weeks in a row','rocket','s',s=>s.streak>=8],
+ ['st12','De neoprit','Unstoppable','12 săptămâni la rând','12 weeks in a row','rocket','g',s=>s.streak>=12],
+ ['st24','Toate cele 24','All 24','24 de săptămâni la rând','24 weeks in a row','crown','g',s=>s.streak>=24],
+ ['fw1','Săptămână plină','Full week','6 din 6 într-o săptămână','6 of 6 in a week','cal','b',s=>s.fullWeeks>=1],
+ ['fw5','5 săptămâni pline','5 full weeks','6 din 6, de 5 ori','6 of 6, five times','cal','s',s=>s.fullWeeks>=5],
+ ['fw12','12 săptămâni pline','12 full weeks','6 din 6, de 12 ori','6 of 6, twelve times','cal','g',s=>s.fullWeeks>=12],
+ ['pr1','Primul PR','First PR','1 record','1 record','db','b',s=>s.pr>=1],
+ ['pr25','Vânător de PR','PR hunter','25 de PR-uri','25 PRs','db','b',s=>s.pr>=25],
+ ['pr100','Spărgător de recorduri','Record breaker','100 de PR-uri','100 PRs','db','s',s=>s.pr>=100],
+ ['pr250','Mașină de PR','PR machine','250 de PR-uri','250 PRs','db','g',s=>s.pr>=250],
+ ['pd3','Zi de recorduri','Record day','3 PR-uri într-un antrenament','3 PRs in one workout','db','s',s=>s.prDay>=3],
+ ['pd5','Zi perfectă','Perfect day','5 PR-uri într-un antrenament','5 PRs in one workout','db','g',s=>s.prDay>=5],
+ ['sg10','Mai puternic','Stronger','+10% forță','+10% strength','arm','b',s=>s.gain>=1.10],
+ ['sg25','Brațe de oțel','Steel arms','+25% forță','+25% strength','arm','s',s=>s.gain>=1.25],
+ ['sg50','Monstru','Beast','+50% forță','+50% strength','arm','g',s=>s.gain>=1.50],
+ ['t100','Heavy lifter','Heavy lifter','100 t ridicate','100 t lifted','kb','b',s=>s.ton>=1e5],
+ ['t500','Munte','Mountain','500 t ridicate','500 t lifted','mtn','s',s=>s.ton>=5e5],
+ ['t1000','Munte de fier','Iron mountain','1000 t ridicate','1000 t lifted','mtn','g',s=>s.ton>=1e6],
+ ['sx10','Sesiune grea','Heavy session','10 t într-un antrenament','10 t in one workout','kb','s',s=>s.maxSess>=1e4],
+ ['ss1k','1000 de seturi','1,000 sets','1000 de seturi logate','1,000 sets logged','kb','s',s=>s.sets>=1000],
+ ['ri10','Atent la efort','Effort-aware','RIR la 10 exerciții','RIR on 10 exercises','target','b',s=>s.rir>=10],
+ ['ri50','Ținta e ținta','On target','RIR la 50 de exerciții','RIR on 50 exercises','target','s',s=>s.rir>=50],
+ ['dl1','Recuperare','Recovery','1 deload complet','1 full deload','shield','b',s=>s.deloads>=1],
+ ['dl3','Disciplinat','Disciplined','3 deload-uri complete','3 full deloads','shield','s',s=>s.deloads>=3]];
+const trName=x=>t(x[1],x[2]), trDesc=x=>t(x[3],x[4]);
+function gstats(){ let workouts=0,ton=0,pr=0,sets=0,rir=0,maxSess=0,prDay=0; const wk=new Set(), dayN={};
+  for(let w=1;w<=WEEKS;w++){ dayN[w]=0; for(let d=0;d<6;d++){ let any=false,st=0,sp=0;
+    DAYS[d].ex.forEach((x,e)=>{ const g=get(w,d,e); if(g&&g.rir!=null) rir++; const vs=g&&g.sets?g.sets.filter(valid):[]; if(!vs.length) return; any=true; vs.forEach(q=>{ st+=q.w*q.r; sets++; }); if(isPR(w,d,e)) sp++; });
+    if(any){ workouts++; wk.add(w); dayN[w]++; ton+=st; pr+=sp; maxSess=Math.max(maxSess,st); prDay=Math.max(prDay,sp); } } }
   let a=wk.size?Math.max(...wk):0, streak=0; while(a>0&&wk.has(a)){ streak++; a--; }
+  const fullWeeks=Object.keys(dayN).filter(w=>dayN[w]===6&&!isDeload(+w)).length, deloads=Object.keys(dayN).filter(w=>dayN[w]===6&&isDeload(+w)).length;
+  // forță: media, pe primul exercițiu din fiecare zi, între cel mai bun e1RM și primul (săptămâni grele)
+  const r=[]; DAYS.forEach((dy,d)=>{ let first=0,best=0; for(let w=since(d,0);w<=WEEKS;w++){ if(isDeload(w)) continue; const g=get(w,d,0); const ts=g&&topSet(g.sets); if(!ts) continue; const v=e1(ts); if(!first) first=v; best=Math.max(best,v); } if(first) r.push(best/first); });
+  const gain=r.length?r.reduce((x,y)=>x+y,0)/r.length:1;
   const xp=workouts*50+pr*30+wk.size*20;
-  return {workouts,ton,pr,weeks:wk.size,streak,xp}; }
+  return {workouts,ton,pr,weeks:wk.size,streak,xp,sets,rir,maxSess,prDay,fullWeeks,deloads,gain}; }
 const xpAt=L=>50*L*(L-1);
 function levelOf(xp){ let L=1; while(xpAt(L+1)<=xp) L++; return {L,into:xp-xpAt(L),span:xpAt(L+1)-xpAt(L)}; }
 const rankOf=L=>{ let r=0; RANKS.forEach((x,i)=>{ if(L>=x[1]) r=i; }); return r; };
-const earned=s=>TROPH.filter(t=>t[3](s)).map(t=>t[0]);
+const earned=s=>TROPH.filter(x=>x[7](s)).map(x=>x[0]);
 function badge(r){ const [n,,a,b]=RANKS[r];
   return `<svg viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="rkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
   <path d="M30 3l24 9v17c0 15-10 24-24 28C16 53 6 44 6 29V12z" fill="url(#rkg)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
   <text x="30" y="37" text-anchor="middle" font-size="17" font-weight="800" fill="rgba(0,0,0,.62)">${r+1}</text></svg>`; }
+function medal(x,on){ const [a,b]=on?TIER[x[6]]:['#3a4552','#252d36'];
+  return `<svg class="md" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="md${x[0]}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+  <circle cx="20" cy="20" r="18" fill="url(#md${x[0]})"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="rgba(255,255,255,.28)"/>
+  <g transform="translate(8 8)" fill="none" stroke="${on?'rgba(20,16,8,.78)':'rgba(255,255,255,.35)'}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${TI[x[5]]}</g></svg>`; }
 function rankCard(){ const s=gstats(); if(!s.workouts) return ''; const lv=levelOf(s.xp); const r=rankOf(lv.L); const nx=RANKS[r+1]; const got=new Set(earned(s));
-  return `<section class="card"><div class="rk">${badge(r)}<div><div class="rn">${RANKS[r][0]}</div><div class="rl">Nivelul ${lv.L}, ${s.xp.toLocaleString('ro-RO')} XP${nx?`. ${nx[0]} de la nivelul ${nx[1]}`:''}</div></div></div>
-    <div class="xb"><i style="width:${Math.round(lv.into/lv.span*100)}%"></i></div><div class="xs"><span>${lv.into.toLocaleString('ro-RO')} / ${lv.span.toLocaleString('ro-RO')} XP până la nivelul ${lv.L+1}</span><span>${s.streak} săpt. la rând</span></div>
-    <details class="more"><summary>Trofee ${got.size} din ${TROPH.length}</summary><div class="trs">${TROPH.map(t=>`<div class="tr${got.has(t[0])?' on':''}"><b>${t[1]}</b><span>${t[2]}</span></div>`).join('')}</div></details>
-    <p class="fn">XP: 50 pe antrenament, 30 pe PR, 20 pe fiecare săptămână în care ai tras. Seria numără săptămânile de program la rând, până la ultima în care ai tras.</p></section>`; }
-function rankSafe(){ try{ return rankCard(); }catch(e){ return `<section class="card"><div class="ch"><h4>Rank</h4></div><p class="fn">Nu s-a putut calcula: ${esc(String(e&&e.message||e))}</p></section>`; } }
+  const order=[...TROPH].sort((a,b)=>(got.has(b[0])-got.has(a[0])));
+  return `<section class="card"><div class="rk">${badge(r)}<div><div class="rn">${RANKS[r][0]}</div><div class="rl">${t('Nivelul','Level')} ${lv.L}, ${s.xp.toLocaleString(LOC())} XP${nx?`. ${nx[0]} ${t('de la nivelul','from level')} ${nx[1]}`:''}</div></div></div>
+    <div class="xb"><i style="width:${Math.round(lv.into/lv.span*100)}%"></i></div><div class="xs"><span>${lv.into.toLocaleString(LOC())} / ${lv.span.toLocaleString(LOC())} XP ${t('până la nivelul','to level')} ${lv.L+1}</span><span>${s.streak} ${t('săpt. la rând','wk streak')}</span></div>
+    <div class="mds">${order.filter(x=>got.has(x[0])).sort((a,b)=>'gsb'.indexOf(a[6])-'gsb'.indexOf(b[6])).slice(0,6).map(x=>medal(x,true)).join('')}</div>
+    <details class="more"><summary>${t('Trofee','Trophies')} ${got.size} ${t('din','of')} ${TROPH.length}</summary><div class="trs">${order.map(x=>`<div class="tr${got.has(x[0])?' on':''}">${medal(x,got.has(x[0]))}<div><b>${trName(x)}</b><span>${trDesc(x)}</span></div></div>`).join('')}</div></details>
+    <p class="fn">${t('XP: 50 pe antrenament, 30 pe PR, 20 pe fiecare săptămână în care ai tras. Seria numără săptămânile de program la rând, până la ultima în care ai tras. Forța compară cel mai bun set greu cu primul, la primul exercițiu din fiecare zi.','XP: 50 per workout, 30 per PR, 20 for each week you trained. The streak counts program weeks in a row, up to the last one you trained. Strength compares your best top set with your first, on the first exercise of each day.')}</p></section>`; }
+function rankSafe(){ try{ return rankCard(); }catch(e){ return `<section class="card"><div class="ch"><h4>Rank</h4></div><p class="fn">${t('Nu s-a putut calcula','Could not calculate')}: ${esc(String(e&&e.message||e))}</p></section>`; } }
 let toastT=null;
 function toast(h){ let t=document.querySelector('.toast'); if(!t){ t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
   t.innerHTML=h; t.style.display=''; clearTimeout(toastT); toastT=setTimeout(()=>{ t.style.display='none'; },3800); }
 function checkTrophies(){ const now=earned(gstats());
-  if(!Array.isArray(DATA.troph)){ DATA.troph=now; return; }
+  if(!Array.isArray(DATA.troph)||DATA.trv!==2){ DATA.troph=now; DATA.trv=2; return; }   // lista nouă de trofee: cele deja câștigate nu mai apar ca noutate
   const nw=now.filter(k=>!DATA.troph.includes(k)); if(!nw.length) return;
-  DATA.troph=DATA.troph.concat(nw); const t=TROPH.find(x=>x[0]===nw[0]); toast(`Trofeu deblocat: <b>${t[1]}</b>`); }
+  DATA.troph=DATA.troph.concat(nw); const x=TROPH.find(y=>y[0]===nw[nw.length-1]); toast(`${medal(x,true)}<div>${t('Trofeu deblocat','Trophy unlocked')}: <b>${trName(x)}</b>${nw.length>1?` ${t('și încă','and')} ${nw.length-1}`:''}</div>`); }
 
 /* ===== MUȘCHI + REZUMAT ===== */
 function sessionStats(w,d){
@@ -483,13 +538,13 @@ function sessionStats(w,d){
     const mu=(x.since&&w<x.since&&x.muWas)||x.mu||[[],[]];   // înainte de înlocuire, locul avea alt exercițiu
     mu[0].forEach(m=>r.mu[m]=(r.mu[m]||0)+vs.length); mu[1].forEach(m=>r.mu[m]=(r.mu[m]||0)+vs.length*.5);
     if(isPR(w,d,e)) r.pr++;
-    const t=topSet(vs); if(t&&(!r.top||e1(t)>e1(r.top.t))) r.top={t,n:x.n}; });
+    const t=topSet(vs); if(t&&(!r.top||e1(t)>e1(r.top.t))) r.top={t,n:xn(x)}; });
   return r;
 }
 function planMuscles(w,d){ const mu={}; DAYS[d].ex.forEach(x=>{ const n=setCount(x,w); (x.mu?.[0]||[]).forEach(m=>mu[m]=(mu[m]||0)+n); (x.mu?.[1]||[]).forEach(m=>mu[m]=(mu[m]||0)+n*.5); }); return mu; }
 function weekMuscles(w){ const mu={}; for(let d=0;d<6;d++){ const S=sessionStats(w,d); for(const [k,v] of Object.entries(S.mu)) mu[k]=(mu[k]||0)+v; } return mu; }
 function sessionsList(){ const out=[]; for(let w=1;w<=WEEKS;w++) for(let d=0;d<6;d++){ const S=sessionStats(w,d); if(S.sets) out.push({w,d,S}); } return out; }
-const legend=()=>`<div class="lg"><span>Puțin</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><span>Mult</span></div>`;
+const legend=()=>`<div class="lg"><span>${t('Puțin','Low')}</span><i style="background:var(--m1)"></i><i style="background:var(--m2)"></i><i style="background:var(--m3)"></i><i style="background:var(--m4)"></i><span>${t('Mult','High')}</span></div>`;
 const musRows=(list,mx)=>`<div class="mus">${list.map(([k,v])=>`<div><span>${MNAME[k]}</span><u><i style="width:${v/mx*100}%"></i></u><em>${fmtN(v)}</em></div>`).join('')}</div>`;
 function summaryHtml(w,d,inSheet){
   const S=sessionStats(w,d); if(!S.sets) return '';
@@ -497,22 +552,22 @@ function summaryHtml(w,d,inSheet){
   let delta=null; const complete=DAYS[d].ex.every((x,e)=>get(w,d,e)?.sets?.some(valid));   // comparația are sens doar la antrenament complet
   if(complete&&!isDeload(w)){ for(let x=w-1;x>=1;x--){ if(isDeload(x)) continue; const P=sessionStats(x,d); if(P.sets){ delta=Math.round((S.ton-P.ton)/P.ton*100); break; } } }
   const dt=DATA.dates?.[`w${w}d${d}`];
-  const when=dt?new Date(dt).toLocaleDateString('ro-RO',{weekday:'long',day:'numeric',month:'long'}):'';
-  const head=inSheet?`<h3>${DAYS[d].name}</h3><p class="lead">Săptămâna ${w}${isDeload(w)?', deload':''}${when?', '+when:''}</p>`
-                    :`<div class="ch"><h4>Rezumatul antrenamentului</h4><span class="sub">${when}</span></div>`;
-  const body=`<div class="kpis"><div><b>${fmtT(S.ton)}</b><span>tonaj${delta!=null?` <i class="${delta>=0?'u':'d'}">${delta>=0?'+':''}${delta}%</i>`:''}</span></div><div><b>${S.sets}</b><span>seturi</span></div><div><b>${S.reps}</b><span>repetări</span></div><div><b class="${S.pr?'prv':''}">${S.pr}</b><span>PR</span></div></div>
+  const when=dt?new Date(dt).toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}):'';
+  const head=inSheet?`<h3>${DAYS[d].name}</h3><p class="lead">${t('Săptămâna','Week')} ${w}${isDeload(w)?', deload':''}${when?', '+when:''}</p>`
+                    :`<div class="ch"><h4>${t('Rezumatul antrenamentului','Workout summary')}</h4><span class="sub">${when}</span></div>`;
+  const body=`<div class="kpis"><div><b>${fmtT(S.ton)}</b><span>${t('tonaj','volume')}${delta!=null?` <i class="${delta>=0?'u':'d'}">${delta>=0?'+':''}${delta}%</i>`:''}</span></div><div><b>${S.sets}</b><span>${t('seturi','sets')}</span></div><div><b>${S.reps}</b><span>${t('repetări','reps')}</span></div><div><b class="${S.pr?'prv':''}">${S.pr}</b><span>PR</span></div></div>
    <div class="bm">${bodyMap(S.mu,Math.max(4,mus[0][1]))}</div>${legend()}${musRows(mus,mus[0][1])}
-   <p class="fn">${S.top?`Cel mai greu set: <b>${fmtKg(S.top.t.w)} kg × ${S.top.t.r}</b>, ${esc(S.top.n)}.<br>`:''}Un set contează întreg pentru mușchiul principal și jumătate pentru cei care ajută.</p>`;
+   <p class="fn">${S.top?`${t('Cel mai greu set','Heaviest set')}: <b>${fmtKg(S.top.t.w)} kg × ${S.top.t.r}</b>, ${esc(S.top.n)}.<br>`:''}${t('Un set contează întreg pentru mușchiul principal și jumătate pentru cei care ajută.','A set counts fully for the main muscle and half for the helpers.')}</p>`;
   return inSheet?head+body:`<section class="card">${head}${body}</section>`;
 }
-function openSession(w,d){ openSheet(summaryHtml(w,d,true)+'<div class="btns"><button class="btn" data-close>Închide</button></div>'); }
+function openSession(w,d){ openSheet(summaryHtml(w,d,true)+`<div class="btns"><button class="btn" data-close>${t('Închide','Close')}</button></div>`); }
 function refreshSummary(){ const el=$('daySum'); if(el){ const {w,d}=DATA.cur; el.innerHTML=summaryHtml(w,d); } }
 
 /* ===== ANTET ===== */
 let view='day';
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 const scheme=t=>t.replace(/(\d)\s*-\s*(\d)/,'$1–$2');
-const accent=day=>'Accent pe '+day.sub.replace(/^accent\s+/,'');
+const accent=day=>LANG==='en'&&day.subEn?'Focus: '+day.subEn:'Accent pe '+day.sub.replace(/^accent\s+/,'');
 function spark(d,e,W=74,H=30){
   const pts=[]; for(let w=since(d,e);w<DATA.cur.w;w++){ if(isDeload(w)) continue; const g=get(w,d,e); const t=g&&topSet(g.sets); if(t) pts.push(e1(t)); }
   if(pts.length<2) return '';
@@ -528,12 +583,12 @@ function ring(){
 function header(){
   const {w,d}=DATA.cur;
   $('hdr').style.display='';
-  $('wlab').textContent=`Săptămâna ${w}`;
-  $('wsub').innerHTML=isDeload(w)?'<b>Deload</b>':'Săptămână grea';
+  $('wlab').textContent=`${t('Săptămâna','Week')} ${w}`;
+  $('wsub').innerHTML=isDeload(w)?'<b>Deload</b>':t('Săptămână grea','Heavy week');
   $('wprev').disabled=w<=1; $('wnext').disabled=w>=WEEKS;
   $('tl').innerHTML=Array.from({length:WEEKS},(_,i)=>`<i class="${isDeload(i+1)?'d ':''}${i+1<w?'p':i+1===w?'c':''}"></i>`).join('');
   const days=$('days'); days.style.display=view==='day'?'':'none';
-  days.innerHTML=DAYS.map((day,i)=>{ const n=day.ex.filter((x,e)=>get(w,i,e)?.done).length; return `<button data-d="${i}" class="${i===d?'on':''}" aria-label="${day.name}, ${n} din ${day.ex.length} exerciții terminate"><span>${day.name}</span><u><b style="width:${n/day.ex.length*100}%"></b></u></button>`; }).join('');
+  days.innerHTML=DAYS.map((day,i)=>{ const n=day.ex.filter((x,e)=>get(w,i,e)?.done).length; return `<button data-d="${i}" class="${i===d?'on':''}" aria-label="${day.name}, ${n}/${day.ex.length}"><span>${day.name}</span><u><b style="width:${n/day.ex.length*100}%"></b></u></button>`; }).join('');
   ring();
 }
 $('days').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; DATA.cur.d=+b.dataset.d; save(); render(); window.scrollTo(0,0); });
@@ -542,18 +597,18 @@ $('days').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!
 function heroHtml(w,d){
   const day=DAYS[d]; const P=planMuscles(w,d); const planned=day.ex.reduce((a,x)=>a+setCount(x,w),0);
   let lastT=null; for(let x=w-1;x>=1;x--){ if(isDeload(x)) continue; const S=sessionStats(x,d); if(S.sets){ lastT=S.ton; break; } }
-  const note=isDeload(w)?'<div class="hn"><b>Deload.</b> Cam 60% din greutate, un set mai puțin, departe de eșec.</div>'
-            :nextDeload(w)===w+1?'<div class="hn"><b>Ultima săptămână grea.</b> Săptămâna viitoare e deload.</div>':'';
+  const note=isDeload(w)?t('<div class="hn"><b>Deload.</b> Cam 60% din greutate, un set mai puțin, departe de eșec.</div>','<div class="hn"><b>Deload.</b> About 60% of the weight, one set less, far from failure.</div>')
+            :nextDeload(w)===w+1?t('<div class="hn"><b>Ultima săptămână grea.</b> Săptămâna viitoare e deload.</div>','<div class="hn"><b>Last heavy week.</b> Next week is a deload.</div>'):'';
   return `<section class="hero"><div class="hr"><div class="hx"><h2>${day.name}</h2><p>${accent(day)}</p>
-    <div class="hs"><div><b>${day.ex.length}</b><span>exerciții</span></div><div><b>${planned}</b><span>seturi</span></div>${lastT?`<div><b>${fmtT(lastT)}</b><span>data trecută</span></div>`:''}</div></div>
+    <div class="hs"><div><b>${day.ex.length}</b><span>${t('exerciții','exercises')}</span></div><div><b>${planned}</b><span>${t('seturi','sets')}</span></div>${lastT?`<div><b>${fmtT(lastT)}</b><span>${t('data trecută','last time')}</span></div>`:''}</div></div>
     <div class="hf">${bodyMap(P,Math.max(1,...Object.values(P)))}</div></div>${note}</section>`;
 }
 function render(){
   view='day'; tabs();
   const m=$('main'); m.innerHTML='';
   if(!hasData()&&!DATA.fresh){ $('hdr').style.display='none';
-    m.innerHTML=`<div class="onb"><div class="logo">${IC.bell}</div><h2>Jurnal PPL</h2><p>Importă backup-ul ca să continui de unde ai rămas.</p>
-    <div class="btns"><label class="btn pri"><input type="file" id="oImp" accept=".json,application/json">Importă backup</label><button class="btn" id="oNew">Încep de la zero</button></div></div>`;
+    m.innerHTML=`<div class="onb"><div class="logo">${IC.bell}</div><h2>${t('Jurnal PPL','PPL Journal')}</h2><p>${t('Importă backup-ul ca să continui de unde ai rămas.','Import your backup to pick up where you left off.')}</p>
+    <div class="btns"><label class="btn pri"><input type="file" id="oImp" accept=".json,application/json">${t('Importă backup','Import backup')}</label><button class="btn" id="oNew">${t('Încep de la zero','Start fresh')}</button></div></div>`;
     $('oImp').onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importJson(r.result,true); r.readAsText(f); };
     $('oNew').onclick=()=>{ DATA.fresh=true; save(); render(); };
     return; }
@@ -563,31 +618,31 @@ function render(){
   day.ex.forEach((ex,i)=>{
     const g=ensure(w,d,i); const n=Math.max(setCount(ex,w),g.sets.filter(x=>x&&(x.w||x.r)).length); const [lo,hi]=range(ex.t);
     const P=lastReal(w,d,i)||prevAny(w,d,i); const T=target(w,d,i);
-    const tags=[`<span class="tag">${n} × ${lo}–${hi}${/picior/.test(ex.t)?' / picior':''}</span>`];
-    if(T&&T.kind==='over'&&T.over>=4) tags.push('<span class="tag warn">peste interval</span>');
-    if(ex.since&&w>=ex.since&&w<ex.since+2) tags.push('<span class="tag new">nou</span>');
+    const tags=[`<span class="tag">${n} × ${lo}–${hi}${/picior/.test(ex.t)?t(' / picior',' / leg'):''}</span>`];
+    if(T&&T.kind==='over'&&T.over>=4) tags.push(`<span class="tag warn">${t('peste interval','above range')}</span>`);
+    if(ex.since&&w>=ex.since&&w<ex.since+2) tags.push(`<span class="tag new">${t('nou','new')}</span>`);
     tags.push(`<span class="tag pr" data-pr="${i}" style="display:${isPR(w,d,i)?'':'none'}">PR</span>`);
     const mus=(ex.mu?.[0]||[]).map((k,j)=>j?MNAME[k].toLowerCase():MNAME[k]).join(', ');
-    const tgt=T?`<div class="tg"><div class="tgx"><span>${{deload:'Deload',over:'Crește la',up:'Crește la',keep:'Țintă',push:'Ține'}[T.kind]}</span><b>${T.txt}</b><em>${T.why}</em></div>${spark(d,i)}</div>`
-               :`<div class="tg first"><div class="tgx"><span>Prima dată</span><em>Alege o greutate cu care faci ${lo}–${hi} repetări curate.</em></div></div>`;
+    const tgt=T?`<div class="tg"><div class="tgx"><span>${(LANG==='en'?{deload:'Deload',over:'Go up to',up:'Go up to',keep:'Target',push:'Hold'}:{deload:'Deload',over:'Crește la',up:'Crește la',keep:'Țintă',push:'Ține'})[T.kind]}</span><b>${T.txt}</b><em>${T.why}</em></div>${spark(d,i)}</div>`
+               :`<div class="tg first"><div class="tgx"><span>${t('Prima dată','First time')}</span><em>${t(`Alege o greutate cu care faci ${lo}–${hi} repetări curate.`,`Pick a weight you can do for ${lo}–${hi} clean reps.`)}</em></div></div>`;
     let last='';
     if(P){ const pt=topSet(P.g.sets), ct=topSet(g.sets); let cmp='';
       if(pt&&ct&&!isDeload(w)){ const up=(ct.w>pt.w&&ct.r>=lo)||e1(ct)>e1(pt)+.01, down=!up&&ct.w<=pt.w&&e1(ct)<e1(pt)-.01; const s=up?'u':down?'d':''; if(s) cmp=`<svg class="tri ${s}" viewBox="0 0 10 10" aria-hidden="true"><path d="${s==='u'?'M5 1.5l4 7H1z':'M5 8.5l4-7H1z'}"/></svg>`; }
-      last=`<div class="last">${cmp}<span>Săptămâna ${P.w}</span><b>${P.g.sets.filter(valid).map(s=>fmtKg(s.w)+'×'+s.r).join(' ')}</b></div>`; }
-    let sets='<div class="sh"><span></span><span>kg</span><span>repetări</span></div>';
+      last=`<div class="last">${cmp}<span>${t('Săptămâna','Week')} ${P.w}</span><b>${P.g.sets.filter(valid).map(s=>fmtKg(s.w)+'×'+s.r).join(' ')}</b></div>`; }
+    let sets=`<div class="sh"><span></span><span>kg</span><span>${t('repetări','reps')}</span></div>`;
     const pv=P?P.g.sets:[];
     for(let s=0;s<n;s++){ const v=g.sets[s]||{}; const isTop=s===n-1;
       const ph=(T&&(isDeload(w)||isTop))?fmtKg(T.w):(pv[s]&&pv[s].w?fmtKg(pv[s].w):'');
       const over=v.r&&+v.r>hi&&+v.w>0;
-      sets+=`<div class="set"><span class="n">${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w" enterkeyhint="next" aria-label="Setul ${s+1}, kilograme"><input class="${over?'over':''}" type="number" inputmode="numeric" placeholder="${lo}–${hi}" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r" enterkeyhint="next" aria-label="Setul ${s+1}, repetări"></div>`; }
+      sets+=`<div class="set"><span class="n">${s+1}</span><input type="number" inputmode="decimal" step="0.5" placeholder="${ph}" value="${v.w??''}" data-e="${i}" data-s="${s}" data-f="w" enterkeyhint="next" aria-label="${t('Setul','Set')} ${s+1}, kg"><input class="${over?'over':''}" type="number" inputmode="numeric" placeholder="${lo}–${hi}" value="${v.r??''}" data-e="${i}" data-s="${s}" data-f="r" enterkeyhint="next" aria-label="${t('Setul','Set')} ${s+1}, ${t('repetări','reps')}"></div>`; }
     m.insertAdjacentHTML('beforeend',`<section class="ex${g.done?' done':''}" data-e="${i}">
-      <div class="exh"><span class="ix">${i+1}</span><div class="t"><h3 data-open="${i}">${esc(ex.n)}</h3><div class="mm">${tags.join('')}<span>${mus}</span></div></div>
-        <button class="chk" data-chk="${i}" aria-label="Exercițiu terminat">${IC.check}</button></div>
-      <div class="note">${esc(ex.note||'')}${ex.alt?`<br><br><b>Alternativă:</b> ${esc(ex.alt)}`:''}</div>
+      <div class="exh"><span class="ix">${i+1}</span><div class="t"><h3 data-open="${i}">${esc(xn(ex))}</h3><div class="mm">${tags.join('')}<span>${mus}</span></div></div>
+        <button class="chk" data-chk="${i}" aria-label="${t('Exercițiu terminat','Exercise done')}">${IC.check}</button></div>
+      <div class="note">${esc(xnote(ex)||'')}${xalt(ex)?`<br><br><b>${t('Alternativă','Alternative')}:</b> ${esc(xalt(ex))}`:''}</div>
       ${tgt}${platesHtml(ex,T)}${warmHtml(ex,i,w,T)}${last}
       <div class="sets">${sets}</div>
-      <div class="rir"><span class="l">RIR la ultimul set</span>${[0,1,2,3].map(r=>`<button data-rir="${r}" data-e="${i}" class="${g.rir===r?'on':''}">${r===3?'3+':r}</button>`).join('')}</div>
-      <div class="exf"><button data-rest="${i}">${IC.timer}Pauză ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button><button data-hist="${i}">${IC.hist}Istoric</button><button data-open="${i}">${IC.info}Indicații</button></div>
+      <div class="rir"><span class="l">${t('RIR la ultimul set','RIR on last set')}</span>${[0,1,2,3].map(r=>`<button data-rir="${r}" data-e="${i}" class="${g.rir===r?'on':''}">${r===3?'3+':r}</button>`).join('')}</div>
+      <div class="exf"><button data-rest="${i}">${IC.timer}${t('Pauză','Rest')} ${Math.floor(ex.rest/60)}:${String(ex.rest%60).padStart(2,'0')}</button><button data-hist="${i}">${IC.hist}${t('Istoric','History')}</button><button data-open="${i}">${IC.info}${t('Indicații','Tips')}</button></div>
     </section>`);
   });
   m.insertAdjacentHTML('beforeend','<div id="daySum"></div>'); refreshSummary();
@@ -637,12 +692,12 @@ const rSave=()=>{ try{ rEnd?localStorage.setItem(RKEY,JSON.stringify({end:rEnd,t
 const rLeft=()=>Math.max(0,Math.ceil((rEnd-Date.now())/1000));
 function audio(){ try{ AC=AC||new (window.AudioContext||window.webkitAudioContext)(); if(AC.state==='suspended') AC.resume(); }catch(e){} }
 function startRest(sec){ audio(); clearTimeout(rHide); rTot=sec; rEnd=Date.now()+sec*1000; rSave(); runRest(); }
-function runRest(){ clearInterval(rI); $('rstop').textContent='Oprește'; const r=$('rest'); r.classList.add('on'); r.classList.remove('fin'); tick(); rI=setInterval(tick,500); }
+function runRest(){ clearInterval(rI); $('rstop').textContent=t('Oprește','Stop'); const r=$('rest'); r.classList.add('on'); r.classList.remove('fin'); tick(); rI=setInterval(tick,500); }
 function tick(){
   const left=rLeft(); $('rt').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`; $('rbar').style.width=(rTot?left/rTot*100:0)+'%';
   if(left<=0&&rEnd) finishRest(true);
 }
-function finishRest(sound){ clearInterval(rI); rEnd=0; rSave(); const r=$('rest'); r.classList.add('on','fin'); $('rt').textContent='Gata'; $('rbar').style.width='0%'; $('rstop').textContent='Închide';
+function finishRest(sound){ clearInterval(rI); rEnd=0; rSave(); const r=$('rest'); r.classList.add('on','fin'); $('rt').textContent=t('Gata','Done'); $('rbar').style.width='0%'; $('rstop').textContent=t('Închide','Close');
   if(sound){ beep(); if(navigator.vibrate) navigator.vibrate([200,100,200]); }
   clearTimeout(rHide); rHide=setTimeout(()=>r.classList.remove('on','fin'),5000); }
 function stopRest(){ clearInterval(rI); clearTimeout(rHide); rEnd=0; rSave(); $('rest').classList.remove('on','fin'); }
@@ -681,16 +736,16 @@ function bigChart(d,e){
   const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p.t.w).toFixed(1)}`).join(' ');
   g+=`<polygon points="${pl},${H-pb} ${line} ${W-pr},${H-pb}" fill="url(#gArea)"/><polyline points="${line}" fill="none" stroke="var(--a1)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
   pts.forEach((p,i)=>{ g+=`<circle cx="${x(i).toFixed(1)}" cy="${y(p.t.w).toFixed(1)}" r="3.4" fill="${p.dl?'var(--steel)':'var(--a1)'}" stroke="var(--a1)" stroke-width="${p.dl?1.6:0}"/><text x="${x(i).toFixed(1)}" y="${H-7}" font-size="10" text-anchor="middle" fill="var(--slate)">${p.w}</text>`; });
-  return `<div class="card" style="padding:14px 10px 8px"><div class="sub" style="margin:0 6px 6px">Greutatea setului greu, kg, pe săptămâni. Cerc gol înseamnă deload.</div><svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
+  return `<div class="card" style="padding:14px 10px 8px"><div class="sub" style="margin:0 6px 6px">${t('Greutatea setului greu, kg, pe săptămâni. Cerc gol înseamnă deload.','Top-set weight, kg, by week. Hollow dot means deload.')}</div><svg class="chart" viewBox="0 0 ${W} ${H}">${g}</svg></div>`;
 }
 function showHist(d,e){
   const ex=DAYS[d].ex[e]; const [,hi]=range(ex.t); let rows='';
-  for(let w=WEEKS;w>=1;w--){ const g=get(w,d,e); if(w===since(d,e)-1&&ex.was) rows+=`<div class="was">Înainte, pe acest loc: ${esc(ex.was)}</div>`;
-    if(g&&g.sets.some(valid)) rows+=`<div class="hrow"${w<since(d,e)?' style="opacity:.5"':''}><span>Săpt. ${w}${isDeload(w)?', deload':''}</span><span class="sx">${g.sets.filter(valid).map(s=>`<i class="${+s.r>hi?'o':''}">${fmtKg(s.w)}×${s.r}</i>`).join('')}</span></div>`; }
+  for(let w=WEEKS;w>=1;w--){ const g=get(w,d,e); if(w===since(d,e)-1&&ex.was) rows+=`<div class="was">${t('Înainte, pe acest loc','Previously in this slot')}: ${esc(xwas(ex))}</div>`;
+    if(g&&g.sets.some(valid)) rows+=`<div class="hrow"${w<since(d,e)?' style="opacity:.5"':''}><span>${t('Săpt.','Wk')} ${w}${isDeload(w)?', deload':''}</span><span class="sx">${g.sets.filter(valid).map(s=>`<i class="${+s.r>hi?'o':''}">${fmtKg(s.w)}×${s.r}</i>`).join('')}</span></div>`; }
   const T=target(DATA.cur.w,d,e);
-  openSheet(`<h3>${esc(ex.n)}</h3><p class="lead">${DAYS[d].name}, ${scheme(ex.t)}${T?`. Ținta pentru săptămâna ${DATA.cur.w}: <b>${T.txt}</b>`:''}</p>${bigChart(d,e)}
-   <div>${rows||'<div class="empty">Nimic logat încă.</div>'}</div><p class="tip">Cu galben sunt seturile cu peste ${hi} repetări, adică peste capătul de sus al intervalului.</p>
-   <div class="btns"><button class="btn" data-close>Închide</button></div>`);
+  openSheet(`<h3>${esc(xn(ex))}</h3><p class="lead">${DAYS[d].name}, ${scheme(ex.t)}${T?`. ${t('Ținta pentru săptămâna','Target for week')} ${DATA.cur.w}: <b>${T.txt}</b>`:''}</p>${bigChart(d,e)}
+   <div>${rows||`<div class="empty">${t('Nimic logat încă.','Nothing logged yet.')}</div>`}</div><p class="tip">${t(`Cu galben sunt seturile cu peste ${hi} repetări, adică peste capătul de sus al intervalului.`,`Yellow sets went above ${hi} reps, the top of the range.`)}</p>
+   <div class="btns"><button class="btn" data-close>${t('Închide','Close')}</button></div>`);
 }
 
 /* ===== PROGRES ===== */
@@ -748,7 +803,7 @@ function profile(){
   const slots=DAYS.map((x,d)=>{ const c=dayChecked(lastW,d); if(c>=1||!prevW) return {w:lastW,v:c}; const p=dayChecked(prevW,d); return p>c?{w:prevW,v:p}:{w:lastW,v:c}; });
   const grp=[0,1,2].map(i=>(slots[i].v+slots[i+3].v)/2); const mx=Math.max(...grp);
   const echilibru=(!prevW&&!dayDoneAll(lastW))||mx<=0?null:Math.round(Math.min(...grp)/mx*100);   // prima săptămână: abia când e completă
-  return {axes:[['Forță',forta],['Volum',volum],['Consistență',consist],['Intensitate',intens],['Progresie',progresie],['Echilibru',echilibru]],lastW,slots,grp,byRir};
+  return {axes:[[t('Forță','Strength'),forta],[t('Volum','Volume'),volum],[t('Consistență','Consistency'),consist],[t('Intensitate','Intensity'),intens],[t('Progresie','Progression'),progresie],[t('Echilibru','Balance'),echilibru]],lastW,slots,grp,byRir};
 }
 function radar(axes){
   const W=352,H=296,cx=176,cy=150,R=100,n=axes.length;
@@ -761,19 +816,25 @@ function radar(axes){
   g+=axes.map((a,i)=>{ const [x,y]=pt(i,1), c=Math.cos(ang(i)), side=Math.abs(c)>.01, v=a[1];
     const lx=x+(side?(c>0?12:-12):0), ly=side?y-2:(y<cy?y-27:y+21), anchor=side?(c>0?'start':'end'):'middle';
     return `<text class="ax" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}">${a[0]}</text><text class="vl${v==null?' na':v<=40?' lo':''}" x="${lx.toFixed(1)}" y="${(ly+17).toFixed(1)}" text-anchor="${anchor}">${v==null?'–':v}</text>`; }).join('');
-  return `<svg class="chart radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${axes.map(a=>a[0]+' '+(a[1]??'fără date')).join(', ')}">${g}</svg>`;
+  return `<svg class="chart radar" viewBox="0 0 ${W} ${H}" role="img" aria-label="${axes.map(a=>a[0]+' '+(a[1]??t('fără date','no data'))).join(', ')}">${g}</svg>`;
 }
 function showProfile(){
   const P=profile(); if(!P) return; const v=P.axes.map(a=>a[1]==null?'–':a[1]); const pc=x=>Math.round(x*100)+'%';
-  const why=['Trendul setului greu la primul exercițiu din fiecare zi, pe ultimele 4 săptămâni grele. 50 înseamnă că stai pe loc.',
+  const why=LANG==='en'?['Top-set trend on the first exercise of each day, over the last 4 heavy weeks. 50 means flat.',
+    'How volume moved over the last 4 fully checked heavy weeks. 50 means flat. The current week counts once all 6 workouts are checked.',
+    'Fully checked workouts out of those planned. In the current week only the ones already checked count.',
+    P.byRir?'Share of last sets at RIR 0–2 in heavy weeks.':'Share of sets that reach the bottom of the rep range. Switches to RIR after 6 exercises with RIR logged.',
+    'How many exercises are trending up over the last 3 heavy weeks, out of those with history.',
+    `Push, pull and legs from the latest run of 6 workouts. Checks count, not days: each workout uses the current week if checked, otherwise the week before. Now: Push ${pc(P.grp[0])}, Pull ${pc(P.grp[1])}, Legs ${pc(P.grp[2])}.`]
+  :['Trendul setului greu la primul exercițiu din fiecare zi, pe ultimele 4 săptămâni grele. 50 înseamnă că stai pe loc.',
     'Cum s-a mișcat tonajul pe ultimele 4 săptămâni grele bifate complet. 50 înseamnă că stai pe loc. Săptămâna în curs intră în calcul când are toate cele 6 antrenamente bifate.',
     'Antrenamente bifate complet, din cele programate. În săptămâna în curs se numără doar cele deja bifate.',
     P.byRir?'Cât din ultimele seturi au fost la RIR 0–2, în săptămânile grele.':'Cât din seturi ating minimul de repetări al intervalului. Trece pe RIR după 6 exerciții cu RIR bifat.',
     'Câte exerciții sunt în urcare pe ultimele 3 săptămâni grele, din cele cu istoric.',
     `Push, pull și legs din ultimul rând de 6 antrenamente. Contează bifele, nu zilele: pentru fiecare antrenament se ia săptămâna în curs dacă e bifat, altfel săptămâna dinainte. Acum: Push ${pc(P.grp[0])}, Pull ${pc(P.grp[1])}, Legs ${pc(P.grp[2])}.`];
-  openSheet(`<h3>Profilul tău</h3><p class="lead">Șase scoruri de la 0 la 100, calculate până la săptămâna ${P.lastW}.</p>
+  openSheet(`<h3>${t('Profilul tău','Your profile')}</h3><p class="lead">${t(`Șase scoruri de la 0 la 100, calculate până la săptămâna ${P.lastW}.`,`Six scores from 0 to 100, up to week ${P.lastW}.`)}</p>
    <div>${P.axes.map((a,i)=>`<div class="exrow prow"><div class="t"><div class="t1">${a[0]}</div><div class="t2">${why[i]}</div></div><b>${v[i]}</b></div>`).join('')}</div>
-   <div class="btns"><button class="btn" data-close>Închide</button></div>`);
+   <div class="btns"><button class="btn" data-close>${t('Închide','Close')}</button></div>`);
 }
 function renderProgress(){
   view='prog'; tabs(); header();
@@ -784,34 +845,34 @@ function renderProgress(){
   const over=rows.filter(r=>r.T&&r.T.kind==='over').sort((a,b)=>b.T.over-a.T.over);
   const lastW=[...weeksLogged].pop()||0; const WM=lastW?weekMuscles(lastW):{}; const wmL=Object.entries(WM).sort((a,b)=>b[1]-a[1]); const wmx=Math.max(1,...Object.values(WM));
   const tb=tonBars(), sb=dayTrends(), PF=profile();
-  m.insertAdjacentHTML('beforeend',`<h2 class="pt">Progres</h2>
-   <div class="stats"><div class="stat"><b>${weeksLogged.size}</b><span>săptămâni</span></div><div class="stat"><b>${sessions}</b><span>antrenamente</span></div><div class="stat"><b>${over.length}</b><span>de crescut</span></div></div>
+  m.insertAdjacentHTML('beforeend',`<h2 class="pt">${t('Progres','Progress')}</h2>
+   <div class="stats"><div class="stat"><b>${weeksLogged.size}</b><span>${t('săptămâni','weeks')}</span></div><div class="stat"><b>${sessions}</b><span>${t('antrenamente','workouts')}</span></div><div class="stat"><b>${over.length}</b><span>${t('de crescut','to increase')}</span></div></div>
    ${rankSafe()}
-   ${lastW?`<section class="card"><div class="ch"><h4>Mușchi lucrați</h4><span class="sub">seturi în săptămâna ${lastW}</span></div><div class="bm">${bodyMap(WM,wmx)}</div>${legend()}${musRows(wmL,wmx)}</section>`:''}
-   ${PF?`<section class="card"><div class="ch"><h4>Profilul tău</h4><span class="sub">până la săptămâna ${PF.lastW}</span></div>${radar(PF.axes)}
-     <p class="fn">La Forță și Volum, 50 înseamnă că stai pe loc. Echilibru ajunge la 100 când toate cele 6 antrenamente sunt bifate, oricâte pauze iei între ele.</p>
-     <div class="btns"><button class="btn" id="bProf">Cum se calculează</button></div></section>`:''}
-   ${tb?`<section class="card"><div class="ch"><h4>Tonaj pe săptămână</h4><span class="sub">tone, gri la deload</span></div>${tb}${sb?`<details class="more"><summary>Pe fiecare antrenament</summary>${sb}</details>`:''}</section>`:''}
-   <div class="seg"><button data-pt="sess" class="${progTab==='sess'?'on':''}">Antrenamente</button><button data-pt="over" class="${progTab==='over'?'on':''}">De crescut</button><button data-pt="all" class="${progTab==='all'?'on':''}">Exerciții</button></div>
+   ${lastW?`<section class="card"><div class="ch"><h4>${t('Mușchi lucrați','Muscles worked')}</h4><span class="sub">${t('seturi în săptămâna','sets in week')} ${lastW}</span></div><div class="bm">${bodyMap(WM,wmx)}</div>${legend()}${musRows(wmL,wmx)}</section>`:''}
+   ${PF?`<section class="card"><div class="ch"><h4>${t('Profilul tău','Your profile')}</h4><span class="sub">${t('până la săptămâna','up to week')} ${PF.lastW}</span></div>${radar(PF.axes)}
+     <p class="fn">${t('La Forță și Volum, 50 înseamnă că stai pe loc. Echilibru ajunge la 100 când toate cele 6 antrenamente sunt bifate, oricâte pauze iei între ele.','For Strength and Volume, 50 means flat. Balance reaches 100 when all 6 workouts are checked, however many rest days you take between them.')}</p>
+     <div class="btns"><button class="btn" id="bProf">${t('Cum se calculează','How it works')}</button></div></section>`:''}
+   ${tb?`<section class="card"><div class="ch"><h4>${t('Tonaj pe săptămână','Weekly volume')}</h4><span class="sub">${t('tone, gri la deload','tonnes, grey on deload')}</span></div>${tb}${sb?`<details class="more"><summary>${t('Pe fiecare antrenament','Per workout')}</summary>${sb}</details>`:''}</section>`:''}
+   <div class="seg"><button data-pt="sess" class="${progTab==='sess'?'on':''}">${t('Antrenamente','Workouts')}</button><button data-pt="over" class="${progTab==='over'?'on':''}">${t('De crescut','To increase')}</button><button data-pt="all" class="${progTab==='all'?'on':''}">${t('Exerciții','Exercises')}</button></div>
    <section class="card" id="plist"></section>`);
   m.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{ progTab=b.dataset.pt; const y=window.scrollY; renderProgress(); window.scrollTo(0,y); });
   const bp=$('bProf'); if(bp) bp.onclick=showProfile;
   if(progTab==='sess'){ const ALL=sessionsList().reverse(); const L=showAllSess?ALL:ALL.slice(0,12); const mx=Math.max(1,...L.map(x=>x.S.ton));
-    $('plist').innerHTML=(L.map(x=>{ const dt=DATA.dates?.[`w${x.w}d${x.d}`]; return `<div class="exrow" data-s="${x.w},${x.d}"><div class="t"><div class="t1">${DAYS[x.d].name} <span>săptămâna ${x.w}${isDeload(x.w)?', deload':''}${dt?', '+new Date(dt).toLocaleDateString('ro-RO',{day:'numeric',month:'short'}):''}</span></div><div class="t2">${fmtT(x.S.ton)}, ${x.S.sets} seturi, ${x.S.reps} repetări${x.S.pr?`, <span class="g">${x.S.pr} PR</span>`:''}</div></div><div class="mbar"><i style="width:${x.S.ton/mx*100}%"></i></div></div>`; }).join('')||'<div class="empty">Niciun antrenament logat încă.</div>')
-      +(ALL.length>12&&!showAllSess?`<div class="btns" style="margin:4px 0 12px"><button class="btn" id="bAllS">Arată toate cele ${ALL.length}</button></div>`:'');
+    $('plist').innerHTML=(L.map(x=>{ const dt=DATA.dates?.[`w${x.w}d${x.d}`]; return `<div class="exrow" data-s="${x.w},${x.d}"><div class="t"><div class="t1">${DAYS[x.d].name} <span>${t('săptămâna','week')} ${x.w}${isDeload(x.w)?', deload':''}${dt?', '+new Date(dt).toLocaleDateString(LOC(),{day:'numeric',month:'short'}):''}</span></div><div class="t2">${fmtT(x.S.ton)}, ${x.S.sets} ${t('seturi','sets')}, ${x.S.reps} ${t('repetări','reps')}${x.S.pr?`, <span class="g">${x.S.pr} PR</span>`:''}</div></div><div class="mbar"><i style="width:${x.S.ton/mx*100}%"></i></div></div>`; }).join('')||`<div class="empty">${t('Niciun antrenament logat încă.','No workouts logged yet.')}</div>`)
+      +(ALL.length>12&&!showAllSess?`<div class="btns" style="margin:4px 0 12px"><button class="btn" id="bAllS">${t('Arată toate cele','Show all')} ${ALL.length}</button></div>`:'');
     const ba=$('bAllS'); if(ba) ba.onclick=()=>{ showAllSess=true; const y=window.scrollY; renderProgress(); window.scrollTo(0,y); };
     m.querySelectorAll('[data-s]').forEach(r=>r.onclick=()=>{ const [a,b]=r.dataset.s.split(',').map(Number); openSession(a,b); });
   } else {
     const list=progTab==='over'?over:rows.filter(r=>r.T);
-    $('plist').innerHTML=list.length?list.map(r=>{ const t=r.T.from.t;
-      const tag=r.T.kind==='over'?`<span class="tag warn">+${r.T.over} rep</span>`:r.T.kind==='up'?'<span class="tag new">crește</span>':r.T.kind==='deload'?'<span class="tag">deload</span>':'<span class="tag">ține</span>';
-      return `<div class="exrow" data-h="${r.di},${r.ei}"><div class="t"><div class="t1">${esc(r.x.n)}</div><div class="t2">${DAYS[r.di].name}, ai făcut ${fmtKg(t.w)}×${t.r}. Acum <b>${r.T.txt}</b></div></div>${spark(r.di,r.ei,56,26)}${tag}</div>`; }).join('')
-      :'<div class="empty">Niciun exercițiu peste interval.</div>';
+    $('plist').innerHTML=list.length?list.map(r=>{ const tt=r.T.from.t;
+      const tag=r.T.kind==='over'?`<span class="tag warn">+${r.T.over} rep</span>`:r.T.kind==='up'?`<span class="tag new">${t('crește','up')}</span>`:r.T.kind==='deload'?'<span class="tag">deload</span>':`<span class="tag">${t('ține','hold')}</span>`;
+      return `<div class="exrow" data-h="${r.di},${r.ei}"><div class="t"><div class="t1">${esc(xn(r.x))}</div><div class="t2">${DAYS[r.di].name}, ${t('ai făcut','you did')} ${fmtKg(tt.w)}×${tt.r}. ${t('Acum','Now')} <b>${r.T.txt}</b></div></div>${spark(r.di,r.ei,56,26)}${tag}</div>`; }).join('')
+      :`<div class="empty">${t('Niciun exercițiu peste interval.','No exercise above range.')}</div>`;
     m.querySelectorAll('[data-h]').forEach(r=>r.onclick=()=>{ const [a,b]=r.dataset.h.split(',').map(Number); showHist(a,b); });
   }
   const nd=nextDeload(w);
-  m.insertAdjacentHTML('beforeend',`<section class="card"><div class="ch"><h4>Deload</h4><span class="sub">${nd?(nd===w?'săptămâna asta':'următorul: săptămâna '+nd):'programul s-a terminat'}</span></div>
-    <button class="btn" id="bDeload">${(DATA.deloads||[]).includes(w+1)?'Scoate deloadul din săptămâna '+(w+1):'Pune deload în săptămâna '+(w+1)}</button></section>`);
+  m.insertAdjacentHTML('beforeend',`<section class="card"><div class="ch"><h4>Deload</h4><span class="sub">${nd?(nd===w?t('săptămâna asta','this week'):t('următorul: săptămâna ','next: week ')+nd):t('programul s-a terminat','program finished')}</span></div>
+    <button class="btn" id="bDeload">${(DATA.deloads||[]).includes(w+1)?t('Scoate deloadul din săptămâna ','Remove deload from week ')+(w+1):t('Pune deload în săptămâna ','Add deload in week ')+(w+1)}</button></section>`);
   $('bDeload').onclick=()=>{ const x=w+1; if(DELOAD.includes(x)||x>WEEKS) return; DATA.deloads=DATA.deloads||[]; const i=DATA.deloads.indexOf(x); if(i>=0) DATA.deloads.splice(i,1); else DATA.deloads.push(x); save(); const y=window.scrollY; renderProgress(); window.scrollTo(0,y); };
 }
 
@@ -819,17 +880,19 @@ function renderProgress(){
 function setTheme(t){ document.documentElement.dataset.theme=t; try{ localStorage.setItem('ppl_theme',t); }catch(e){} }
 $('nvBack').onclick=()=>{
   const n=Object.values(DATA.log).filter(g=>g.sets&&g.sets.some(valid)).length; const cur=document.documentElement.dataset.theme;
-  openSheet(`<h3>Backup</h3><p class="lead">${n} exerciții logate${DATA.updated?'. Ultima salvare: '+new Date(DATA.updated).toLocaleString('ro-RO',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}.</p>
-  <div class="btns" style="margin-top:0"><button class="btn pri" id="bExp">Exportă backup</button><label class="btn"><input type="file" id="bImp" accept=".json,application/json">Importă backup</label></div>
-  <p class="tip"><b>Unde stau datele:</b> doar pe acest telefon, în aplicația de pe ecranul principal. Safari și aplicația de pe ecran au memorii separate, deci loghează dintr-un singur loc. Exportă un backup la 2–3 săptămâni și pune-l pe Drive.</p>
-  <h4 class="sh4">Bara pentru calculul discurilor</h4><div class="seg" style="margin-top:10px">${[[20,'20 kg'],[15,'15 kg'],[0,'Notez doar discurile']].map(([v,l])=>`<button data-bar="${v}" class="${barKg()===v?'on':''}">${l}</button>`).join('')}</div>
-  <h4 class="sh4">Culoare</h4><div class="sw">${THEMES.map(([k,a,b])=>`<button data-th="${k}" class="${k===cur?'on':''}" aria-label="Tema ${k}"><i style="background:linear-gradient(135deg,${a},${b})"></i></button>`).join('')}</div>
-  <div class="btns" style="margin-top:26px"><button class="btn danger" id="bReset">Șterge toate datele</button><button class="btn" data-close>Închide</button></div><p class="tip" style="text-align:center">Versiunea aplicației: ${APPV}</p>`);
+  openSheet(`<h3>Backup</h3><p class="lead">${n} ${t('exerciții logate','exercises logged')}${DATA.updated?t('. Ultima salvare: ','. Last saved: ')+new Date(DATA.updated).toLocaleString(LOC(),{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):''}.</p>
+  <div class="btns" style="margin-top:0"><button class="btn pri" id="bExp">${t('Exportă backup','Export backup')}</button><label class="btn"><input type="file" id="bImp" accept=".json,application/json">${t('Importă backup','Import backup')}</label></div>
+  <p class="tip">${t('<b>Unde stau datele:</b> doar pe acest telefon, în aplicația de pe ecranul principal. Safari și aplicația de pe ecran au memorii separate, deci loghează dintr-un singur loc. Exportă un backup la 2–3 săptămâni și pune-l pe Drive.','<b>Where your data lives:</b> only on this phone, in the Home Screen app. Safari and the Home Screen app keep separate storage, so log from one place. Export a backup every 2–3 weeks and keep it on Drive.')}</p>
+  <h4 class="sh4">${t('Limba','Language')}</h4><div class="seg" style="margin-top:10px"><button data-lang="ro" class="${LANG==='ro'?'on':''}">Română</button><button data-lang="en" class="${LANG==='en'?'on':''}">English</button></div>
+  <h4 class="sh4">${t('Bara pentru calculul discurilor','Bar weight for plate math')}</h4><div class="seg" style="margin-top:10px">${[[20,'20 kg'],[15,'15 kg'],[0,t('Notez doar discurile','Plates only')]].map(([v,l])=>`<button data-bar="${v}" class="${barKg()===v?'on':''}">${l}</button>`).join('')}</div>
+  <h4 class="sh4">${t('Culoare','Colour')}</h4><div class="sw">${THEMES.map(([k,a,b])=>`<button data-th="${k}" class="${k===cur?'on':''}" aria-label="Tema ${k}"><i style="background:linear-gradient(135deg,${a},${b})"></i></button>`).join('')}</div>
+  <div class="btns" style="margin-top:26px"><button class="btn danger" id="bReset">${t('Șterge toate datele','Delete all data')}</button><button class="btn" data-close>${t('Închide','Close')}</button></div><p class="tip" style="text-align:center">${t('Versiunea aplicației','App version')}: ${APPV}</p>`);
   $('bExp').onclick=exportJson;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ LANG=b.dataset.lang; try{ localStorage.setItem('ppl_lang',LANG); }catch(e){} staticText(); status(''); closeSheet(); view==='day'?render():renderProgress(); });
   document.querySelectorAll('[data-bar]').forEach(b=>b.onclick=()=>{ DATA.bar=+b.dataset.bar; save(); document.querySelectorAll('[data-bar]').forEach(x=>x.classList.toggle('on',x===b)); });
   $('bImp').onchange=ev=>{ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>importJson(r.result); r.readAsText(f); };
   document.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{ setTheme(b.dataset.th); document.querySelectorAll('[data-th]').forEach(x=>x.classList.toggle('on',x===b)); });
-  $('bReset').onclick=()=>{ if(confirm('Ștergi toate datele logate? Nu se poate anula. Exportă întâi un backup.')){ DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString(),fresh:true}; flush(); closeSheet(); render(); } };
+  $('bReset').onclick=()=>{ if(confirm(t('Ștergi toate datele logate? Nu se poate anula. Exportă întâi un backup.','Delete all logged data? This cannot be undone. Export a backup first.'))){ DATA={v:6,log:{},cur:{w:1,d:0},created:new Date().toISOString(),fresh:true}; flush(); closeSheet(); render(); } };
 };
 async function exportJson(){
   const txt=JSON.stringify(DATA,null,1); const name=`ppl_backup_${new Date().toISOString().slice(0,10)}.json`;
@@ -839,17 +902,18 @@ async function exportJson(){
 }
 function importJson(txt,first){
   try{ const o=JSON.parse(txt); if(!o||typeof o.log!=='object') throw 0;
-    if(!first&&!confirm('Înlocuiești datele de acum cu cele din backup?')) return;
-    DATA=Object.assign({v:6,log:{},cur:{w:1,d:0}},o); advanceIfDone(); flush(true); closeSheet(); render(); status('Importat');
-  }catch(e){ alert('Fișierul nu e un backup valid.'); }
+    if(!first&&!confirm(t('Înlocuiești datele de acum cu cele din backup?','Replace your current data with the backup?'))) return;
+    DATA=Object.assign({v:6,log:{},cur:{w:1,d:0}},o); advanceIfDone(); flush(true); closeSheet(); render(); status(t('Importat','Imported'));
+  }catch(e){ alert(t('Fișierul nu e un backup valid.','This file is not a valid backup.')); }
 }
 
 /* ===== PROGRAM ===== */
 $('nvInfo').onclick=()=>{
-  let h=`<h3>Programul</h3><p class="lead">Push, Pull, Legs de două ori pe săptămână, ${WEEKS} de săptămâni. Deload în săptămânile ${DELOAD.join(', ')}.</p>`;
-  DAYS.forEach(d=>{ h+=`<div class="pd"><b>${d.name}</b><span>${accent(d)}</span></div>`; d.ex.forEach(x=>h+=`<div class="row"><span>${esc(x.n)}${x.since?' <span class="tag new">nou</span>':''}</span><span class="v">${scheme(x.t)}</span></div>`); });
-  h+=`<p class="tip"><b>Progresie dublă.</b> Lucrezi în interval. Când setul greu atinge capătul de sus, crești greutatea cu un pas și revii jos. Dacă l-ai atins cu RIR 3+, rămâi la aceeași greutate și mergi mai aproape de eșec. Dacă ai trecut mult peste, aplicația calculează direct greutatea nouă. Un set de peste 20 de repetări îl spargi în două seturi la aceeași greutate.<br><br><b>Deload.</b> După fiecare două săptămâni grele: cam 60% din greutatea setului greu, un set mai puțin, departe de eșec.<br><br><b>PR</b> apare când setul greu bate cel mai bun rezultat de până acum la acel exercițiu.<br><br><b>Deget.</b> Cârlige sau chingi la orice tragere grea. Dacă doare la încărcare, schimbi exercițiul.</p>
-  <div class="btns"><button class="btn" data-close>Închide</button></div>`;
+  let h=`<h3>${t('Programul','The program')}</h3><p class="lead">${t(`Push, Pull, Legs de două ori pe săptămână, ${WEEKS} de săptămâni. Deload în săptămânile ${DELOAD.join(', ')}.`,`Push, Pull, Legs twice a week, ${WEEKS} weeks. Deload in weeks ${DELOAD.join(', ')}.`)}</p>`;
+  DAYS.forEach(d=>{ h+=`<div class="pd"><b>${d.name}</b><span>${accent(d)}</span></div>`; d.ex.forEach(x=>h+=`<div class="row"><span>${esc(xn(x))}${x.since?` <span class="tag new">${t('nou','new')}</span>`:''}</span><span class="v">${scheme(x.t)}</span></div>`); });
+  h+=LANG==='en'?`<p class="tip"><b>Double progression.</b> You work inside the range. When the top set hits the top of the range, add one step of weight and drop back to the bottom. If you hit it at RIR 3+, stay at the same weight and push closer to failure. If you went well above, the app calculates the new weight directly. A set above 20 reps gets split into two sets at the same weight.<br><br><b>Deload.</b> After every two heavy weeks: about 60% of the top-set weight, one set less, far from failure.<br><br><b>PR</b> shows when the top set beats your best result so far on that exercise.<br><br><b>Finger.</b> Hooks or straps on every heavy pull. If it hurts under load, swap the exercise.</p>
+  <div class="btns"><button class="btn" data-close>${t('Închide','Close')}</button></div>`:`<p class="tip"><b>Progresie dublă.</b> Lucrezi în interval. Când setul greu atinge capătul de sus, crești greutatea cu un pas și revii jos. Dacă l-ai atins cu RIR 3+, rămâi la aceeași greutate și mergi mai aproape de eșec. Dacă ai trecut mult peste, aplicația calculează direct greutatea nouă. Un set de peste 20 de repetări îl spargi în două seturi la aceeași greutate.<br><br><b>Deload.</b> După fiecare două săptămâni grele: cam 60% din greutatea setului greu, un set mai puțin, departe de eșec.<br><br><b>PR</b> apare când setul greu bate cel mai bun rezultat de până acum la acel exercițiu.<br><br><b>Deget.</b> Cârlige sau chingi la orice tragere grea. Dacă doare la încărcare, schimbi exercițiul.</p>
+  <div class="btns"><button class="btn" data-close>${t('Închide','Close')}</button></div>`;
   openSheet(h);
 };
 
@@ -859,10 +923,13 @@ $('nvProg').onclick=()=>{ closeSheet(); renderProgress(); window.scrollTo(0,0); 
 
 /* ===== INIT ===== */
 $('defs').innerHTML=bodyDefs();
+function staticText(){ document.documentElement.lang=LANG; $('lToday').textContent=t('Antrenament','Workout'); $('lProg').textContent=t('Progres','Progress'); $('lInfo').textContent=t('Program','Program'); $('lBack').textContent=t('Backup','Backup');
+  $('wprev').setAttribute('aria-label',t('Săptămâna anterioară','Previous week')); $('wnext').setAttribute('aria-label',t('Săptămâna următoare','Next week')); $('ring').setAttribute('aria-label',t('Zile terminate în săptămână','Days done this week')); }
+staticText();
 try{ const t=localStorage.getItem('ppl_theme'); if(t&&THEMES.some(x=>x[0]===t)) document.documentElement.dataset.theme=t; }catch(e){}
 load(); render(); resumeRest();
 (function(){ let bad=false; try{ bad=location.origin==='null'||window.top!==window.self||/claude\.(ai|site)|whatsapp/i.test(location.hostname); }catch(e){ bad=true; }
-  if(bad) main.insertAdjacentHTML('afterbegin','<div class="banner">Adresa asta nu păstrează datele. Deschide aplicația de pe unknoownd.github.io/PPL/.</div>'); })();
+  if(bad) main.insertAdjacentHTML('afterbegin',`<div class="banner">${t('Adresa asta nu păstrează datele. Deschide aplicația de pe unknoownd.github.io/PPL/.','This address does not keep your data. Open the app from unknoownd.github.io/PPL/.')}</div>`); })();
 if('serviceWorker' in navigator && location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
